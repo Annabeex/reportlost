@@ -1,0 +1,1887 @@
+report_month,state,item_category,place_type,transport_type,time_of_day,loss_weekday
+2025-07,NY,"IDs, cards and documents",,,2 PM to 6 PM,Wednesday
+2025-09,CA,Sports and outdoor gear,,,6 PM to 10 PM,Sunday
+2025-09,WA,Bags and luggage,,,6 PM to 10 PM,Wednesday
+2025-10,AZ,Jewelry and watches,,,12 AM to 6 AM,Monday
+2025-10,AZ,Other or unclassified,,,,Wednesday
+2025-10,CA,Bags and luggage,,,,Friday
+2025-10,CA,Clothing and accessories,,,,Tuesday
+2025-10,CA,Glasses and sunglasses,Beach,,6 PM to 10 PM,Saturday
+2025-10,CA,Glasses and sunglasses,,,10 AM to 2 PM,Saturday
+2025-10,CA,Jewelry and watches,,,10 AM to 2 PM,Monday
+2025-10,CA,Other electronics,Park,,,Saturday
+2025-10,CA,Phones,,,10 AM to 2 PM,Friday
+2025-10,CA,Phones,On public or private transport,Bus,2 PM to 6 PM,Monday
+2025-10,CA,Wallets,,,6 PM to 10 PM,Saturday
+2025-10,CA,Wallets,Downtown / city center,,12 AM to 6 AM,Sunday
+2025-10,CA,Wallets,Downtown / city center,,10 AM to 2 PM,Monday
+2025-10,CT,Keys and key fobs,,,12 AM to 6 AM,Saturday
+2025-10,FL,Glasses and sunglasses,Street or sidewalk,,10 AM to 2 PM,Sunday
+2025-10,FL,Phones,Shopping mall,,2 PM to 6 PM,Monday
+2025-10,FL,Wallets,,,10 AM to 2 PM,Saturday
+2025-10,GA,Keys and key fobs,,,6 PM to 10 PM,Wednesday
+2025-10,GA,Other electronics,Bar,,12 AM to 6 AM,Saturday
+2025-10,IL,Bags and luggage,,,10 PM to 12 AM,Friday
+2025-10,IL,Glasses and sunglasses,,,6 PM to 10 PM,Saturday
+2025-10,IL,Other or unclassified,,,10 AM to 2 PM,Saturday
+2025-10,IN,Clothing and accessories,,,10 AM to 2 PM,Tuesday
+2025-10,MI,Phones,On public or private transport,Own car,6 AM to 10 AM,Saturday
+2025-10,MI,Phones,,,10 AM to 2 PM,Tuesday
+2025-10,NC,Clothing and accessories,,,6 AM to 10 AM,Friday
+2025-10,NC,Keys and key fobs,On public or private transport,Own car,,Saturday
+2025-10,NC,Other electronics,Street or sidewalk,,,Sunday
+2025-10,NC,Wallets,,,6 AM to 10 AM,Friday
+2025-10,NC,Wallets,Parking lot or garage,,2 PM to 6 PM,Saturday
+2025-10,NE,Keys and key fobs,Parking lot or garage,,6 PM to 10 PM,Monday
+2025-10,NH,Bags and luggage,Street or sidewalk,,6 PM to 10 PM,Friday
+2025-10,NJ,Jewelry and watches,,,2 PM to 6 PM,
+2025-10,NJ,Other electronics,,,6 PM to 10 PM,Wednesday
+2025-10,NJ,Phones,,,2 PM to 6 PM,
+2025-10,NY,"IDs, cards and documents",Downtown / city center,,6 PM to 10 PM,Thursday
+2025-10,NY,"IDs, cards and documents",Street or sidewalk,,2 PM to 6 PM,Friday
+2025-10,NY,Jewelry and watches,,,2 PM to 6 PM,Sunday
+2025-10,NY,Keys and key fobs,Park,,2 PM to 6 PM,Monday
+2025-10,NY,Other electronics,,,10 AM to 2 PM,Monday
+2025-10,NY,Phones,,,10 AM to 2 PM,Friday
+2025-10,NY,Wallets,,,2 PM to 6 PM,Monday
+2025-10,NY,Wallets,,,6 PM to 10 PM,Thursday
+2025-10,NY,Wallets,On public or private transport,Subway,6 PM to 10 PM,Saturday
+2025-10,OH,Jewelry and watches,Parking lot or garage,,,
+2025-10,OH,Phones,,,10 AM to 2 PM,Sunday
+2025-10,OK,Other or unclassified,,,,
+2025-10,OR,Bags and luggage,,,,Wednesday
+2025-10,OR,Bags and luggage,,,12 AM to 6 AM,Saturday
+2025-10,OR,Glasses and sunglasses,,,10 AM to 2 PM,Wednesday
+2025-10,OR,Other electronics,,,6 PM to 10 PM,Thursday
+2025-10,OR,Wallets,,,12 AM to 6 AM,Wednesday
+2025-10,PA,Keys and key fobs,Parking lot or garage,,6 PM to 10 PM,Wednesday
+2025-10,SC,Bags and luggage,,,2 PM to 6 PM,Wednesday
+2025-10,TN,Phones,,,10 AM to 2 PM,Sunday
+2025-10,TX,Keys and key fobs,Street or sidewalk,,10 PM to 12 AM,Friday
+2025-10,TX,Wallets,Street or sidewalk,,6 PM to 10 PM,Saturday
+2025-10,WA,"IDs, cards and documents",Street or sidewalk,,,Saturday
+2025-10,WI,Wallets,Bar,,10 PM to 12 AM,Friday
+2025-10,,Bags and luggage,,,2 PM to 6 PM,Saturday
+2025-10,,Wallets,,,6 AM to 10 AM,Saturday
+2025-11,AZ,Clothing and accessories,On public or private transport,,2 PM to 6 PM,
+2025-11,CA,Bags and luggage,Parking lot or garage,,2 PM to 6 PM,Sunday
+2025-11,CA,Cash,,,2 PM to 6 PM,Wednesday
+2025-11,CA,Clothing and accessories,Park,,2 PM to 6 PM,Saturday
+2025-11,CA,Clothing and accessories,On public or private transport,Ferry or boat,,Friday
+2025-11,CA,Glasses and sunglasses,,,10 AM to 2 PM,Sunday
+2025-11,CA,Glasses and sunglasses,Park,,2 PM to 6 PM,Friday
+2025-11,CA,Jewelry and watches,Trail,,10 AM to 2 PM,Sunday
+2025-11,CA,Jewelry and watches,Parking lot or garage,,2 PM to 6 PM,Saturday
+2025-11,CA,Keys and key fobs,,,10 AM to 2 PM,Thursday
+2025-11,CA,Keys and key fobs,,,,Friday
+2025-11,CA,Medical items,,,2 PM to 6 PM,Monday
+2025-11,CA,Other or unclassified,Street or sidewalk,,6 PM to 10 PM,Tuesday
+2025-11,CA,Other or unclassified,On public or private transport,,,Thursday
+2025-11,CA,Wallets,Street or sidewalk,,6 PM to 10 PM,Saturday
+2025-11,CA,Wallets,,,6 PM to 10 PM,Saturday
+2025-11,CA,Wallets,,,6 PM to 10 PM,Monday
+2025-11,CO,Clothing and accessories,,,10 AM to 2 PM,Saturday
+2025-11,CO,Keys and key fobs,,,2 PM to 6 PM,Monday
+2025-11,CT,Phones,On public or private transport,Train,10 AM to 2 PM,Wednesday
+2025-11,DC,Phones,Park,,6 PM to 10 PM,Monday
+2025-11,FL,Bags and luggage,,,10 PM to 12 AM,Saturday
+2025-11,FL,"IDs, cards and documents",,,6 AM to 10 AM,Friday
+2025-11,FL,Phones,Bar,,,Saturday
+2025-11,FL,Wallets,,,2 PM to 6 PM,Monday
+2025-11,GA,Other electronics,,,10 PM to 12 AM,Saturday
+2025-11,GA,Wallets,Park,,,Friday
+2025-11,ID,Wallets,Parking lot or garage,,6 AM to 10 AM,Monday
+2025-11,IL,Jewelry and watches,Downtown / city center,,6 PM to 10 PM,Thursday
+2025-11,IL,Keys and key fobs,Street or sidewalk,,,Friday
+2025-11,IL,Phones,Parking lot or garage,,10 AM to 2 PM,Sunday
+2025-11,IL,Wallets,Downtown / city center,,10 AM to 2 PM,Saturday
+2025-11,IN,Jewelry and watches,Park,,,Sunday
+2025-11,IN,Wallets,On public or private transport,Train,,Monday
+2025-11,KS,Keys and key fobs,Downtown / city center,,10 AM to 2 PM,Tuesday
+2025-11,MA,Clothing and accessories,Shopping mall,,2 PM to 6 PM,Sunday
+2025-11,MD,Jewelry and watches,,,,Wednesday
+2025-11,MI,Bags and luggage,On public or private transport,,2 PM to 6 PM,Friday
+2025-11,MI,"IDs, cards and documents",On public or private transport,Bus,10 AM to 2 PM,Monday
+2025-11,MI,"IDs, cards and documents",,,,Wednesday
+2025-11,MI,Jewelry and watches,Downtown / city center,,12 AM to 6 AM,Sunday
+2025-11,MI,Other or unclassified,,,10 AM to 2 PM,Wednesday
+2025-11,MI,Phones,Street or sidewalk,,12 AM to 6 AM,Monday
+2025-11,MI,Phones,Street or sidewalk,,,Thursday
+2025-11,MI,Sports and outdoor gear,,,,
+2025-11,MI,Wallets,Store,,10 AM to 2 PM,Wednesday
+2025-11,MN,Clothing and accessories,,,2 PM to 6 PM,Tuesday
+2025-11,MO,Clothing and accessories,On public or private transport,Bus,6 AM to 10 AM,Saturday
+2025-11,MO,Keys and key fobs,Shopping mall,,2 PM to 6 PM,Thursday
+2025-11,MO,Keys and key fobs,Street or sidewalk,,12 AM to 6 AM,Monday
+2025-11,MO,Toys and children's items,,,6 PM to 10 PM,Friday
+2025-11,MO,Wallets,,,,Thursday
+2025-11,MS,Wallets,,,6 AM to 10 AM,Wednesday
+2025-11,NC,Bags and luggage,,,2 PM to 6 PM,Sunday
+2025-11,NC,Glasses and sunglasses,Park,,10 AM to 2 PM,Sunday
+2025-11,NC,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Friday
+2025-11,NC,Wallets,,,6 PM to 10 PM,Thursday
+2025-11,NJ,Jewelry and watches,Street or sidewalk,,,Friday
+2025-11,NJ,Medical items,,,2 PM to 6 PM,Thursday
+2025-11,NJ,Other electronics,,,10 AM to 2 PM,Tuesday
+2025-11,NJ,Other or unclassified,,,2 PM to 6 PM,
+2025-11,NJ,Phones,Train station,Train,6 PM to 10 PM,Sunday
+2025-11,NM,Sports and outdoor gear,,,6 PM to 10 PM,Sunday
+2025-11,NV,Phones,,,,Saturday
+2025-11,NY,Clothing and accessories,Street or sidewalk,,10 AM to 2 PM,Sunday
+2025-11,NY,Jewelry and watches,Subway station,,6 PM to 10 PM,Friday
+2025-11,NY,Jewelry and watches,,,10 AM to 2 PM,Tuesday
+2025-11,NY,Keys and key fobs,Downtown / city center,,,Monday
+2025-11,NY,Wallets,Street or sidewalk,,6 PM to 10 PM,Friday
+2025-11,NY,Wallets,Downtown / city center,,12 AM to 6 AM,Saturday
+2025-11,PA,Jewelry and watches,,,,Thursday
+2025-11,PA,Keys and key fobs,,,,Sunday
+2025-11,PA,Other electronics,,,10 PM to 12 AM,Saturday
+2025-11,PA,Other electronics,Cafe,,,Saturday
+2025-11,PA,Phones,Park,,12 AM to 6 AM,Saturday
+2025-11,PA,Wallets,Street or sidewalk,,,Thursday
+2025-11,PA,Wallets,,,6 PM to 10 PM,Friday
+2025-11,SC,Keys and key fobs,Street or sidewalk,,,Wednesday
+2025-11,SC,Wallets,,,6 PM to 10 PM,Friday
+2025-11,TN,Other or unclassified,Downtown / city center,,6 PM to 10 PM,Friday
+2025-11,TX,Keys and key fobs,Street or sidewalk,,,Tuesday
+2025-11,TX,Wallets,,,,Wednesday
+2025-11,VA,Wallets,Shopping mall,,,
+2025-11,VA,Wallets,,,,Friday
+2025-11,VT,Bags and luggage,,,6 PM to 10 PM,Friday
+2025-11,WA,Keys and key fobs,,,6 AM to 10 AM,Thursday
+2025-12,CA,Bags and luggage,,,2 PM to 6 PM,Wednesday
+2025-12,CA,Jewelry and watches,,,10 AM to 2 PM,Sunday
+2025-12,CA,Keys and key fobs,Downtown / city center,,6 PM to 10 PM,Friday
+2025-12,CA,Keys and key fobs,On public or private transport,,,Monday
+2025-12,CA,Other electronics,Street or sidewalk,,10 AM to 2 PM,Monday
+2025-12,CA,Wallets,Restaurant,,10 AM to 2 PM,Tuesday
+2025-12,CA,Wallets,Downtown / city center,,6 PM to 10 PM,Friday
+2025-12,CA,Wallets,,,2 PM to 6 PM,Monday
+2025-12,CO,Medical items,,,6 PM to 10 PM,Monday
+2025-12,CO,Wallets,Street or sidewalk,,6 PM to 10 PM,Saturday
+2025-12,CO,Wallets,Parking lot or garage,,2 PM to 6 PM,Sunday
+2025-12,CT,Phones,,,2 PM to 6 PM,Saturday
+2025-12,FL,Bags and luggage,,,10 PM to 12 AM,Monday
+2025-12,FL,Jewelry and watches,,,2 PM to 6 PM,Wednesday
+2025-12,FL,Jewelry and watches,,,10 AM to 2 PM,Wednesday
+2025-12,FL,Keys and key fobs,On public or private transport,,,Saturday
+2025-12,FL,Phones,,,6 PM to 10 PM,Thursday
+2025-12,FL,Wallets,,,10 AM to 2 PM,Friday
+2025-12,GA,Bags and luggage,On public or private transport,Plane,6 AM to 10 AM,Monday
+2025-12,GA,Phones,On public or private transport,Bus,2 PM to 6 PM,Thursday
+2025-12,GA,Wallets,Gas station,,10 AM to 2 PM,Monday
+2025-12,HI,Wallets,Park,,10 PM to 12 AM,Thursday
+2025-12,ID,Phones,,,10 PM to 12 AM,Saturday
+2025-12,IL,Bags and luggage,,,2 PM to 6 PM,Wednesday
+2025-12,IL,Jewelry and watches,,,6 AM to 10 AM,
+2025-12,IL,Keys and key fobs,Subway station,,6 AM to 10 AM,Friday
+2025-12,IL,Wallets,,,,Tuesday
+2025-12,IL,Wallets,Parking lot or garage,,,Tuesday
+2025-12,IN,Wallets,,,2 PM to 6 PM,Sunday
+2025-12,MD,Glasses and sunglasses,Downtown / city center,,10 AM to 2 PM,Wednesday
+2025-12,MD,Other electronics,,,10 AM to 2 PM,Tuesday
+2025-12,MD,Wallets,On public or private transport,,6 PM to 10 PM,Saturday
+2025-12,MI,Other or unclassified,Parking lot or garage,,6 PM to 10 PM,
+2025-12,MI,Other or unclassified,Shopping mall,,,Wednesday
+2025-12,MI,Phones,,,,Saturday
+2025-12,MN,Medical items,,,10 AM to 2 PM,Tuesday
+2025-12,MO,Wallets,Parking lot or garage,,2 PM to 6 PM,Monday
+2025-12,MS,Phones,Parking lot or garage,,,Sunday
+2025-12,NJ,Bags and luggage,,,2 PM to 6 PM,Monday
+2025-12,NJ,Other or unclassified,Street or sidewalk,,2 PM to 6 PM,Sunday
+2025-12,NJ,Toys and children's items,,,,Sunday
+2025-12,NJ,Wallets,Shopping mall,,6 PM to 10 PM,Wednesday
+2025-12,NY,Bags and luggage,On public or private transport,Subway,6 PM to 10 PM,Sunday
+2025-12,NY,Bags and luggage,Street or sidewalk,,2 PM to 6 PM,Friday
+2025-12,NY,Bags and luggage,Bar,,12 AM to 6 AM,Wednesday
+2025-12,NY,Keys and key fobs,,,,Saturday
+2025-12,NY,Other or unclassified,Street or sidewalk,,,
+2025-12,OK,Bags and luggage,,,6 PM to 10 PM,Saturday
+2025-12,OK,Phones,,,10 PM to 12 AM,Saturday
+2025-12,OK,Wallets,Street or sidewalk,,6 PM to 10 PM,Friday
+2025-12,OR,Other or unclassified,,,,Monday
+2025-12,PA,Wallets,,,6 PM to 10 PM,Saturday
+2025-12,PA,Wallets,,,2 PM to 6 PM,Friday
+2025-12,PR,Wallets,,,6 PM to 10 PM,Saturday
+2025-12,SC,Bags and luggage,,,,
+2025-12,SC,"IDs, cards and documents",Street or sidewalk,,2 PM to 6 PM,Saturday
+2025-12,TN,Wallets,Street or sidewalk,,,Saturday
+2025-12,TN,Wallets,Bar,,12 AM to 6 AM,Sunday
+2025-12,TX,Glasses and sunglasses,,,,Tuesday
+2025-12,TX,"IDs, cards and documents",,,10 AM to 2 PM,Friday
+2025-12,TX,"IDs, cards and documents",Park,,10 AM to 2 PM,Sunday
+2025-12,TX,Pets,,,,Sunday
+2025-12,TX,Wallets,Street or sidewalk,,,Tuesday
+2025-12,WA,Phones,Parking lot or garage,,10 AM to 2 PM,Saturday
+2026-01,CA,Other electronics,,,2 PM to 6 PM,Friday
+2026-01,CA,Toys and children's items,,,2 PM to 6 PM,Sunday
+2026-01,CO,Jewelry and watches,,,,Friday
+2026-01,CO,Phones,Street or sidewalk,,6 PM to 10 PM,Tuesday
+2026-01,CO,Sports and outdoor gear,,,,Friday
+2026-01,CO,Wallets,,,6 PM to 10 PM,Saturday
+2026-01,CO,Wallets,,,,
+2026-01,CT,Jewelry and watches,,,,Saturday
+2026-01,DE,Other or unclassified,On public or private transport,,10 AM to 2 PM,Friday
+2026-01,FL,Glasses and sunglasses,,,,Sunday
+2026-01,FL,Other electronics,,,2 PM to 6 PM,Thursday
+2026-01,FL,Wallets,Street or sidewalk,,,Monday
+2026-01,FL,Wallets,Street or sidewalk,,2 PM to 6 PM,Monday
+2026-01,GA,Bags and luggage,Bar,,12 AM to 6 AM,Saturday
+2026-01,GA,Phones,,,10 AM to 2 PM,Monday
+2026-01,HI,Bags and luggage,Parking lot or garage,,6 PM to 10 PM,Sunday
+2026-01,IA,Jewelry and watches,On public or private transport,,,
+2026-01,IA,Phones,Downtown / city center,,10 AM to 2 PM,
+2026-01,IL,Jewelry and watches,,,10 AM to 2 PM,Tuesday
+2026-01,LA,Bags and luggage,,,10 PM to 12 AM,Saturday
+2026-01,MD,Wallets,,,10 AM to 2 PM,Thursday
+2026-01,MI,Keys and key fobs,,,,Wednesday
+2026-01,MN,Other electronics,Bar,,12 AM to 6 AM,Thursday
+2026-01,MO,Keys and key fobs,,,2 PM to 6 PM,
+2026-01,MO,Wallets,Parking lot or garage,,2 PM to 6 PM,Sunday
+2026-01,MS,Glasses and sunglasses,,,2 PM to 6 PM,Wednesday
+2026-01,MS,Keys and key fobs,Parking lot or garage,,6 PM to 10 PM,Sunday
+2026-01,MS,Wallets,,,,Tuesday
+2026-01,MT,Wallets,,,2 PM to 6 PM,Friday
+2026-01,NC,Jewelry and watches,Street or sidewalk,,,
+2026-01,NV,Bags and luggage,Park,,2 PM to 6 PM,Wednesday
+2026-01,NV,Keys and key fobs,On public or private transport,Own car,,
+2026-01,NY,"IDs, cards and documents",On public or private transport,Own car,2 PM to 6 PM,Monday
+2026-01,NY,Jewelry and watches,Downtown / city center,,,Thursday
+2026-01,NY,Keys and key fobs,,,,Wednesday
+2026-01,NY,Wallets,Bar,,10 PM to 12 AM,Sunday
+2026-01,NY,Wallets,Street or sidewalk,,6 AM to 10 AM,Wednesday
+2026-01,OH,Keys and key fobs,,,12 AM to 6 AM,Wednesday
+2026-01,OH,Wallets,,,,Friday
+2026-01,OR,Glasses and sunglasses,On public or private transport,,10 AM to 2 PM,Sunday
+2026-01,PA,Wallets,Parking lot or garage,,2 PM to 6 PM,Tuesday
+2026-01,PR,Bags and luggage,,,2 PM to 6 PM,Friday
+2026-01,PR,Jewelry and watches,,,6 AM to 10 AM,Sunday
+2026-01,SC,Wallets,Parking lot or garage,,10 AM to 2 PM,Thursday
+2026-01,TX,Jewelry and watches,,,2 PM to 6 PM,Saturday
+2026-01,TX,Keys and key fobs,Parking lot or garage,,6 PM to 10 PM,Tuesday
+2026-01,TX,Wallets,Street or sidewalk,,6 PM to 10 PM,Friday
+2026-01,TX,Wallets,Gym,,10 AM to 2 PM,Saturday
+2026-01,WA,Wallets,,,,Friday
+2026-01,WI,Clothing and accessories,,,2 PM to 6 PM,Wednesday
+2026-02,AL,Bags and luggage,,,6 PM to 10 PM,Monday
+2026-02,AZ,Jewelry and watches,Park,,10 AM to 2 PM,Saturday
+2026-02,CA,Bags and luggage,Parking lot or garage,,2 PM to 6 PM,Thursday
+2026-02,CA,Clothing and accessories,,,10 AM to 2 PM,Saturday
+2026-02,CA,Clothing and accessories,,,2 PM to 6 PM,Thursday
+2026-02,CA,"IDs, cards and documents",,,,Friday
+2026-02,CA,Jewelry and watches,Street or sidewalk,,2 PM to 6 PM,Saturday
+2026-02,CO,"IDs, cards and documents",,,10 AM to 2 PM,Monday
+2026-02,DC,"IDs, cards and documents",Downtown / city center,,,
+2026-02,DE,Other electronics,Street or sidewalk,,,Friday
+2026-02,FL,Clothing and accessories,,,,Friday
+2026-02,FL,Glasses and sunglasses,,,,Monday
+2026-02,FL,Jewelry and watches,,,2 PM to 6 PM,Saturday
+2026-02,FL,Other or unclassified,,,10 AM to 2 PM,Monday
+2026-02,FL,Wallets,Street or sidewalk,,10 PM to 12 AM,Thursday
+2026-02,FL,Wallets,,,,Tuesday
+2026-02,FL,Wallets,,,,Thursday
+2026-02,GA,Jewelry and watches,Street or sidewalk,,10 PM to 12 AM,Thursday
+2026-02,GA,Toys and children's items,Street or sidewalk,,10 PM to 12 AM,Monday
+2026-02,HI,Wallets,,,2 PM to 6 PM,Wednesday
+2026-02,IL,Bags and luggage,Bar,,10 PM to 12 AM,Saturday
+2026-02,IL,Other electronics,Airport,,6 AM to 10 AM,Thursday
+2026-02,IL,Other or unclassified,,,10 AM to 2 PM,Wednesday
+2026-02,IL,Other or unclassified,On public or private transport,,6 PM to 10 PM,Wednesday
+2026-02,MA,Bags and luggage,,,6 PM to 10 PM,Thursday
+2026-02,MD,Keys and key fobs,Street or sidewalk,,6 PM to 10 PM,Saturday
+2026-02,MI,Medical items,,,2 PM to 6 PM,Tuesday
+2026-02,MI,Other or unclassified,On public or private transport,Own car,,Saturday
+2026-02,MN,Other or unclassified,Street or sidewalk,,10 PM to 12 AM,Sunday
+2026-02,NC,Sports and outdoor gear,,,10 AM to 2 PM,Sunday
+2026-02,NJ,Clothing and accessories,,,2 PM to 6 PM,Sunday
+2026-02,NJ,Wallets,,,10 AM to 2 PM,Tuesday
+2026-02,NJ,Wallets,Shopping mall,,6 PM to 10 PM,Tuesday
+2026-02,NV,Keys and key fobs,Park,,2 PM to 6 PM,Friday
+2026-02,NV,Sports and outdoor gear,,,,Friday
+2026-02,NY,Phones,On public or private transport,,10 PM to 12 AM,Saturday
+2026-02,OH,Other electronics,,,6 AM to 10 AM,Wednesday
+2026-02,OK,Wallets,Beach,,6 PM to 10 PM,Tuesday
+2026-02,PA,Other electronics,Downtown / city center,,12 AM to 6 AM,Saturday
+2026-02,PA,Other or unclassified,,,2 PM to 6 PM,Tuesday
+2026-02,PA,Wallets,Street or sidewalk,,10 AM to 2 PM,Sunday
+2026-02,TX,Jewelry and watches,,,10 AM to 2 PM,Saturday
+2026-02,VA,Bags and luggage,,,2 PM to 6 PM,Wednesday
+2026-02,WA,Wallets,Parking lot or garage,,2 PM to 6 PM,Saturday
+2026-03,AR,Bags and luggage,,,10 AM to 2 PM,Tuesday
+2026-03,CA,Bags and luggage,,,6 PM to 10 PM,Tuesday
+2026-03,CA,Clothing and accessories,,,10 AM to 2 PM,Wednesday
+2026-03,CA,Glasses and sunglasses,,,6 AM to 10 AM,Thursday
+2026-03,CA,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Sunday
+2026-03,CA,Other or unclassified,,,12 AM to 6 AM,
+2026-03,CA,Phones,,,10 PM to 12 AM,Saturday
+2026-03,CA,Phones,Shopping mall,,2 PM to 6 PM,Saturday
+2026-03,CA,Wallets,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-03,CA,Wallets,Street or sidewalk,,10 PM to 12 AM,Wednesday
+2026-03,CO,Wallets,Shopping mall,,2 PM to 6 PM,Sunday
+2026-03,CT,"IDs, cards and documents",Parking lot or garage,,6 PM to 10 PM,Friday
+2026-03,CT,Wallets,,,12 AM to 6 AM,Friday
+2026-03,DC,Keys and key fobs,,,6 AM to 10 AM,Saturday
+2026-03,FL,Bags and luggage,,,2 PM to 6 PM,Wednesday
+2026-03,FL,Bags and luggage,Restaurant,,6 PM to 10 PM,Tuesday
+2026-03,FL,Glasses and sunglasses,Beach,,10 AM to 2 PM,Sunday
+2026-03,FL,Glasses and sunglasses,Beach,,2 PM to 6 PM,Monday
+2026-03,FL,Other electronics,On public or private transport,,10 AM to 2 PM,Saturday
+2026-03,FL,Other electronics,Beach,,2 PM to 6 PM,Thursday
+2026-03,FL,Wallets,,,6 PM to 10 PM,Friday
+2026-03,FL,Wallets,,,,Sunday
+2026-03,FL,Wallets,Street or sidewalk,,10 AM to 2 PM,Wednesday
+2026-03,FL,Wallets,,,12 AM to 6 AM,Thursday
+2026-03,FL,Wallets,Bar,,2 PM to 6 PM,Saturday
+2026-03,FL,Wallets,Bar,,12 AM to 6 AM,Friday
+2026-03,GA,Other electronics,Street or sidewalk,,6 AM to 10 AM,Friday
+2026-03,GA,Phones,Street or sidewalk,,12 AM to 6 AM,Thursday
+2026-03,GA,Wallets,,,2 PM to 6 PM,Wednesday
+2026-03,HI,Toys and children's items,,,6 AM to 10 AM,Tuesday
+2026-03,IA,Jewelry and watches,,,,Monday
+2026-03,IN,Wallets,,,6 PM to 10 PM,Saturday
+2026-03,LA,Bags and luggage,,,2 PM to 6 PM,Sunday
+2026-03,MA,Keys and key fobs,On public or private transport,Rideshare (Uber/Lyft),6 AM to 10 AM,Tuesday
+2026-03,MI,Bags and luggage,Shopping mall,,2 PM to 6 PM,Saturday
+2026-03,MI,Phones,,,6 PM to 10 PM,Monday
+2026-03,MN,Glasses and sunglasses,,,2 PM to 6 PM,Sunday
+2026-03,MN,Other electronics,,,10 AM to 2 PM,Saturday
+2026-03,MO,Other electronics,Parking lot or garage,,6 PM to 10 PM,Wednesday
+2026-03,MS,Jewelry and watches,Bar,,,Saturday
+2026-03,NC,Clothing and accessories,Restaurant,,,Sunday
+2026-03,NC,Keys and key fobs,Downtown / city center,,,Friday
+2026-03,NJ,Glasses and sunglasses,Shopping mall,,,Friday
+2026-03,NJ,Wallets,,,10 AM to 2 PM,Monday
+2026-03,NJ,Wallets,Street or sidewalk,,10 PM to 12 AM,Thursday
+2026-03,NV,"IDs, cards and documents",On public or private transport,Plane,,
+2026-03,NY,Wallets,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-03,OR,Wallets,,,10 PM to 12 AM,Monday
+2026-03,PA,"IDs, cards and documents",Street or sidewalk,,,Thursday
+2026-03,PA,Medical items,,,2 PM to 6 PM,Thursday
+2026-03,PA,Other electronics,Street or sidewalk,,,Friday
+2026-03,PA,Wallets,Downtown / city center,,,Friday
+2026-03,PR,Keys and key fobs,,,10 AM to 2 PM,
+2026-03,SD,Bags and luggage,On public or private transport,Subway,,Sunday
+2026-03,SD,Keys and key fobs,,,,
+2026-03,TX,Bags and luggage,On public or private transport,,6 PM to 10 PM,Friday
+2026-03,TX,"IDs, cards and documents",Parking lot or garage,,,Saturday
+2026-03,TX,Sports and outdoor gear,,,,Saturday
+2026-03,VA,Wallets,Shopping mall,,6 PM to 10 PM,Saturday
+2026-04,AZ,Jewelry and watches,On public or private transport,Own car,2 PM to 6 PM,Wednesday
+2026-04,CA,Jewelry and watches,,,2 PM to 6 PM,Friday
+2026-04,CA,Keys and key fobs,Street or sidewalk,,,Friday
+2026-04,CA,Phones,Park,,2 PM to 6 PM,Thursday
+2026-04,CA,Wallets,Shopping mall,,6 PM to 10 PM,Wednesday
+2026-04,CA,Wallets,Beach,,2 PM to 6 PM,Friday
+2026-04,CA,Wallets,On public or private transport,Bus,6 PM to 10 PM,Tuesday
+2026-04,CO,Keys and key fobs,,,,Sunday
+2026-04,DC,Jewelry and watches,Downtown / city center,,10 PM to 12 AM,Monday
+2026-04,DC,Wallets,Street or sidewalk,,10 AM to 2 PM,Monday
+2026-04,FL,Glasses and sunglasses,,,6 AM to 10 AM,Saturday
+2026-04,FL,Glasses and sunglasses,,,2 PM to 6 PM,Wednesday
+2026-04,FL,Keys and key fobs,Shopping mall,,2 PM to 6 PM,Monday
+2026-04,FL,Phones,,,10 AM to 2 PM,Tuesday
+2026-04,FL,Wallets,Parking lot or garage,,12 AM to 6 AM,Monday
+2026-04,FL,Wallets,,,2 PM to 6 PM,Sunday
+2026-04,GA,Wallets,,,10 PM to 12 AM,Monday
+2026-04,GA,Wallets,On public or private transport,Plane,10 AM to 2 PM,Tuesday
+2026-04,GA,Wallets,Shopping mall,,,Monday
+2026-04,GA,Wallets,Parking lot or garage,,6 PM to 10 PM,Friday
+2026-04,IL,Jewelry and watches,,,2 PM to 6 PM,Monday
+2026-04,MA,Wallets,Train station,,2 PM to 6 PM,Wednesday
+2026-04,MD,Wallets,Downtown / city center,,6 PM to 10 PM,Tuesday
+2026-04,MI,Other or unclassified,,,,Saturday
+2026-04,MI,Wallets,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-04,MI,Wallets,,,10 AM to 2 PM,Thursday
+2026-04,MN,Bags and luggage,Park,,6 AM to 10 AM,Friday
+2026-04,MN,"IDs, cards and documents",Street or sidewalk,,,Sunday
+2026-04,MN,Other or unclassified,,,6 PM to 10 PM,Wednesday
+2026-04,MN,Other or unclassified,On public or private transport,,2 PM to 6 PM,Friday
+2026-04,MO,Phones,,,10 AM to 2 PM,Wednesday
+2026-04,NC,Glasses and sunglasses,Movie theater,,6 PM to 10 PM,Thursday
+2026-04,NC,Sports and outdoor gear,,,10 AM to 2 PM,Saturday
+2026-04,NC,Wallets,Park,,,Tuesday
+2026-04,NE,Clothing and accessories,,,10 AM to 2 PM,Thursday
+2026-04,NJ,Bags and luggage,,,2 PM to 6 PM,Saturday
+2026-04,NJ,Keys and key fobs,,,,Saturday
+2026-04,NJ,Other electronics,,,6 PM to 10 PM,Friday
+2026-04,NV,Other or unclassified,Park,,10 AM to 2 PM,Saturday
+2026-04,NY,Jewelry and watches,Park,,2 PM to 6 PM,Saturday
+2026-04,PA,Clothing and accessories,Shopping mall,,2 PM to 6 PM,Thursday
+2026-04,PR,Clothing and accessories,Shopping mall,,2 PM to 6 PM,Sunday
+2026-04,PR,Other electronics,,,2 PM to 6 PM,Tuesday
+2026-04,SD,Bags and luggage,Train station,,12 AM to 6 AM,Monday
+2026-04,TN,Other or unclassified,,,12 AM to 6 AM,
+2026-04,TX,Keys and key fobs,,,,Wednesday
+2026-04,TX,Wallets,Gym,,6 PM to 10 PM,Friday
+2026-04,VA,Bags and luggage,Shopping mall,,2 PM to 6 PM,Saturday
+2026-04,VA,Glasses and sunglasses,Shopping mall,,2 PM to 6 PM,Sunday
+2026-04,VT,Wallets,,,,Monday
+2026-04,WA,Other electronics,,,2 PM to 6 PM,Tuesday
+2026-05,CA,Clothing and accessories,Downtown / city center,,6 PM to 10 PM,Sunday
+2026-05,CA,Keys and key fobs,Street or sidewalk,,,Tuesday
+2026-05,CA,Other or unclassified,,,2 PM to 6 PM,Sunday
+2026-05,CA,Phones,,,2 PM to 6 PM,Tuesday
+2026-05,CA,Wallets,Parking lot or garage,,6 PM to 10 PM,Friday
+2026-05,CA,Wallets,Parking lot or garage,,12 AM to 6 AM,Friday
+2026-05,CA,Wallets,,,6 PM to 10 PM,Tuesday
+2026-05,CO,Keys and key fobs,Street or sidewalk,,12 AM to 6 AM,Tuesday
+2026-05,CT,Keys and key fobs,,,2 PM to 6 PM,Tuesday
+2026-05,CT,Phones,,,2 PM to 6 PM,Sunday
+2026-05,CT,Wallets,Gas station,,6 PM to 10 PM,Sunday
+2026-05,DC,Wallets,Downtown / city center,,2 PM to 6 PM,Thursday
+2026-05,FL,Glasses and sunglasses,,,2 PM to 6 PM,Wednesday
+2026-05,FL,Other electronics,Park,,10 AM to 2 PM,Wednesday
+2026-05,FL,Phones,Beach,,,Sunday
+2026-05,FL,Phones,Beach,,2 PM to 6 PM,Monday
+2026-05,FL,Wallets,On public or private transport,,6 PM to 10 PM,Friday
+2026-05,GA,Bags and luggage,,,6 PM to 10 PM,Saturday
+2026-05,GA,Clothing and accessories,,,,Sunday
+2026-05,GA,Clothing and accessories,On public or private transport,Taxi,10 AM to 2 PM,Sunday
+2026-05,GA,Other or unclassified,,,6 PM to 10 PM,Friday
+2026-05,HI,Jewelry and watches,Parking lot or garage,,6 AM to 10 AM,Friday
+2026-05,IL,Clothing and accessories,Downtown / city center,,2 PM to 6 PM,Thursday
+2026-05,IL,Jewelry and watches,,,,Monday
+2026-05,KY,Keys and key fobs,Park,,2 PM to 6 PM,Saturday
+2026-05,MI,Phones,,,2 PM to 6 PM,Saturday
+2026-05,MO,Keys and key fobs,Park,,2 PM to 6 PM,Monday
+2026-05,MS,Jewelry and watches,Street or sidewalk,,10 PM to 12 AM,Saturday
+2026-05,NE,Jewelry and watches,Parking lot or garage,,,Saturday
+2026-05,NJ,Other electronics,Bar,,10 PM to 12 AM,Saturday
+2026-05,NJ,Other or unclassified,,,2 PM to 6 PM,Thursday
+2026-05,NJ,Phones,Shopping mall,,6 PM to 10 PM,Monday
+2026-05,NJ,Wallets,,,,Saturday
+2026-05,NV,Bags and luggage,Park,,6 AM to 10 AM,Saturday
+2026-05,NY,Glasses and sunglasses,Bar,,10 PM to 12 AM,Sunday
+2026-05,NY,Keys and key fobs,On public or private transport,,10 AM to 2 PM,Wednesday
+2026-05,OR,Wallets,,,10 PM to 12 AM,Sunday
+2026-05,PA,Keys and key fobs,,,10 AM to 2 PM,Tuesday
+2026-05,PA,Keys and key fobs,On public or private transport,,10 AM to 2 PM,Saturday
+2026-05,PA,Other electronics,,,2 PM to 6 PM,Tuesday
+2026-05,PR,Other electronics,,,,Wednesday
+2026-05,SC,Bags and luggage,Parking lot or garage,,2 PM to 6 PM,Tuesday
+2026-05,SC,Keys and key fobs,Street or sidewalk,,2 PM to 6 PM,Wednesday
+2026-05,SC,Keys and key fobs,,,,Saturday
+2026-05,SD,Other or unclassified,Downtown / city center,,6 PM to 10 PM,Thursday
+2026-05,SD,Pets,,,6 AM to 10 AM,Saturday
+2026-05,TN,Wallets,Street or sidewalk,,2 PM to 6 PM,
+2026-05,TN,Wallets,,,6 AM to 10 AM,Tuesday
+2026-05,TX,Bags and luggage,,,6 PM to 10 PM,Friday
+2026-05,TX,Glasses and sunglasses,,,,Sunday
+2026-05,TX,Wallets,Parking lot or garage,,10 AM to 2 PM,Tuesday
+2026-05,VA,Keys and key fobs,Shopping mall,,,Saturday
+2026-05,VA,Phones,Shopping mall,,6 PM to 10 PM,Saturday
+2026-06,CA,Glasses and sunglasses,Trail,,2 PM to 6 PM,Sunday
+2026-06,CA,Jewelry and watches,,,2 PM to 6 PM,Friday
+2026-06,CA,Jewelry and watches,,,2 PM to 6 PM,Sunday
+2026-06,CA,Keys and key fobs,,,6 PM to 10 PM,Friday
+2026-06,CA,Other or unclassified,,,10 AM to 2 PM,Saturday
+2026-06,DC,"IDs, cards and documents",,,6 PM to 10 PM,Monday
+2026-06,DC,Keys and key fobs,,,6 PM to 10 PM,Saturday
+2026-06,FL,Glasses and sunglasses,,,2 PM to 6 PM,Friday
+2026-06,FL,Jewelry and watches,Beach,,2 PM to 6 PM,Wednesday
+2026-06,FL,Keys and key fobs,,,10 AM to 2 PM,Monday
+2026-06,FL,Wallets,Park,,6 PM to 10 PM,Monday
+2026-06,GA,Bags and luggage,Street or sidewalk,,6 PM to 10 PM,Thursday
+2026-06,GA,Clothing and accessories,Parking lot or garage,,10 AM to 2 PM,Tuesday
+2026-06,GA,"IDs, cards and documents",,,2 PM to 6 PM,Thursday
+2026-06,GA,"IDs, cards and documents",Downtown / city center,,,Friday
+2026-06,GA,Wallets,,,6 PM to 10 PM,Friday
+2026-06,GA,Wallets,Parking lot or garage,,12 AM to 6 AM,Tuesday
+2026-06,GA,Wallets,,,10 AM to 2 PM,Saturday
+2026-06,MI,Wallets,Street or sidewalk,,12 AM to 6 AM,Monday
+2026-06,MN,Glasses and sunglasses,On public or private transport,Taxi,12 AM to 6 AM,Sunday
+2026-06,MN,Wallets,On public or private transport,,6 AM to 10 AM,Tuesday
+2026-06,MN,Wallets,On public or private transport,,10 AM to 2 PM,Saturday
+2026-06,MS,Other or unclassified,,,6 PM to 10 PM,Tuesday
+2026-06,NJ,Bags and luggage,On public or private transport,Bus,6 AM to 10 AM,Tuesday
+2026-06,NV,Glasses and sunglasses,,,6 PM to 10 PM,Tuesday
+2026-06,NY,Toys and children's items,Downtown / city center,,2 PM to 6 PM,Sunday
+2026-06,NY,Toys and children's items,Downtown / city center,,10 AM to 2 PM,Wednesday
+2026-06,NY,Wallets,,,10 PM to 12 AM,Friday
+2026-06,OH,Wallets,Parking lot or garage,,2 PM to 6 PM,Friday
+2026-06,OH,Wallets,,,6 PM to 10 PM,Monday
+2026-06,OR,Keys and key fobs,,,,Saturday
+2026-06,OR,Other electronics,Trail,,10 AM to 2 PM,Thursday
+2026-06,PA,Other or unclassified,,,6 AM to 10 AM,Friday
+2026-06,SC,Other or unclassified,On public or private transport,,10 AM to 2 PM,Friday
+2026-06,SD,Bags and luggage,Street or sidewalk,,,Saturday
+2026-06,SD,Keys and key fobs,Street or sidewalk,,,Tuesday
+2026-06,TX,Keys and key fobs,,,6 PM to 10 PM,Thursday
+2026-07,AR,Keys and key fobs,Downtown / city center,,6 PM to 10 PM,Saturday
+2026-07,AR,Keys and key fobs,Parking lot or garage,,10 PM to 12 AM,Saturday
+2026-07,AR,Keys and key fobs,Street or sidewalk,,,Friday
+2026-07,AZ,Jewelry and watches,,,,Wednesday
+2026-07,AZ,Medical items,,,2 PM to 6 PM,Tuesday
+2026-07,AZ,Wallets,,,6 PM to 10 PM,Thursday
+2026-07,AZ,Wallets,,,6 PM to 10 PM,Wednesday
+2026-07,CA,Bags and luggage,,,2 PM to 6 PM,Monday
+2026-07,CA,Clothing and accessories,,,2 PM to 6 PM,Saturday
+2026-07,CA,Glasses and sunglasses,,,10 AM to 2 PM,Friday
+2026-07,CA,"IDs, cards and documents",Street or sidewalk,,6 AM to 10 AM,Thursday
+2026-07,CA,"IDs, cards and documents",,,,Friday
+2026-07,CA,Jewelry and watches,Downtown / city center,,2 PM to 6 PM,Thursday
+2026-07,CA,Jewelry and watches,,,6 PM to 10 PM,Tuesday
+2026-07,CA,Keys and key fobs,,,2 PM to 6 PM,Monday
+2026-07,CA,Keys and key fobs,Street or sidewalk,,2 PM to 6 PM,Sunday
+2026-07,CA,Keys and key fobs,,,,Saturday
+2026-07,CA,Other electronics,Street or sidewalk,,,
+2026-07,CA,Other electronics,,,2 PM to 6 PM,Monday
+2026-07,CA,Other electronics,,,2 PM to 6 PM,Friday
+2026-07,CA,Phones,Downtown / city center,,10 AM to 2 PM,Wednesday
+2026-07,CA,Wallets,,,6 PM to 10 PM,Saturday
+2026-07,CA,Wallets,Street or sidewalk,,,Thursday
+2026-07,CA,Wallets,,,6 PM to 10 PM,Tuesday
+2026-07,CO,Bags and luggage,Downtown / city center,,10 PM to 12 AM,Tuesday
+2026-07,CO,Jewelry and watches,Park,,10 AM to 2 PM,Tuesday
+2026-07,CO,Keys and key fobs,,,10 AM to 2 PM,Thursday
+2026-07,CO,Other or unclassified,Street or sidewalk,,6 AM to 10 AM,Tuesday
+2026-07,CO,Wallets,,,2 PM to 6 PM,Sunday
+2026-07,CO,Wallets,,,,Monday
+2026-07,CO,Wallets,,,10 PM to 12 AM,Monday
+2026-07,CT,Clothing and accessories,,,,
+2026-07,CT,Wallets,On public or private transport,Bus,10 AM to 2 PM,Tuesday
+2026-07,CT,Wallets,,,2 PM to 6 PM,Friday
+2026-07,DC,Jewelry and watches,,,2 PM to 6 PM,Monday
+2026-07,DC,Wallets,,,6 PM to 10 PM,Wednesday
+2026-07,FL,Bags and luggage,Downtown / city center,,10 PM to 12 AM,Saturday
+2026-07,FL,Bags and luggage,,,2 PM to 6 PM,Wednesday
+2026-07,FL,Glasses and sunglasses,Beach,,10 AM to 2 PM,Saturday
+2026-07,FL,Jewelry and watches,,,,Monday
+2026-07,FL,Keys and key fobs,,,,Thursday
+2026-07,FL,Other or unclassified,,,10 AM to 2 PM,Wednesday
+2026-07,FL,Phones,Downtown / city center,,2 PM to 6 PM,Friday
+2026-07,FL,Phones,,,6 PM to 10 PM,Wednesday
+2026-07,FL,Wallets,,,2 PM to 6 PM,Sunday
+2026-07,FL,Wallets,Parking lot or garage,,2 PM to 6 PM,Saturday
+2026-07,FL,Wallets,Parking lot or garage,,6 PM to 10 PM,Wednesday
+2026-07,GA,Wallets,,,2 PM to 6 PM,Wednesday
+2026-07,GA,Wallets,On public or private transport,,,Wednesday
+2026-07,HI,Bags and luggage,Airport,,10 AM to 2 PM,Monday
+2026-07,ID,Wallets,Parking lot or garage,,10 PM to 12 AM,Thursday
+2026-07,IL,Phones,Street or sidewalk,,,Monday
+2026-07,IL,Wallets,On public or private transport,,,Sunday
+2026-07,IN,Wallets,,,,Thursday
+2026-07,KS,Phones,,,,Saturday
+2026-07,KY,Other electronics,,,6 PM to 10 PM,Monday
+2026-07,KY,Wallets,Store,,,Monday
+2026-07,KY,Wallets,,,,Thursday
+2026-07,LA,Wallets,,,10 PM to 12 AM,Sunday
+2026-07,LA,Wallets,Street or sidewalk,,12 AM to 6 AM,Saturday
+2026-07,MA,"IDs, cards and documents",,,6 PM to 10 PM,Tuesday
+2026-07,MA,Wallets,Cafe,,10 AM to 2 PM,Thursday
+2026-07,MI,Clothing and accessories,On public or private transport,,6 PM to 10 PM,Saturday
+2026-07,MI,Keys and key fobs,,,6 PM to 10 PM,Saturday
+2026-07,MI,Keys and key fobs,,,2 PM to 6 PM,Tuesday
+2026-07,MI,Medical items,,,2 PM to 6 PM,Thursday
+2026-07,MI,Other or unclassified,,,2 PM to 6 PM,Sunday
+2026-07,MI,Wallets,Park,,,Saturday
+2026-07,MI,Wallets,,,2 PM to 6 PM,Thursday
+2026-07,MN,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Sunday
+2026-07,MO,Bags and luggage,,,2 PM to 6 PM,Thursday
+2026-07,MO,Jewelry and watches,Downtown / city center,,,Tuesday
+2026-07,MO,Wallets,,,2 PM to 6 PM,Thursday
+2026-07,MO,Wallets,,,10 PM to 12 AM,Thursday
+2026-07,MS,Jewelry and watches,Restaurant,,10 PM to 12 AM,Friday
+2026-07,MT,Glasses and sunglasses,Bus stop,,10 AM to 2 PM,Saturday
+2026-07,NC,Glasses and sunglasses,Downtown / city center,,2 PM to 6 PM,Saturday
+2026-07,NC,Jewelry and watches,,,6 PM to 10 PM,Saturday
+2026-07,NC,Other or unclassified,Park,,6 PM to 10 PM,Saturday
+2026-07,NC,Wallets,Park,,6 PM to 10 PM,Saturday
+2026-07,NC,Wallets,Downtown / city center,,,Thursday
+2026-07,NC,Wallets,Parking lot or garage,,6 PM to 10 PM,Thursday
+2026-07,NE,Phones,Store,,10 AM to 2 PM,Wednesday
+2026-07,NE,Wallets,Downtown / city center,,,Sunday
+2026-07,NJ,Bags and luggage,Shopping mall,,2 PM to 6 PM,Sunday
+2026-07,NJ,Glasses and sunglasses,,,,Sunday
+2026-07,NJ,Other electronics,,,,Thursday
+2026-07,NJ,Other electronics,Store,,2 PM to 6 PM,Friday
+2026-07,NJ,Wallets,On public or private transport,,10 AM to 2 PM,Thursday
+2026-07,NM,Other or unclassified,Street or sidewalk,,6 PM to 10 PM,Wednesday
+2026-07,NM,Wallets,Parking lot or garage,,6 AM to 10 AM,Monday
+2026-07,NV,Bags and luggage,On public or private transport,,10 AM to 2 PM,Saturday
+2026-07,NY,Bags and luggage,,,2 PM to 6 PM,Thursday
+2026-07,NY,Bags and luggage,,,12 AM to 6 AM,Sunday
+2026-07,NY,Bags and luggage,,,12 AM to 6 AM,Monday
+2026-07,NY,Bags and luggage,Shopping mall,,,Saturday
+2026-07,NY,Phones,,,12 AM to 6 AM,Saturday
+2026-07,NY,Toys and children's items,,,2 PM to 6 PM,Friday
+2026-07,OH,Wallets,Parking lot or garage,,,Saturday
+2026-07,OH,Wallets,Parking lot or garage,,,Monday
+2026-07,OK,Bags and luggage,,,6 PM to 10 PM,Saturday
+2026-07,OK,Bags and luggage,,,12 AM to 6 AM,Saturday
+2026-07,OK,Jewelry and watches,,,,Sunday
+2026-07,OK,Keys and key fobs,,,6 PM to 10 PM,Tuesday
+2026-07,OK,Wallets,Parking lot or garage,,6 PM to 10 PM,Sunday
+2026-07,OR,Keys and key fobs,Street or sidewalk,,,Sunday
+2026-07,OR,Wallets,Downtown / city center,,10 AM to 2 PM,Saturday
+2026-07,PA,Clothing and accessories,,,10 PM to 12 AM,Thursday
+2026-07,PA,Jewelry and watches,Downtown / city center,,,Monday
+2026-07,PA,Wallets,,,,Thursday
+2026-07,PA,Wallets,Street or sidewalk,,10 PM to 12 AM,Thursday
+2026-07,PR,Jewelry and watches,,,,Saturday
+2026-07,RI,Keys and key fobs,Street or sidewalk,,,Friday
+2026-07,SC,Bags and luggage,,,12 AM to 6 AM,Saturday
+2026-07,SC,Glasses and sunglasses,,,2 PM to 6 PM,Wednesday
+2026-07,SC,Glasses and sunglasses,Park,,6 PM to 10 PM,Wednesday
+2026-07,SC,Glasses and sunglasses,Beach,,2 PM to 6 PM,Friday
+2026-07,SC,Jewelry and watches,Beach,,10 AM to 2 PM,Thursday
+2026-07,SC,Phones,,,10 AM to 2 PM,Monday
+2026-07,SC,Toys and children's items,,,,
+2026-07,TX,Wallets,,,2 PM to 6 PM,Sunday
+2026-07,VA,"IDs, cards and documents",Shopping mall,,6 PM to 10 PM,Monday
+2026-07,VA,"IDs, cards and documents",Shopping mall,,,Friday
+2026-07,VA,Keys and key fobs,Parking lot or garage,,,Wednesday
+2026-07,VA,Keys and key fobs,,,,Saturday
+2026-07,WA,"IDs, cards and documents",,,12 AM to 6 AM,Wednesday
+2026-07,WI,Bags and luggage,Street or sidewalk,,12 AM to 6 AM,Sunday
+2026-07,WI,"IDs, cards and documents",Shopping mall,,2 PM to 6 PM,Sunday
+2026-08,AL,Wallets,Airport,,6 AM to 10 AM,Wednesday
+2026-08,AL,Wallets,,,6 PM to 10 PM,Friday
+2026-08,AR,Keys and key fobs,,,2 PM to 6 PM,Tuesday
+2026-08,AZ,Bags and luggage,Restaurant,,6 PM to 10 PM,Saturday
+2026-08,AZ,"IDs, cards and documents",Street or sidewalk,,,Saturday
+2026-08,AZ,Jewelry and watches,,,2 PM to 6 PM,Friday
+2026-08,CA,Bags and luggage,,,,
+2026-08,CA,Bags and luggage,Beach,,10 PM to 12 AM,Saturday
+2026-08,CA,Bags and luggage,,,2 PM to 6 PM,Friday
+2026-08,CA,"IDs, cards and documents",,,2 PM to 6 PM,Sunday
+2026-08,CA,Jewelry and watches,,,6 PM to 10 PM,Tuesday
+2026-08,CA,Jewelry and watches,Street or sidewalk,,2 PM to 6 PM,Tuesday
+2026-08,CA,Keys and key fobs,,,2 PM to 6 PM,Friday
+2026-08,CA,Keys and key fobs,,,,Saturday
+2026-08,CA,Keys and key fobs,Street or sidewalk,,,Sunday
+2026-08,CA,Other electronics,Shopping mall,,2 PM to 6 PM,Saturday
+2026-08,CA,Other or unclassified,,,,Saturday
+2026-08,CA,Other or unclassified,Downtown / city center,,2 PM to 6 PM,Thursday
+2026-08,CA,Other or unclassified,Street or sidewalk,,,Wednesday
+2026-08,CA,Phones,Beach,,6 PM to 10 PM,Friday
+2026-08,CA,Toys and children's items,,,2 PM to 6 PM,Thursday
+2026-08,CA,Toys and children's items,,,6 AM to 10 AM,Saturday
+2026-08,CA,Wallets,Street or sidewalk,,10 PM to 12 AM,Wednesday
+2026-08,CA,Wallets,,,,Sunday
+2026-08,CA,Wallets,Park,,2 PM to 6 PM,Sunday
+2026-08,CA,Wallets,Downtown / city center,,,Monday
+2026-08,CA,Wallets,Downtown / city center,Subway,10 AM to 2 PM,Friday
+2026-08,CA,Wallets,Street or sidewalk,,,Friday
+2026-08,CA,Wallets,,,,Monday
+2026-08,CA,Wallets,,,,Monday
+2026-08,CA,Wallets,,,,Tuesday
+2026-08,CA,Wallets,,,,Saturday
+2026-08,CA,Wallets,Street or sidewalk,,12 AM to 6 AM,Friday
+2026-08,CA,Wallets,Bar,,10 PM to 12 AM,Saturday
+2026-08,CA,Wallets,,,10 AM to 2 PM,Friday
+2026-08,CA,Wallets,,,10 AM to 2 PM,Saturday
+2026-08,CO,Bags and luggage,On public or private transport,Rideshare (Uber/Lyft),,Saturday
+2026-08,CO,Jewelry and watches,,,10 AM to 2 PM,
+2026-08,CO,Keys and key fobs,,,,Sunday
+2026-08,CO,Keys and key fobs,,,,Monday
+2026-08,CO,Keys and key fobs,Street or sidewalk,,,Sunday
+2026-08,CO,Other or unclassified,,,,Monday
+2026-08,CO,Sports and outdoor gear,,,10 PM to 12 AM,Saturday
+2026-08,CO,Toys and children's items,,,10 AM to 2 PM,Sunday
+2026-08,CO,Wallets,Street or sidewalk,,,
+2026-08,CO,Wallets,Parking lot or garage,,,Thursday
+2026-08,CO,Wallets,,,2 PM to 6 PM,Tuesday
+2026-08,CO,Wallets,,,10 PM to 12 AM,Friday
+2026-08,CO,Wallets,Shopping mall,,,Saturday
+2026-08,CT,Jewelry and watches,Street or sidewalk,,10 PM to 12 AM,Saturday
+2026-08,CT,Other or unclassified,Downtown / city center,,2 PM to 6 PM,Monday
+2026-08,CT,Wallets,,,,Saturday
+2026-08,FL,Clothing and accessories,Park,,6 PM to 10 PM,Thursday
+2026-08,FL,"IDs, cards and documents",Street or sidewalk,,,Wednesday
+2026-08,FL,Jewelry and watches,,,10 AM to 2 PM,Tuesday
+2026-08,FL,Keys and key fobs,Street or sidewalk,,6 AM to 10 AM,Monday
+2026-08,FL,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Tuesday
+2026-08,FL,Keys and key fobs,,,10 AM to 2 PM,Friday
+2026-08,FL,Phones,,,6 AM to 10 AM,Saturday
+2026-08,FL,Wallets,,,2 PM to 6 PM,Saturday
+2026-08,FL,Wallets,Restaurant,,10 PM to 12 AM,Saturday
+2026-08,FL,Wallets,Downtown / city center,,12 AM to 6 AM,Sunday
+2026-08,FL,Wallets,,,12 AM to 6 AM,Sunday
+2026-08,GA,Bags and luggage,,,10 AM to 2 PM,Saturday
+2026-08,GA,Other or unclassified,Parking lot or garage,,,
+2026-08,GA,Wallets,Parking lot or garage,,,Tuesday
+2026-08,GA,Wallets,On public or private transport,,,Tuesday
+2026-08,HI,Jewelry and watches,,,,Sunday
+2026-08,HI,Jewelry and watches,,,10 AM to 2 PM,Thursday
+2026-08,HI,Keys and key fobs,Street or sidewalk,,,Friday
+2026-08,HI,Other or unclassified,Street or sidewalk,,,Tuesday
+2026-08,HI,Other or unclassified,,,6 PM to 10 PM,Tuesday
+2026-08,HI,Phones,,,2 PM to 6 PM,Tuesday
+2026-08,HI,Wallets,,,6 AM to 10 AM,Monday
+2026-08,ID,Other electronics,Downtown / city center,,10 PM to 12 AM,Friday
+2026-08,ID,Other or unclassified,Street or sidewalk,,6 AM to 10 AM,Friday
+2026-08,ID,Wallets,,,2 PM to 6 PM,Thursday
+2026-08,IL,Bags and luggage,,,6 PM to 10 PM,Friday
+2026-08,IL,Bags and luggage,,,10 PM to 12 AM,Friday
+2026-08,IL,Jewelry and watches,,,10 AM to 2 PM,Thursday
+2026-08,IL,Jewelry and watches,Beach,,12 AM to 6 AM,Sunday
+2026-08,IL,Keys and key fobs,Beach,,12 AM to 6 AM,Sunday
+2026-08,IL,Phones,On public or private transport,,6 AM to 10 AM,Wednesday
+2026-08,IL,Phones,,,6 PM to 10 PM,Monday
+2026-08,IN,Keys and key fobs,Street or sidewalk,,,Thursday
+2026-08,KS,Keys and key fobs,,,10 AM to 2 PM,Friday
+2026-08,KS,Keys and key fobs,,,,Friday
+2026-08,KY,Bags and luggage,Downtown / city center,,12 AM to 6 AM,Saturday
+2026-08,KY,Jewelry and watches,Downtown / city center,,,
+2026-08,KY,Keys and key fobs,,,10 AM to 2 PM,Tuesday
+2026-08,KY,Keys and key fobs,,,,Saturday
+2026-08,KY,Keys and key fobs,,,6 PM to 10 PM,Monday
+2026-08,KY,Phones,Downtown / city center,Rideshare (Uber/Lyft),2 PM to 6 PM,Tuesday
+2026-08,KY,Phones,,,12 AM to 6 AM,Saturday
+2026-08,KY,Wallets,Parking lot or garage,,,Friday
+2026-08,KY,Wallets,,,,Friday
+2026-08,KY,Wallets,Downtown / city center,,2 PM to 6 PM,Wednesday
+2026-08,KY,Wallets,Gas station,,2 PM to 6 PM,Monday
+2026-08,LA,Wallets,,,10 PM to 12 AM,Saturday
+2026-08,MD,Wallets,Parking lot or garage,,2 PM to 6 PM,Tuesday
+2026-08,MI,Bags and luggage,,,6 PM to 10 PM,Sunday
+2026-08,MI,Jewelry and watches,,,,
+2026-08,MI,Phones,,,2 PM to 6 PM,Monday
+2026-08,MI,Wallets,Restaurant,,2 PM to 6 PM,Friday
+2026-08,MN,Jewelry and watches,Airport,,6 AM to 10 AM,
+2026-08,MN,Other or unclassified,Street or sidewalk,,10 AM to 2 PM,Monday
+2026-08,MN,Wallets,Street or sidewalk,,10 PM to 12 AM,Saturday
+2026-08,NC,Jewelry and watches,Parking lot or garage,,10 AM to 2 PM,Thursday
+2026-08,NC,Jewelry and watches,,,6 AM to 10 AM,Thursday
+2026-08,NC,Wallets,,,2 PM to 6 PM,Friday
+2026-08,NC,Wallets,,,,Saturday
+2026-08,NC,Wallets,,,,Friday
+2026-08,NE,Other electronics,,,2 PM to 6 PM,Thursday
+2026-08,NE,Wallets,,,,Saturday
+2026-08,NJ,Glasses and sunglasses,Cafe,,6 PM to 10 PM,Monday
+2026-08,NJ,"IDs, cards and documents",,,10 AM to 2 PM,Friday
+2026-08,NJ,Keys and key fobs,,,12 AM to 6 AM,Saturday
+2026-08,NJ,Other or unclassified,,,10 AM to 2 PM,Wednesday
+2026-08,NJ,Pets,,,6 AM to 10 AM,Saturday
+2026-08,NJ,Sports and outdoor gear,Shopping mall,,12 AM to 6 AM,Saturday
+2026-08,NM,Bags and luggage,,,6 PM to 10 PM,Wednesday
+2026-08,NM,Wallets,Street or sidewalk,,,Friday
+2026-08,NM,Wallets,,,2 PM to 6 PM,Sunday
+2026-08,NV,Wallets,Cafe,,6 PM to 10 PM,Sunday
+2026-08,NY,Bags and luggage,,,12 AM to 6 AM,Sunday
+2026-08,NY,Jewelry and watches,Street or sidewalk,,6 AM to 10 AM,Friday
+2026-08,NY,Jewelry and watches,Shopping mall,,,Monday
+2026-08,NY,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Friday
+2026-08,NY,Other electronics,,,10 AM to 2 PM,Friday
+2026-08,NY,Wallets,,,6 AM to 10 AM,Sunday
+2026-08,NY,Wallets,,,2 PM to 6 PM,Tuesday
+2026-08,NY,Wallets,Parking lot or garage,,10 AM to 2 PM,Thursday
+2026-08,NY,Wallets,,,6 PM to 10 PM,Monday
+2026-08,OH,Keys and key fobs,,,,Saturday
+2026-08,OH,Phones,,,2 PM to 6 PM,Sunday
+2026-08,OH,Wallets,Street or sidewalk,,,Thursday
+2026-08,OH,Wallets,,,2 PM to 6 PM,Friday
+2026-08,OK,Jewelry and watches,Parking lot or garage,,2 PM to 6 PM,Wednesday
+2026-08,OK,Jewelry and watches,,,2 PM to 6 PM,Monday
+2026-08,OK,Jewelry and watches,,,,Monday
+2026-08,OK,Keys and key fobs,,,12 AM to 6 AM,Sunday
+2026-08,OK,Wallets,Street or sidewalk,,2 PM to 6 PM,Sunday
+2026-08,OK,Wallets,,,12 AM to 6 AM,Monday
+2026-08,OK,Wallets,Street or sidewalk,,12 AM to 6 AM,Friday
+2026-08,OK,Wallets,,,10 PM to 12 AM,Friday
+2026-08,OR,"IDs, cards and documents",,,,Friday
+2026-08,PA,Bags and luggage,Street or sidewalk,,,Saturday
+2026-08,PA,Other electronics,Street or sidewalk,,6 PM to 10 PM,Sunday
+2026-08,PA,Toys and children's items,,,10 AM to 2 PM,
+2026-08,PA,Wallets,,,6 PM to 10 PM,Tuesday
+2026-08,PA,Wallets,Park,,10 AM to 2 PM,Sunday
+2026-08,PA,Wallets,Park,,12 AM to 6 AM,Tuesday
+2026-08,PR,Bags and luggage,Parking lot or garage,,6 PM to 10 PM,Saturday
+2026-08,PR,Wallets,,,6 PM to 10 PM,Thursday
+2026-08,SC,Bags and luggage,,,10 AM to 2 PM,Saturday
+2026-08,SC,Bags and luggage,,,6 PM to 10 PM,Wednesday
+2026-08,SC,Bags and luggage,,,2 PM to 6 PM,Tuesday
+2026-08,SC,Glasses and sunglasses,,,10 AM to 2 PM,Saturday
+2026-08,SC,Glasses and sunglasses,Beach,,2 PM to 6 PM,Saturday
+2026-08,SC,Glasses and sunglasses,,,10 AM to 2 PM,Monday
+2026-08,SC,Glasses and sunglasses,Beach,,,Saturday
+2026-08,SC,Glasses and sunglasses,,,6 PM to 10 PM,Thursday
+2026-08,SC,Glasses and sunglasses,,,10 AM to 2 PM,Sunday
+2026-08,SC,"IDs, cards and documents",Street or sidewalk,,2 PM to 6 PM,Friday
+2026-08,SC,Jewelry and watches,,,6 PM to 10 PM,Tuesday
+2026-08,SC,Jewelry and watches,,,2 PM to 6 PM,
+2026-08,SC,Jewelry and watches,,,6 PM to 10 PM,Thursday
+2026-08,SC,Jewelry and watches,,,,
+2026-08,SC,Other electronics,,,2 PM to 6 PM,Saturday
+2026-08,SC,Other electronics,,,,Sunday
+2026-08,SC,Other electronics,Park,,10 AM to 2 PM,Saturday
+2026-08,SC,Other or unclassified,,,6 PM to 10 PM,Saturday
+2026-08,SC,Phones,Restaurant,,6 PM to 10 PM,Sunday
+2026-08,SC,Wallets,Street or sidewalk,,,
+2026-08,SC,Wallets,Parking lot or garage,,,Thursday
+2026-08,SC,Wallets,Street or sidewalk,,12 AM to 6 AM,Friday
+2026-08,TN,Bags and luggage,,,2 PM to 6 PM,Thursday
+2026-08,TN,Keys and key fobs,,,12 AM to 6 AM,Saturday
+2026-08,TN,Keys and key fobs,,,6 AM to 10 AM,Monday
+2026-08,TN,Wallets,Gas station,,12 AM to 6 AM,Wednesday
+2026-08,TX,Bags and luggage,On public or private transport,Bus,10 PM to 12 AM,Tuesday
+2026-08,TX,Jewelry and watches,Parking lot or garage,,6 PM to 10 PM,Saturday
+2026-08,TX,Wallets,,,6 PM to 10 PM,Friday
+2026-08,TX,Wallets,,,6 PM to 10 PM,Friday
+2026-08,TX,Wallets,,,2 PM to 6 PM,Wednesday
+2026-08,VA,Bags and luggage,,,,Monday
+2026-08,VA,Glasses and sunglasses,,,6 PM to 10 PM,Monday
+2026-08,VA,Wallets,,,10 AM to 2 PM,Tuesday
+2026-08,VA,Wallets,,,6 PM to 10 PM,Wednesday
+2026-08,WA,Clothing and accessories,Train station,Train,6 AM to 10 AM,Tuesday
+2026-08,WA,Glasses and sunglasses,,,2 PM to 6 PM,Friday
+2026-08,WA,Keys and key fobs,,,,Saturday
+2026-08,WA,Wallets,,,10 AM to 2 PM,Tuesday
+2026-08,WI,Bags and luggage,Parking lot or garage,,10 AM to 2 PM,Saturday
+2026-08,WI,Clothing and accessories,,,6 PM to 10 PM,Monday
+2026-08,WI,Keys and key fobs,Bar,,10 PM to 12 AM,Friday
+2026-08,WI,Other electronics,Shopping mall,,,Tuesday
+2026-08,WI,Wallets,,,10 AM to 2 PM,Monday
+2026-09,AK,Keys and key fobs,Bar,,12 AM to 6 AM,Friday
+2026-09,AK,Keys and key fobs,Bar,,12 AM to 6 AM,Saturday
+2026-09,AR,Jewelry and watches,,,2 PM to 6 PM,Thursday
+2026-09,AZ,Keys and key fobs,Bar,,6 PM to 10 PM,Wednesday
+2026-09,AZ,Keys and key fobs,,,10 PM to 12 AM,Friday
+2026-09,AZ,Keys and key fobs,,,,Thursday
+2026-09,AZ,Other electronics,Downtown / city center,,12 AM to 6 AM,Wednesday
+2026-09,AZ,Other electronics,,,6 PM to 10 PM,Saturday
+2026-09,AZ,Phones,,,6 PM to 10 PM,Wednesday
+2026-09,AZ,Wallets,,,6 PM to 10 PM,Friday
+2026-09,CA,Bags and luggage,,,10 AM to 2 PM,Monday
+2026-09,CA,Bags and luggage,Parking lot or garage,,2 PM to 6 PM,Saturday
+2026-09,CA,Bags and luggage,Beach,,12 AM to 6 AM,Sunday
+2026-09,CA,Glasses and sunglasses,,,10 AM to 2 PM,Thursday
+2026-09,CA,"IDs, cards and documents",Bar,,12 AM to 6 AM,Monday
+2026-09,CA,"IDs, cards and documents",On public or private transport,Bus,10 AM to 2 PM,Friday
+2026-09,CA,Jewelry and watches,,,6 PM to 10 PM,Sunday
+2026-09,CA,Jewelry and watches,,,10 PM to 12 AM,Saturday
+2026-09,CA,Jewelry and watches,,,10 AM to 2 PM,Tuesday
+2026-09,CA,Keys and key fobs,,,2 PM to 6 PM,Wednesday
+2026-09,CA,Keys and key fobs,,,6 PM to 10 PM,Sunday
+2026-09,CA,Keys and key fobs,Downtown / city center,,6 PM to 10 PM,Friday
+2026-09,CA,Keys and key fobs,Street or sidewalk,,,Saturday
+2026-09,CA,Keys and key fobs,,,10 PM to 12 AM,
+2026-09,CA,Other electronics,,,10 AM to 2 PM,Friday
+2026-09,CA,Other electronics,Shopping mall,,10 AM to 2 PM,
+2026-09,CA,Other electronics,,,2 PM to 6 PM,Tuesday
+2026-09,CA,Other or unclassified,,,10 AM to 2 PM,Wednesday
+2026-09,CA,Phones,,,6 PM to 10 PM,Tuesday
+2026-09,CA,Phones,,,,Sunday
+2026-09,CA,Wallets,,,2 PM to 6 PM,Sunday
+2026-09,CA,Wallets,Street or sidewalk,,,Sunday
+2026-09,CA,Wallets,,,,Thursday
+2026-09,CA,Wallets,On public or private transport,Rideshare (Uber/Lyft),10 PM to 12 AM,Saturday
+2026-09,CA,Wallets,,,,Sunday
+2026-09,CA,Wallets,Street or sidewalk,,12 AM to 6 AM,Sunday
+2026-09,CA,Wallets,Bar,,12 AM to 6 AM,Saturday
+2026-09,CA,Wallets,On public or private transport,,,Thursday
+2026-09,CA,Wallets,Street or sidewalk,,,
+2026-09,CA,Wallets,,,,Sunday
+2026-09,CA,Wallets,,,2 PM to 6 PM,Monday
+2026-09,CA,Wallets,,,,Friday
+2026-09,CA,Wallets,Gas station,,10 AM to 2 PM,Monday
+2026-09,CO,Bags and luggage,Parking lot or garage,,10 AM to 2 PM,Monday
+2026-09,CO,Bags and luggage,,,,Friday
+2026-09,CO,Clothing and accessories,,,2 PM to 6 PM,Saturday
+2026-09,CO,Jewelry and watches,Parking lot or garage,,10 AM to 2 PM,Friday
+2026-09,CO,Jewelry and watches,Street or sidewalk,,,Saturday
+2026-09,CO,Keys and key fobs,Downtown / city center,,12 AM to 6 AM,Sunday
+2026-09,CO,Other electronics,Downtown / city center,,6 PM to 10 PM,Thursday
+2026-09,CO,Wallets,Street or sidewalk,,,Saturday
+2026-09,CT,Bags and luggage,,,10 AM to 2 PM,Saturday
+2026-09,CT,Bags and luggage,,,10 AM to 2 PM,
+2026-09,CT,Pets,,,,Tuesday
+2026-09,DC,Keys and key fobs,Street or sidewalk,,10 PM to 12 AM,Friday
+2026-09,DE,Wallets,Street or sidewalk,,6 PM to 10 PM,Thursday
+2026-09,FL,Glasses and sunglasses,,,10 AM to 2 PM,Tuesday
+2026-09,FL,Jewelry and watches,Restaurant,,6 PM to 10 PM,Thursday
+2026-09,FL,Keys and key fobs,Park,,6 PM to 10 PM,Thursday
+2026-09,FL,Other electronics,Park,,,Saturday
+2026-09,FL,Other or unclassified,Park,,6 PM to 10 PM,Tuesday
+2026-09,FL,Other or unclassified,,,6 PM to 10 PM,Thursday
+2026-09,FL,Phones,,,10 PM to 12 AM,Monday
+2026-09,FL,Wallets,,,6 PM to 10 PM,Sunday
+2026-09,FL,Wallets,,,,Sunday
+2026-09,GA,Clothing and accessories,,,2 PM to 6 PM,Monday
+2026-09,GA,Jewelry and watches,,,10 AM to 2 PM,Tuesday
+2026-09,GA,Keys and key fobs,Downtown / city center,,,Saturday
+2026-09,GA,Other or unclassified,,,6 PM to 10 PM,Tuesday
+2026-09,GA,Phones,,,6 PM to 10 PM,Saturday
+2026-09,GA,Wallets,Parking lot or garage,,,Saturday
+2026-09,GA,Wallets,Cafe,,,Saturday
+2026-09,GA,Wallets,Street or sidewalk,,,Thursday
+2026-09,GA,Wallets,,,12 AM to 6 AM,Sunday
+2026-09,IA,Glasses and sunglasses,Street or sidewalk,,2 PM to 6 PM,Saturday
+2026-09,ID,Bags and luggage,,,6 PM to 10 PM,Tuesday
+2026-09,ID,Glasses and sunglasses,,,2 PM to 6 PM,Saturday
+2026-09,ID,Jewelry and watches,Parking lot or garage,,,Saturday
+2026-09,IL,Bags and luggage,Subway station,Subway,10 PM to 12 AM,Saturday
+2026-09,IL,Glasses and sunglasses,,,6 AM to 10 AM,Tuesday
+2026-09,IL,Jewelry and watches,,,6 PM to 10 PM,Saturday
+2026-09,IL,Keys and key fobs,,,6 PM to 10 PM,Wednesday
+2026-09,IL,Other electronics,On public or private transport,Bus,6 AM to 10 AM,Tuesday
+2026-09,IL,Other or unclassified,,,12 AM to 6 AM,Saturday
+2026-09,IL,Other or unclassified,On public or private transport,Subway,10 AM to 2 PM,Monday
+2026-09,IL,Phones,,,,Friday
+2026-09,IL,Phones,Downtown / city center,,6 PM to 10 PM,Saturday
+2026-09,IL,Phones,,,2 PM to 6 PM,Saturday
+2026-09,IL,Wallets,Street or sidewalk,,10 PM to 12 AM,Friday
+2026-09,IL,Wallets,Train station,Train,10 AM to 2 PM,Monday
+2026-09,IL,Wallets,Street or sidewalk,,6 AM to 10 AM,Saturday
+2026-09,IL,Wallets,,,2 PM to 6 PM,Thursday
+2026-09,IN,Cash,,,6 PM to 10 PM,Thursday
+2026-09,IN,Wallets,Shopping mall,,,Monday
+2026-09,KS,"IDs, cards and documents",,,,
+2026-09,KS,Other or unclassified,,,6 PM to 10 PM,Monday
+2026-09,KS,Wallets,,,6 PM to 10 PM,Tuesday
+2026-09,KY,Keys and key fobs,,,10 AM to 2 PM,Wednesday
+2026-09,KY,Other or unclassified,Street or sidewalk,,6 PM to 10 PM,Wednesday
+2026-09,KY,Phones,,,,Friday
+2026-09,KY,Wallets,Downtown / city center,,12 AM to 6 AM,Sunday
+2026-09,KY,Wallets,Downtown / city center,,6 PM to 10 PM,Sunday
+2026-09,KY,Wallets,,,6 PM to 10 PM,Friday
+2026-09,KY,Wallets,,,6 PM to 10 PM,Monday
+2026-09,KY,Wallets,,,10 PM to 12 AM,Sunday
+2026-09,LA,Other or unclassified,,,10 PM to 12 AM,Wednesday
+2026-09,LA,Wallets,,,2 PM to 6 PM,Monday
+2026-09,MA,Keys and key fobs,Gym,,6 PM to 10 PM,Wednesday
+2026-09,MA,Other electronics,Downtown / city center,,,Tuesday
+2026-09,MA,Wallets,Downtown / city center,,2 PM to 6 PM,Tuesday
+2026-09,MD,Keys and key fobs,,,2 PM to 6 PM,Wednesday
+2026-09,MD,Wallets,Shopping mall,,2 PM to 6 PM,Monday
+2026-09,MD,Wallets,,,6 AM to 10 AM,Monday
+2026-09,MD,Wallets,,,2 PM to 6 PM,Saturday
+2026-09,MD,Wallets,Store,,,Thursday
+2026-09,MI,Bags and luggage,Street or sidewalk,,6 PM to 10 PM,Sunday
+2026-09,MI,Glasses and sunglasses,,,6 PM to 10 PM,Sunday
+2026-09,MI,Jewelry and watches,,,10 AM to 2 PM,Saturday
+2026-09,MI,Other electronics,Street or sidewalk,,,Tuesday
+2026-09,MI,Phones,,,12 AM to 6 AM,Friday
+2026-09,MI,Wallets,Street or sidewalk,,10 PM to 12 AM,Tuesday
+2026-09,MN,Bags and luggage,,,2 PM to 6 PM,Monday
+2026-09,MN,Glasses and sunglasses,,,2 PM to 6 PM,Friday
+2026-09,MN,Keys and key fobs,Street or sidewalk,,6 AM to 10 AM,Monday
+2026-09,MN,Other electronics,,,,Monday
+2026-09,MN,Other electronics,,,10 AM to 2 PM,Friday
+2026-09,MN,Phones,,,,Monday
+2026-09,MN,Wallets,,,6 AM to 10 AM,Thursday
+2026-09,MN,Wallets,Downtown / city center,Rideshare (Uber/Lyft),,Wednesday
+2026-09,MN,Wallets,,,6 PM to 10 PM,Sunday
+2026-09,MO,Jewelry and watches,Park,,10 PM to 12 AM,Tuesday
+2026-09,MO,Wallets,,,,Sunday
+2026-09,MS,Keys and key fobs,Bar,,12 AM to 6 AM,Saturday
+2026-09,MS,Pets,,,,Saturday
+2026-09,NC,Clothing and accessories,,,,Saturday
+2026-09,NC,Clothing and accessories,,,,Wednesday
+2026-09,NC,"IDs, cards and documents",Downtown / city center,,,Tuesday
+2026-09,NC,Keys and key fobs,,,6 PM to 10 PM,Thursday
+2026-09,NC,Keys and key fobs,,,,Saturday
+2026-09,NC,Other or unclassified,Park,,6 PM to 10 PM,Tuesday
+2026-09,NC,Sports and outdoor gear,,,10 AM to 2 PM,Friday
+2026-09,NC,Wallets,,,,Sunday
+2026-09,NC,Wallets,,,10 AM to 2 PM,Friday
+2026-09,NC,Wallets,Restaurant,,2 PM to 6 PM,Tuesday
+2026-09,NE,Bags and luggage,Street or sidewalk,,10 PM to 12 AM,Sunday
+2026-09,NE,Wallets,,,,Friday
+2026-09,NE,Wallets,,,6 PM to 10 PM,Sunday
+2026-09,NJ,Pets,,,2 PM to 6 PM,Wednesday
+2026-09,NJ,Phones,Shopping mall,,6 PM to 10 PM,Thursday
+2026-09,NJ,Phones,,,10 PM to 12 AM,Thursday
+2026-09,NJ,Wallets,Parking lot or garage,,10 AM to 2 PM,Friday
+2026-09,NJ,Wallets,Street or sidewalk,,10 AM to 2 PM,Tuesday
+2026-09,NJ,Wallets,,,,Tuesday
+2026-09,NJ,Wallets,Street or sidewalk,,2 PM to 6 PM,Tuesday
+2026-09,NM,Clothing and accessories,Parking lot or garage,,10 PM to 12 AM,Friday
+2026-09,NM,"IDs, cards and documents",,,10 PM to 12 AM,Monday
+2026-09,NM,Keys and key fobs,Parking lot or garage,,10 PM to 12 AM,Tuesday
+2026-09,NV,"IDs, cards and documents",,,6 PM to 10 PM,Thursday
+2026-09,NV,Other electronics,Downtown / city center,Bus,,Monday
+2026-09,NV,Wallets,Downtown / city center,,12 AM to 6 AM,Sunday
+2026-09,NV,Wallets,,,6 PM to 10 PM,Sunday
+2026-09,NY,Bags and luggage,Downtown / city center,,6 PM to 10 PM,Friday
+2026-09,NY,Bags and luggage,Street or sidewalk,,12 AM to 6 AM,Saturday
+2026-09,NY,"IDs, cards and documents",,,,Monday
+2026-09,NY,Jewelry and watches,,,,Monday
+2026-09,NY,Keys and key fobs,Street or sidewalk,,,Friday
+2026-09,NY,Medical items,,,,
+2026-09,NY,Other or unclassified,,,2 PM to 6 PM,Sunday
+2026-09,NY,Toys and children's items,On public or private transport,Subway,2 PM to 6 PM,Friday
+2026-09,NY,Wallets,,,12 AM to 6 AM,Friday
+2026-09,NY,Wallets,Street or sidewalk,,,Friday
+2026-09,NY,Wallets,Cafe,,10 AM to 2 PM,Friday
+2026-09,NY,Wallets,,,6 PM to 10 PM,Friday
+2026-09,NY,Wallets,Street or sidewalk,,2 PM to 6 PM,Thursday
+2026-09,NY,Wallets,,,2 PM to 6 PM,Sunday
+2026-09,NY,Wallets,Restaurant,,6 PM to 10 PM,Wednesday
+2026-09,NY,Wallets,Street or sidewalk,,6 PM to 10 PM,Monday
+2026-09,OH,Glasses and sunglasses,On public or private transport,,2 PM to 6 PM,Monday
+2026-09,OH,Other electronics,,,10 AM to 2 PM,Sunday
+2026-09,OH,Phones,Park,,6 PM to 10 PM,Sunday
+2026-09,OH,Wallets,Parking lot or garage,,10 AM to 2 PM,Thursday
+2026-09,OK,Bags and luggage,,,10 PM to 12 AM,Friday
+2026-09,OK,Jewelry and watches,,,10 AM to 2 PM,Wednesday
+2026-09,OK,Jewelry and watches,,,10 AM to 2 PM,Wednesday
+2026-09,OK,Keys and key fobs,,,,Tuesday
+2026-09,OK,Wallets,Street or sidewalk,,2 PM to 6 PM,Wednesday
+2026-09,OK,Wallets,Downtown / city center,,2 PM to 6 PM,Sunday
+2026-09,OK,Wallets,Restaurant,,2 PM to 6 PM,Sunday
+2026-09,OR,Keys and key fobs,,,6 PM to 10 PM,Friday
+2026-09,OR,Other electronics,,,10 AM to 2 PM,Saturday
+2026-09,OR,Wallets,,,2 PM to 6 PM,Monday
+2026-09,OR,Wallets,,,2 PM to 6 PM,Tuesday
+2026-09,PA,Bags and luggage,Street or sidewalk,,6 AM to 10 AM,Thursday
+2026-09,PA,Bags and luggage,Street or sidewalk,,6 PM to 10 PM,Friday
+2026-09,PA,Bags and luggage,Restaurant,Rideshare (Uber/Lyft),6 PM to 10 PM,Wednesday
+2026-09,PA,Jewelry and watches,Downtown / city center,,6 PM to 10 PM,Friday
+2026-09,PA,Jewelry and watches,,,6 AM to 10 AM,
+2026-09,PA,Medical items,Downtown / city center,,,Saturday
+2026-09,PA,Other or unclassified,,,6 PM to 10 PM,Thursday
+2026-09,PA,Wallets,Bus stop,Bus,10 AM to 2 PM,Wednesday
+2026-09,PA,Wallets,Downtown / city center,Rideshare (Uber/Lyft),6 PM to 10 PM,Friday
+2026-09,PR,Keys and key fobs,Street or sidewalk,,10 PM to 12 AM,Tuesday
+2026-09,PR,Other electronics,Downtown / city center,,,Tuesday
+2026-09,SC,Jewelry and watches,,,2 PM to 6 PM,Monday
+2026-09,SC,Jewelry and watches,,,2 PM to 6 PM,Saturday
+2026-09,SC,Jewelry and watches,,,6 PM to 10 PM,Wednesday
+2026-09,SC,Jewelry and watches,,,,Sunday
+2026-09,SC,Medical items,Street or sidewalk,,,Monday
+2026-09,SC,Other electronics,,,10 AM to 2 PM,Monday
+2026-09,SC,Wallets,Airport,,,Monday
+2026-09,SC,Wallets,,,2 PM to 6 PM,Friday
+2026-09,SC,Wallets,,,6 PM to 10 PM,Monday
+2026-09,SC,Wallets,,,,Wednesday
+2026-09,SC,Wallets,,,6 PM to 10 PM,Sunday
+2026-09,SC,Wallets,Movie theater,,6 PM to 10 PM,Saturday
+2026-09,SC,Wallets,,,10 PM to 12 AM,Saturday
+2026-09,SC,Wallets,Bar,,12 AM to 6 AM,Saturday
+2026-09,TX,Bags and luggage,Shopping mall,,6 PM to 10 PM,Saturday
+2026-09,TX,"IDs, cards and documents",Parking lot or garage,,,Friday
+2026-09,TX,Jewelry and watches,,,10 AM to 2 PM,Wednesday
+2026-09,TX,Other electronics,Parking lot or garage,,,Saturday
+2026-09,TX,Other or unclassified,,,6 PM to 10 PM,Thursday
+2026-09,TX,Pets,,,,Friday
+2026-09,TX,Wallets,Street or sidewalk,,6 PM to 10 PM,Sunday
+2026-09,TX,Wallets,Downtown / city center,,12 AM to 6 AM,Tuesday
+2026-09,TX,Wallets,Parking lot or garage,,12 AM to 6 AM,Saturday
+2026-09,TX,Wallets,,,2 PM to 6 PM,Friday
+2026-09,TX,Wallets,,,6 PM to 10 PM,Friday
+2026-09,TX,Wallets,Downtown / city center,,12 AM to 6 AM,Tuesday
+2026-09,TX,Wallets,Street or sidewalk,,,Tuesday
+2026-09,TX,Wallets,Street or sidewalk,,12 AM to 6 AM,Thursday
+2026-09,UT,Other electronics,Street or sidewalk,,6 PM to 10 PM,Monday
+2026-09,VA,"IDs, cards and documents",,,6 AM to 10 AM,Thursday
+2026-09,VA,"IDs, cards and documents",Street or sidewalk,,6 PM to 10 PM,Friday
+2026-09,VA,Jewelry and watches,,,,Friday
+2026-09,VA,Keys and key fobs,Trail,,6 AM to 10 AM,Saturday
+2026-09,VA,Wallets,,,12 AM to 6 AM,Saturday
+2026-09,VA,Wallets,Restaurant,,,Friday
+2026-09,VA,Wallets,Street or sidewalk,,,Sunday
+2026-09,VA,Wallets,Parking lot or garage,,10 AM to 2 PM,Friday
+2026-09,WA,Keys and key fobs,Street or sidewalk,,,Monday
+2026-09,WA,Toys and children's items,Airport,Plane,,
+2026-09,WI,Bags and luggage,Bus stop,Bus,6 PM to 10 PM,Friday
+2026-09,WI,Keys and key fobs,Downtown / city center,,,Sunday
+2026-09,WI,Other or unclassified,,,,Saturday
+2026-09,WI,Wallets,Parking lot or garage,,6 PM to 10 PM,Monday
+2026-09,WV,Wallets,Street or sidewalk,,,
+2026-10,AL,Other or unclassified,,,6 PM to 10 PM,Tuesday
+2026-10,AZ,Other electronics,,,10 AM to 2 PM,Tuesday
+2026-10,AZ,Toys and children's items,,,,Monday
+2026-10,AZ,Wallets,,,6 AM to 10 AM,Friday
+2026-10,AZ,Wallets,,,10 PM to 12 AM,Thursday
+2026-10,CA,Bags and luggage,Street or sidewalk,,,Sunday
+2026-10,CA,Bags and luggage,,,6 PM to 10 PM,Tuesday
+2026-10,CA,Clothing and accessories,,,,Friday
+2026-10,CA,Clothing and accessories,,,2 PM to 6 PM,Sunday
+2026-10,CA,Clothing and accessories,,,,Monday
+2026-10,CA,Clothing and accessories,,,2 PM to 6 PM,Friday
+2026-10,CA,Glasses and sunglasses,,,10 AM to 2 PM,Tuesday
+2026-10,CA,Glasses and sunglasses,Beach,,2 PM to 6 PM,Saturday
+2026-10,CA,Glasses and sunglasses,Parking lot or garage,,2 PM to 6 PM,Thursday
+2026-10,CA,"IDs, cards and documents",,,10 PM to 12 AM,Saturday
+2026-10,CA,"IDs, cards and documents",,,2 PM to 6 PM,Thursday
+2026-10,CA,Jewelry and watches,,,10 AM to 2 PM,Saturday
+2026-10,CA,Jewelry and watches,Shopping mall,,10 AM to 2 PM,Saturday
+2026-10,CA,Jewelry and watches,,,10 AM to 2 PM,Friday
+2026-10,CA,Jewelry and watches,,,,Friday
+2026-10,CA,Keys and key fobs,,,2 PM to 6 PM,Saturday
+2026-10,CA,Keys and key fobs,Gas station,,,Friday
+2026-10,CA,Keys and key fobs,,,12 AM to 6 AM,Thursday
+2026-10,CA,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-10,CA,Keys and key fobs,,,,Saturday
+2026-10,CA,Keys and key fobs,,,2 PM to 6 PM,Thursday
+2026-10,CA,Keys and key fobs,,,,Thursday
+2026-10,CA,Keys and key fobs,Parking lot or garage,,,Friday
+2026-10,CA,Keys and key fobs,Downtown / city center,,10 PM to 12 AM,Friday
+2026-10,CA,Keys and key fobs,,,10 AM to 2 PM,Tuesday
+2026-10,CA,Keys and key fobs,Street or sidewalk,,6 PM to 10 PM,Wednesday
+2026-10,CA,Other electronics,,,6 PM to 10 PM,Saturday
+2026-10,CA,Other electronics,,,2 PM to 6 PM,Sunday
+2026-10,CA,Other electronics,Beach,,6 PM to 10 PM,Monday
+2026-10,CA,Other electronics,Cafe,,6 PM to 10 PM,Friday
+2026-10,CA,Other electronics,,,6 PM to 10 PM,Sunday
+2026-10,CA,Pets,,,10 PM to 12 AM,Monday
+2026-10,CA,Phones,Park,,,Monday
+2026-10,CA,Phones,Street or sidewalk,,12 AM to 6 AM,Tuesday
+2026-10,CA,Phones,Bar,,10 PM to 12 AM,Saturday
+2026-10,CA,Phones,On public or private transport,Subway,10 AM to 2 PM,Wednesday
+2026-10,CA,Sports and outdoor gear,Street or sidewalk,,2 PM to 6 PM,Wednesday
+2026-10,CA,Toys and children's items,,,2 PM to 6 PM,Friday
+2026-10,CA,Toys and children's items,,,10 AM to 2 PM,Saturday
+2026-10,CA,Toys and children's items,,,10 AM to 2 PM,Friday
+2026-10,CA,Wallets,,,12 AM to 6 AM,Monday
+2026-10,CA,Wallets,,,6 PM to 10 PM,Thursday
+2026-10,CA,Wallets,Gas station,,2 PM to 6 PM,Sunday
+2026-10,CA,Wallets,,,6 AM to 10 AM,Friday
+2026-10,CA,Wallets,,,,Saturday
+2026-10,CA,Wallets,,,6 AM to 10 AM,Saturday
+2026-10,CA,Wallets,,,2 PM to 6 PM,Saturday
+2026-10,CA,Wallets,Street or sidewalk,,,Tuesday
+2026-10,CA,Wallets,,,12 AM to 6 AM,Saturday
+2026-10,CA,Wallets,Park,,12 AM to 6 AM,
+2026-10,CA,Wallets,Parking lot or garage,,10 AM to 2 PM,Saturday
+2026-10,CO,Bags and luggage,,,6 AM to 10 AM,Wednesday
+2026-10,CO,"IDs, cards and documents",Parking lot or garage,,,
+2026-10,CO,Jewelry and watches,,,,Monday
+2026-10,CO,Keys and key fobs,,,6 PM to 10 PM,Saturday
+2026-10,CO,Keys and key fobs,,,2 PM to 6 PM,Tuesday
+2026-10,CO,Wallets,,,2 PM to 6 PM,Thursday
+2026-10,CT,Bags and luggage,Park,,6 PM to 10 PM,Sunday
+2026-10,CT,Jewelry and watches,,,,Tuesday
+2026-10,CT,Jewelry and watches,Parking lot or garage,,10 AM to 2 PM,Saturday
+2026-10,CT,Keys and key fobs,,,2 PM to 6 PM,Saturday
+2026-10,CT,Other electronics,Downtown / city center,,6 PM to 10 PM,Friday
+2026-10,CT,Wallets,Street or sidewalk,,6 PM to 10 PM,Monday
+2026-10,CT,Wallets,Street or sidewalk,,,Saturday
+2026-10,CT,Wallets,,,2 PM to 6 PM,Wednesday
+2026-10,DC,Other or unclassified,Downtown / city center,,2 PM to 6 PM,Thursday
+2026-10,DC,Wallets,,,12 AM to 6 AM,Wednesday
+2026-10,DC,Wallets,,,10 PM to 12 AM,Sunday
+2026-10,DE,Bags and luggage,Shopping mall,,6 PM to 10 PM,Monday
+2026-10,FL,Bags and luggage,,,10 AM to 2 PM,Monday
+2026-10,FL,Bags and luggage,,,,Saturday
+2026-10,FL,Bags and luggage,Park,,2 PM to 6 PM,Tuesday
+2026-10,FL,Bags and luggage,,,10 AM to 2 PM,Sunday
+2026-10,FL,Bags and luggage,,,12 AM to 6 AM,Friday
+2026-10,FL,Clothing and accessories,,,6 PM to 10 PM,Wednesday
+2026-10,FL,Clothing and accessories,,,6 PM to 10 PM,Wednesday
+2026-10,FL,Glasses and sunglasses,Beach,,10 AM to 2 PM,Friday
+2026-10,FL,"IDs, cards and documents",Shopping mall,,,Monday
+2026-10,FL,"IDs, cards and documents",,,,Wednesday
+2026-10,FL,Jewelry and watches,,,6 PM to 10 PM,
+2026-10,FL,Jewelry and watches,,,,
+2026-10,FL,Jewelry and watches,Downtown / city center,,,Sunday
+2026-10,FL,Jewelry and watches,Restaurant,,12 AM to 6 AM,Saturday
+2026-10,FL,Jewelry and watches,,,,Saturday
+2026-10,FL,Jewelry and watches,,,6 PM to 10 PM,Saturday
+2026-10,FL,Keys and key fobs,Bar,,10 PM to 12 AM,Friday
+2026-10,FL,Keys and key fobs,,,,
+2026-10,FL,Keys and key fobs,,,6 AM to 10 AM,Tuesday
+2026-10,FL,Keys and key fobs,Downtown / city center,,12 AM to 6 AM,Saturday
+2026-10,FL,Keys and key fobs,,,2 PM to 6 PM,Wednesday
+2026-10,FL,Other electronics,,,6 PM to 10 PM,
+2026-10,FL,Other electronics,Street or sidewalk,,12 AM to 6 AM,Friday
+2026-10,FL,Other or unclassified,Street or sidewalk,,,Thursday
+2026-10,FL,Other or unclassified,,,2 PM to 6 PM,Saturday
+2026-10,FL,Other or unclassified,,,6 AM to 10 AM,
+2026-10,FL,Pets,Street or sidewalk,,10 AM to 2 PM,Tuesday
+2026-10,FL,Phones,Street or sidewalk,,,Tuesday
+2026-10,FL,Phones,,,10 PM to 12 AM,
+2026-10,FL,Phones,,,6 PM to 10 PM,Saturday
+2026-10,FL,Phones,Downtown / city center,,6 PM to 10 PM,Saturday
+2026-10,FL,Phones,,,10 AM to 2 PM,Monday
+2026-10,FL,Toys and children's items,,,6 PM to 10 PM,Sunday
+2026-10,FL,Wallets,,,12 AM to 6 AM,Thursday
+2026-10,FL,Wallets,Gas station,,10 AM to 2 PM,Thursday
+2026-10,FL,Wallets,,,,Thursday
+2026-10,FL,Wallets,Parking lot or garage,,10 AM to 2 PM,Tuesday
+2026-10,FL,Wallets,,,,
+2026-10,GA,Bags and luggage,Park,,2 PM to 6 PM,Thursday
+2026-10,GA,Bags and luggage,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-10,GA,"IDs, cards and documents",Street or sidewalk,,2 PM to 6 PM,
+2026-10,GA,"IDs, cards and documents",Shopping mall,,6 PM to 10 PM,Tuesday
+2026-10,GA,Jewelry and watches,,,6 PM to 10 PM,Thursday
+2026-10,GA,Keys and key fobs,,,6 PM to 10 PM,Friday
+2026-10,GA,Wallets,Park,,6 PM to 10 PM,Thursday
+2026-10,GA,Wallets,,,,
+2026-10,HI,Jewelry and watches,,,10 AM to 2 PM,Friday
+2026-10,HI,Phones,On public or private transport,Bus,2 PM to 6 PM,Friday
+2026-10,IA,Sports and outdoor gear,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-10,ID,Wallets,,,,
+2026-10,IL,Bags and luggage,,,,Friday
+2026-10,IL,Bags and luggage,,,12 AM to 6 AM,
+2026-10,IL,Keys and key fobs,Street or sidewalk,,2 PM to 6 PM,Sunday
+2026-10,IL,Other electronics,Parking lot or garage,,,Sunday
+2026-10,IL,Other electronics,Airport,,6 PM to 10 PM,Friday
+2026-10,IL,Wallets,Street or sidewalk,,,Friday
+2026-10,IL,Wallets,Street or sidewalk,,,Sunday
+2026-10,IL,Wallets,,,,Saturday
+2026-10,IN,Wallets,Street or sidewalk,,,Saturday
+2026-10,KS,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-10,KS,Keys and key fobs,Park,,6 PM to 10 PM,Saturday
+2026-10,KS,Other electronics,Park,,6 PM to 10 PM,Saturday
+2026-10,KS,Wallets,Parking lot or garage,,10 PM to 12 AM,Saturday
+2026-10,KY,"IDs, cards and documents",Downtown / city center,,12 AM to 6 AM,Thursday
+2026-10,KY,Keys and key fobs,Street or sidewalk,,6 PM to 10 PM,
+2026-10,KY,Keys and key fobs,Street or sidewalk,,12 AM to 6 AM,Saturday
+2026-10,KY,Keys and key fobs,,,12 AM to 6 AM,Sunday
+2026-10,KY,Other electronics,,,10 AM to 2 PM,Saturday
+2026-10,LA,Jewelry and watches,Park,,10 AM to 2 PM,Monday
+2026-10,LA,Wallets,,,,Monday
+2026-10,LA,Wallets,On public or private transport,Bus,,Wednesday
+2026-10,MA,Bags and luggage,Movie theater,,10 PM to 12 AM,Saturday
+2026-10,MA,Bags and luggage,Street or sidewalk,,6 PM to 10 PM,Sunday
+2026-10,MA,Bags and luggage,Street or sidewalk,,2 PM to 6 PM,Wednesday
+2026-10,MA,Glasses and sunglasses,,,10 AM to 2 PM,Saturday
+2026-10,MA,Glasses and sunglasses,Street or sidewalk,Bus,2 PM to 6 PM,Tuesday
+2026-10,MA,Jewelry and watches,,,10 AM to 2 PM,Monday
+2026-10,MA,Keys and key fobs,Street or sidewalk,,6 PM to 10 PM,Tuesday
+2026-10,MA,Keys and key fobs,,,6 AM to 10 AM,Friday
+2026-10,MA,Other electronics,,,10 AM to 2 PM,Tuesday
+2026-10,MA,Other or unclassified,,,,Monday
+2026-10,MA,Other or unclassified,On public or private transport,Rideshare (Uber/Lyft),2 PM to 6 PM,Thursday
+2026-10,MA,Wallets,Shopping mall,,10 AM to 2 PM,Sunday
+2026-10,MA,Wallets,,,,Friday
+2026-10,MA,Wallets,Restaurant,,6 PM to 10 PM,Sunday
+2026-10,MA,Wallets,Street or sidewalk,,,Friday
+2026-10,MA,Wallets,Gas station,,6 PM to 10 PM,Tuesday
+2026-10,MA,Wallets,Parking lot or garage,,2 PM to 6 PM,Tuesday
+2026-10,MA,Wallets,Cafe,,10 AM to 2 PM,Friday
+2026-10,MD,Phones,,,,Saturday
+2026-10,MD,Wallets,Street or sidewalk,,10 PM to 12 AM,Sunday
+2026-10,ME,Glasses and sunglasses,,,,Saturday
+2026-10,ME,Keys and key fobs,,,,
+2026-10,ME,Pets,,,,Thursday
+2026-10,MI,Bags and luggage,Downtown / city center,,6 PM to 10 PM,Friday
+2026-10,MI,Keys and key fobs,,,10 AM to 2 PM,Thursday
+2026-10,MI,Keys and key fobs,Downtown / city center,,6 PM to 10 PM,Tuesday
+2026-10,MI,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Thursday
+2026-10,MI,Wallets,,,6 PM to 10 PM,Saturday
+2026-10,MI,Wallets,,,,Friday
+2026-10,MN,"IDs, cards and documents",,,,Wednesday
+2026-10,MN,"IDs, cards and documents",Street or sidewalk,,6 PM to 10 PM,Thursday
+2026-10,MN,Keys and key fobs,,,12 AM to 6 AM,Friday
+2026-10,MN,Keys and key fobs,,,,Sunday
+2026-10,MN,Keys and key fobs,On public or private transport,Rideshare (Uber/Lyft),,Sunday
+2026-10,MN,Keys and key fobs,Bar,,10 PM to 12 AM,Thursday
+2026-10,MN,Toys and children's items,,,10 AM to 2 PM,Thursday
+2026-10,MN,Wallets,,,,Monday
+2026-10,MN,Wallets,,,10 PM to 12 AM,Friday
+2026-10,MO,Jewelry and watches,,,2 PM to 6 PM,Friday
+2026-10,MO,Pets,,,,Friday
+2026-10,MO,Wallets,,,2 PM to 6 PM,Sunday
+2026-10,MO,Wallets,,,2 PM to 6 PM,Thursday
+2026-10,NC,Jewelry and watches,,,10 AM to 2 PM,Wednesday
+2026-10,NC,Keys and key fobs,Downtown / city center,,12 AM to 6 AM,Saturday
+2026-10,NC,Medical items,,,,Sunday
+2026-10,NC,Other electronics,,,10 PM to 12 AM,Friday
+2026-10,NC,Other electronics,,,6 PM to 10 PM,Thursday
+2026-10,NC,Other electronics,On public or private transport,Bus,,Thursday
+2026-10,NC,Wallets,Parking lot or garage,,2 PM to 6 PM,Thursday
+2026-10,NC,Wallets,,,10 AM to 2 PM,Wednesday
+2026-10,NC,Wallets,Shopping mall,,10 AM to 2 PM,Friday
+2026-10,NC,Wallets,Downtown / city center,,10 AM to 2 PM,Sunday
+2026-10,NC,Wallets,,,,Saturday
+2026-10,NC,Wallets,,,,Saturday
+2026-10,NE,Wallets,,,12 AM to 6 AM,Tuesday
+2026-10,NH,Other electronics,Street or sidewalk,Bus,6 PM to 10 PM,Monday
+2026-10,NJ,Bags and luggage,,,6 AM to 10 AM,Tuesday
+2026-10,NJ,Clothing and accessories,,,,Saturday
+2026-10,NJ,Glasses and sunglasses,,,6 PM to 10 PM,Thursday
+2026-10,NJ,Jewelry and watches,Parking lot or garage,,,
+2026-10,NJ,Jewelry and watches,,,,Wednesday
+2026-10,NJ,Keys and key fobs,,,10 AM to 2 PM,Saturday
+2026-10,NJ,Other electronics,,,2 PM to 6 PM,Friday
+2026-10,NJ,Toys and children's items,Shopping mall,,,Saturday
+2026-10,NJ,Wallets,Trail,,2 PM to 6 PM,
+2026-10,NJ,Wallets,,,2 PM to 6 PM,Monday
+2026-10,NJ,Wallets,,,6 PM to 10 PM,Sunday
+2026-10,NJ,Wallets,,,10 PM to 12 AM,Wednesday
+2026-10,NJ,Wallets,,,2 PM to 6 PM,Thursday
+2026-10,NM,Bags and luggage,,,,Saturday
+2026-10,NM,Jewelry and watches,,,2 PM to 6 PM,Saturday
+2026-10,NV,Bags and luggage,,,,Thursday
+2026-10,NV,Jewelry and watches,Parking lot or garage,,6 PM to 10 PM,Sunday
+2026-10,NV,Keys and key fobs,Street or sidewalk,,,Friday
+2026-10,NV,Other electronics,Downtown / city center,,12 AM to 6 AM,Saturday
+2026-10,NV,Phones,,,6 AM to 10 AM,Thursday
+2026-10,NY,Bags and luggage,Bar,,10 PM to 12 AM,Saturday
+2026-10,NY,Clothing and accessories,Park,,2 PM to 6 PM,Sunday
+2026-10,NY,"IDs, cards and documents",Street or sidewalk,,6 PM to 10 PM,Thursday
+2026-10,NY,Jewelry and watches,Shopping mall,,,Saturday
+2026-10,NY,Jewelry and watches,Street or sidewalk,,6 PM to 10 PM,Monday
+2026-10,NY,Keys and key fobs,,,2 PM to 6 PM,Thursday
+2026-10,NY,Keys and key fobs,Street or sidewalk,Bus,2 PM to 6 PM,Friday
+2026-10,NY,Keys and key fobs,,,2 PM to 6 PM,Tuesday
+2026-10,NY,Other electronics,Street or sidewalk,Rideshare (Uber/Lyft),6 AM to 10 AM,Thursday
+2026-10,NY,Other electronics,Downtown / city center,,,Thursday
+2026-10,NY,Other electronics,On public or private transport,Rideshare (Uber/Lyft),,Saturday
+2026-10,NY,Other electronics,,,12 AM to 6 AM,Saturday
+2026-10,NY,Other or unclassified,Restaurant,,2 PM to 6 PM,Sunday
+2026-10,NY,Phones,,,10 AM to 2 PM,Saturday
+2026-10,NY,Phones,Street or sidewalk,,,Monday
+2026-10,NY,Wallets,Downtown / city center,,,Thursday
+2026-10,NY,Wallets,,,6 PM to 10 PM,Thursday
+2026-10,NY,Wallets,Street or sidewalk,,2 PM to 6 PM,Sunday
+2026-10,NY,Wallets,Downtown / city center,Subway,10 PM to 12 AM,Saturday
+2026-10,NY,Wallets,,,2 PM to 6 PM,Tuesday
+2026-10,OH,Keys and key fobs,,,,Saturday
+2026-10,OH,Keys and key fobs,,,6 PM to 10 PM,Wednesday
+2026-10,OH,Other electronics,Street or sidewalk,,10 AM to 2 PM,Tuesday
+2026-10,OH,Other or unclassified,,,10 AM to 2 PM,Monday
+2026-10,OH,Other or unclassified,,,10 AM to 2 PM,Monday
+2026-10,OK,Jewelry and watches,,,,Friday
+2026-10,OK,Keys and key fobs,Downtown / city center,,,
+2026-10,OK,Wallets,Gym,,6 PM to 10 PM,
+2026-10,OK,Wallets,Gas station,,6 PM to 10 PM,Monday
+2026-10,OR,"IDs, cards and documents",Street or sidewalk,,,Saturday
+2026-10,OR,Wallets,,,10 AM to 2 PM,Saturday
+2026-10,PA,Jewelry and watches,Street or sidewalk,,,Friday
+2026-10,PA,Keys and key fobs,Street or sidewalk,,6 AM to 10 AM,Sunday
+2026-10,PA,Keys and key fobs,Downtown / city center,,10 AM to 2 PM,Sunday
+2026-10,PA,Keys and key fobs,,,10 AM to 2 PM,Thursday
+2026-10,PA,Keys and key fobs,,,6 PM to 10 PM,Friday
+2026-10,PA,Other electronics,,,10 AM to 2 PM,Friday
+2026-10,PA,Other electronics,,,,Monday
+2026-10,PA,Other or unclassified,Parking lot or garage,,10 AM to 2 PM,Tuesday
+2026-10,PA,Phones,Street or sidewalk,,10 PM to 12 AM,Wednesday
+2026-10,PA,Wallets,Airport,,,Friday
+2026-10,PA,Wallets,Street or sidewalk,,6 AM to 10 AM,Friday
+2026-10,PA,Wallets,Street or sidewalk,Bus,6 AM to 10 AM,Saturday
+2026-10,PA,Wallets,Downtown / city center,Bus,12 AM to 6 AM,Monday
+2026-10,PA,Wallets,,,2 PM to 6 PM,Monday
+2026-10,PA,Wallets,Bar,,10 PM to 12 AM,Saturday
+2026-10,PR,"IDs, cards and documents",On public or private transport,Ferry or boat,6 PM to 10 PM,Saturday
+2026-10,PR,Jewelry and watches,Beach,,,
+2026-10,PR,Jewelry and watches,,,2 PM to 6 PM,Sunday
+2026-10,PR,Phones,Street or sidewalk,,12 AM to 6 AM,Saturday
+2026-10,RI,Wallets,,,6 PM to 10 PM,Monday
+2026-10,SC,Bags and luggage,Restaurant,,2 PM to 6 PM,Sunday
+2026-10,SC,"IDs, cards and documents",,,2 PM to 6 PM,Thursday
+2026-10,SC,Jewelry and watches,Restaurant,,6 PM to 10 PM,Saturday
+2026-10,SC,Jewelry and watches,Street or sidewalk,,6 PM to 10 PM,Saturday
+2026-10,SC,Jewelry and watches,,,10 AM to 2 PM,Sunday
+2026-10,SC,Keys and key fobs,,,,Wednesday
+2026-10,SC,Other electronics,,,6 PM to 10 PM,Saturday
+2026-10,SC,Wallets,,,,Saturday
+2026-10,SC,Wallets,,,10 AM to 2 PM,
+2026-10,TN,Keys and key fobs,Bar,,10 PM to 12 AM,Thursday
+2026-10,TN,Keys and key fobs,On public or private transport,Bus,10 AM to 2 PM,Thursday
+2026-10,TX,Clothing and accessories,Street or sidewalk,,10 AM to 2 PM,Tuesday
+2026-10,TX,"IDs, cards and documents",Gas station,,,Monday
+2026-10,TX,Jewelry and watches,Restaurant,,,
+2026-10,TX,Jewelry and watches,,,6 PM to 10 PM,Saturday
+2026-10,TX,Jewelry and watches,Street or sidewalk,,,Friday
+2026-10,TX,Keys and key fobs,Park,,6 AM to 10 AM,Saturday
+2026-10,TX,Keys and key fobs,,,,Thursday
+2026-10,TX,Keys and key fobs,Downtown / city center,,6 PM to 10 PM,Friday
+2026-10,TX,Medical items,,,2 PM to 6 PM,Saturday
+2026-10,TX,Other or unclassified,,,2 PM to 6 PM,Saturday
+2026-10,TX,Other or unclassified,,,6 AM to 10 AM,
+2026-10,TX,Phones,,,6 PM to 10 PM,Sunday
+2026-10,TX,Wallets,,,6 PM to 10 PM,Tuesday
+2026-10,TX,Wallets,,,6 PM to 10 PM,Wednesday
+2026-10,TX,Wallets,,,6 PM to 10 PM,Friday
+2026-10,TX,Wallets,,,,
+2026-10,TX,Wallets,Bar,,12 AM to 6 AM,Sunday
+2026-10,TX,Wallets,,,2 PM to 6 PM,Friday
+2026-10,TX,Wallets,Street or sidewalk,,6 PM to 10 PM,Monday
+2026-10,TX,Wallets,,,,Saturday
+2026-10,TX,Wallets,,,,Thursday
+2026-10,TX,Wallets,,,6 PM to 10 PM,Saturday
+2026-10,TX,Wallets,,,,Saturday
+2026-10,TX,Wallets,,,2 PM to 6 PM,Sunday
+2026-10,VA,Bags and luggage,Shopping mall,,,Saturday
+2026-10,VA,Keys and key fobs,Downtown / city center,,12 AM to 6 AM,Saturday
+2026-10,VA,Medical items,,,10 PM to 12 AM,
+2026-10,VA,Other electronics,Downtown / city center,,2 PM to 6 PM,Tuesday
+2026-10,VA,Wallets,,,,Monday
+2026-10,VA,Wallets,,,10 AM to 2 PM,Saturday
+2026-10,VA,Wallets,,,,Thursday
+2026-10,VA,Wallets,Shopping mall,,2 PM to 6 PM,Thursday
+2026-10,VA,Wallets,Downtown / city center,,2 PM to 6 PM,Friday
+2026-10,VT,Jewelry and watches,,,,Tuesday
+2026-10,VT,Keys and key fobs,Store,,,Saturday
+2026-10,VT,Other or unclassified,Parking lot or garage,,2 PM to 6 PM,Thursday
+2026-10,VT,Sports and outdoor gear,,,10 AM to 2 PM,Saturday
+2026-10,VT,Wallets,Bar,,10 PM to 12 AM,Tuesday
+2026-10,WA,Bags and luggage,Downtown / city center,,12 AM to 6 AM,Monday
+2026-10,WA,"IDs, cards and documents",,,6 PM to 10 PM,Wednesday
+2026-10,WA,Jewelry and watches,Street or sidewalk,,,
+2026-10,WA,Keys and key fobs,Street or sidewalk,,6 PM to 10 PM,Thursday
+2026-10,WA,Keys and key fobs,,,,Friday
+2026-10,WA,Other electronics,,,10 AM to 2 PM,Saturday
+2026-10,WA,Phones,Bar,,12 AM to 6 AM,Saturday
+2026-10,WA,Sports and outdoor gear,,,10 AM to 2 PM,Friday
+2026-10,WA,Wallets,,,2 PM to 6 PM,Thursday
+2026-10,WA,Wallets,,,10 PM to 12 AM,Saturday
+2026-10,WI,Keys and key fobs,,,10 AM to 2 PM,Tuesday
+2026-10,WI,Wallets,Parking lot or garage,,,Monday
+2026-10,WV,Other electronics,On public or private transport,Plane,10 AM to 2 PM,Sunday
+2026-11,AL,Keys and key fobs,,,,Saturday
+2026-11,AL,Other electronics,,,6 PM to 10 PM,Wednesday
+2026-11,AR,Keys and key fobs,Street or sidewalk,,6 PM to 10 PM,Wednesday
+2026-11,AZ,Glasses and sunglasses,,,12 AM to 6 AM,Saturday
+2026-11,AZ,"IDs, cards and documents",Street or sidewalk,,,Sunday
+2026-11,AZ,"IDs, cards and documents",,,6 AM to 10 AM,Monday
+2026-11,AZ,"IDs, cards and documents",,,,Thursday
+2026-11,AZ,Jewelry and watches,Airport,,6 AM to 10 AM,Wednesday
+2026-11,AZ,Other or unclassified,Park,,6 AM to 10 AM,Monday
+2026-11,AZ,Phones,,,2 PM to 6 PM,Friday
+2026-11,AZ,Phones,,,,Saturday
+2026-11,AZ,Sports and outdoor gear,,,,Monday
+2026-11,AZ,Wallets,Street or sidewalk,,2 PM to 6 PM,Wednesday
+2026-11,AZ,Wallets,,,,Sunday
+2026-11,CA,Bags and luggage,,,10 AM to 2 PM,Saturday
+2026-11,CA,Bags and luggage,Street or sidewalk,,10 PM to 12 AM,Thursday
+2026-11,CA,Bags and luggage,,,2 PM to 6 PM,Tuesday
+2026-11,CA,Bags and luggage,,,6 PM to 10 PM,Saturday
+2026-11,CA,Bags and luggage,On public or private transport,Rideshare (Uber/Lyft),6 PM to 10 PM,Thursday
+2026-11,CA,Bags and luggage,,,6 AM to 10 AM,Saturday
+2026-11,CA,Bags and luggage,,,10 AM to 2 PM,Friday
+2026-11,CA,Bags and luggage,Street or sidewalk,,,Thursday
+2026-11,CA,Cash,Movie theater,,2 PM to 6 PM,
+2026-11,CA,Clothing and accessories,,,10 PM to 12 AM,Friday
+2026-11,CA,Clothing and accessories,,,6 AM to 10 AM,Monday
+2026-11,CA,Glasses and sunglasses,,,10 AM to 2 PM,Tuesday
+2026-11,CA,Glasses and sunglasses,,,6 AM to 10 AM,Thursday
+2026-11,CA,"IDs, cards and documents",Downtown / city center,,2 PM to 6 PM,Thursday
+2026-11,CA,"IDs, cards and documents",,,2 PM to 6 PM,Monday
+2026-11,CA,"IDs, cards and documents",,,,Thursday
+2026-11,CA,"IDs, cards and documents",,,10 PM to 12 AM,Sunday
+2026-11,CA,Jewelry and watches,,,6 AM to 10 AM,Tuesday
+2026-11,CA,Jewelry and watches,,,10 AM to 2 PM,Monday
+2026-11,CA,Jewelry and watches,Beach,,10 AM to 2 PM,Friday
+2026-11,CA,Jewelry and watches,,,2 PM to 6 PM,Saturday
+2026-11,CA,Jewelry and watches,,,10 PM to 12 AM,Saturday
+2026-11,CA,Jewelry and watches,,,2 PM to 6 PM,Saturday
+2026-11,CA,Keys and key fobs,,,,Monday
+2026-11,CA,Keys and key fobs,,,2 PM to 6 PM,Monday
+2026-11,CA,Keys and key fobs,,,6 PM to 10 PM,Sunday
+2026-11,CA,Keys and key fobs,,,10 AM to 2 PM,Monday
+2026-11,CA,Keys and key fobs,Street or sidewalk,,6 AM to 10 AM,Thursday
+2026-11,CA,Keys and key fobs,Parking lot or garage,,12 AM to 6 AM,Saturday
+2026-11,CA,Keys and key fobs,Parking lot or garage,,10 AM to 2 PM,Friday
+2026-11,CA,Other electronics,Bus stop,Bus,2 PM to 6 PM,Wednesday
+2026-11,CA,Other or unclassified,Parking lot or garage,,,Saturday
+2026-11,CA,Other or unclassified,,,2 PM to 6 PM,Saturday
+2026-11,CA,Phones,,,,
+2026-11,CA,Phones,,,,Wednesday
+2026-11,CA,Phones,,,,Wednesday
+2026-11,CA,Phones,,,6 PM to 10 PM,Wednesday
+2026-11,CA,Phones,,,12 AM to 6 AM,Wednesday
+2026-11,CA,Wallets,,,10 AM to 2 PM,Wednesday
+2026-11,CA,Wallets,,,6 PM to 10 PM,Saturday
+2026-11,CA,Wallets,Street or sidewalk,,10 PM to 12 AM,Thursday
+2026-11,CA,Wallets,,,,Monday
+2026-11,CA,Wallets,,,2 PM to 6 PM,Saturday
+2026-11,CA,Wallets,Street or sidewalk,,,Monday
+2026-11,CA,Wallets,Gas station,,10 AM to 2 PM,Tuesday
+2026-11,CA,Wallets,Parking lot or garage,,2 PM to 6 PM,Tuesday
+2026-11,CA,Wallets,,,12 AM to 6 AM,Sunday
+2026-11,CA,Wallets,Parking lot or garage,,10 PM to 12 AM,Saturday
+2026-11,CA,Wallets,Downtown / city center,,2 PM to 6 PM,Friday
+2026-11,CA,Wallets,,,,Friday
+2026-11,CA,Wallets,,,10 PM to 12 AM,Sunday
+2026-11,CA,Wallets,,,,Saturday
+2026-11,CA,Wallets,Street or sidewalk,,2 PM to 6 PM,Tuesday
+2026-11,CA,Wallets,,,6 PM to 10 PM,Friday
+2026-11,CA,Wallets,Street or sidewalk,,2 PM to 6 PM,Tuesday
+2026-11,CA,Wallets,Downtown / city center,,10 AM to 2 PM,Sunday
+2026-11,CA,Wallets,Street or sidewalk,,,
+2026-11,CO,Bags and luggage,Downtown / city center,Rideshare (Uber/Lyft),6 PM to 10 PM,Saturday
+2026-11,CO,Bags and luggage,On public or private transport,,,Friday
+2026-11,CO,Bags and luggage,Shopping mall,,,Friday
+2026-11,CO,Jewelry and watches,,,6 PM to 10 PM,Tuesday
+2026-11,CO,Keys and key fobs,,,,Wednesday
+2026-11,CO,Keys and key fobs,,,6 AM to 10 AM,Wednesday
+2026-11,CO,Other electronics,On public or private transport,Plane,,Wednesday
+2026-11,CO,Other electronics,,,,
+2026-11,CO,Other electronics,,,10 AM to 2 PM,Wednesday
+2026-11,CO,Other electronics,,,2 PM to 6 PM,Saturday
+2026-11,CO,Other or unclassified,,,2 PM to 6 PM,Friday
+2026-11,CO,Phones,Street or sidewalk,,12 AM to 6 AM,Saturday
+2026-11,CO,Phones,Street or sidewalk,,,Friday
+2026-11,CO,Wallets,,,6 PM to 10 PM,Friday
+2026-11,CO,Wallets,Street or sidewalk,,12 AM to 6 AM,Sunday
+2026-11,CO,Wallets,Downtown / city center,Subway,2 PM to 6 PM,Thursday
+2026-11,CO,Wallets,Parking lot or garage,,,Thursday
+2026-11,CT,Bags and luggage,,,6 PM to 10 PM,Tuesday
+2026-11,CT,Bags and luggage,,,6 PM to 10 PM,Monday
+2026-11,CT,Jewelry and watches,,,,
+2026-11,CT,Medical items,,,10 AM to 2 PM,Friday
+2026-11,CT,Other or unclassified,,,6 PM to 10 PM,Monday
+2026-11,CT,Phones,,,2 PM to 6 PM,Monday
+2026-11,CT,Phones,,,2 PM to 6 PM,Wednesday
+2026-11,CT,Sports and outdoor gear,,,2 PM to 6 PM,Saturday
+2026-11,CT,Wallets,,,10 AM to 2 PM,Friday
+2026-11,CT,Wallets,,,6 AM to 10 AM,Friday
+2026-11,CT,Wallets,,,10 AM to 2 PM,Saturday
+2026-11,CT,Wallets,,,6 PM to 10 PM,Saturday
+2026-11,CT,Wallets,Bus stop,Bus,2 PM to 6 PM,Wednesday
+2026-11,DC,Wallets,Street or sidewalk,,2 PM to 6 PM,Tuesday
+2026-11,DE,Keys and key fobs,,,2 PM to 6 PM,Wednesday
+2026-11,FL,Bags and luggage,Restaurant,,6 PM to 10 PM,Friday
+2026-11,FL,Bags and luggage,,,12 AM to 6 AM,Saturday
+2026-11,FL,Bags and luggage,Downtown / city center,,,Sunday
+2026-11,FL,Bags and luggage,Street or sidewalk,,10 AM to 2 PM,Thursday
+2026-11,FL,Bags and luggage,Bar,,,Saturday
+2026-11,FL,Bags and luggage,,,6 PM to 10 PM,Saturday
+2026-11,FL,Clothing and accessories,,,2 PM to 6 PM,Friday
+2026-11,FL,Clothing and accessories,,,2 PM to 6 PM,Friday
+2026-11,FL,Glasses and sunglasses,,,12 AM to 6 AM,Friday
+2026-11,FL,Glasses and sunglasses,,,6 PM to 10 PM,Monday
+2026-11,FL,Glasses and sunglasses,,,6 AM to 10 AM,Monday
+2026-11,FL,Glasses and sunglasses,Park,,2 PM to 6 PM,Wednesday
+2026-11,FL,"IDs, cards and documents",,,2 PM to 6 PM,Sunday
+2026-11,FL,"IDs, cards and documents",,,,Tuesday
+2026-11,FL,"IDs, cards and documents",Park,,6 PM to 10 PM,Friday
+2026-11,FL,Jewelry and watches,,,,Monday
+2026-11,FL,Jewelry and watches,,,,Monday
+2026-11,FL,Jewelry and watches,,,,Sunday
+2026-11,FL,Jewelry and watches,Downtown / city center,,2 PM to 6 PM,
+2026-11,FL,Jewelry and watches,Downtown / city center,,12 AM to 6 AM,Friday
+2026-11,FL,Jewelry and watches,,,10 AM to 2 PM,Friday
+2026-11,FL,Keys and key fobs,,,,Thursday
+2026-11,FL,Keys and key fobs,,,2 PM to 6 PM,Monday
+2026-11,FL,Keys and key fobs,,,10 AM to 2 PM,Thursday
+2026-11,FL,Keys and key fobs,,,6 PM to 10 PM,Monday
+2026-11,FL,Other electronics,,,,Monday
+2026-11,FL,Other or unclassified,,,6 PM to 10 PM,Friday
+2026-11,FL,Other or unclassified,,,2 PM to 6 PM,Friday
+2026-11,FL,Pets,,,10 AM to 2 PM,Monday
+2026-11,FL,Phones,,,6 PM to 10 PM,Sunday
+2026-11,FL,Phones,Beach,,10 AM to 2 PM,Saturday
+2026-11,FL,Phones,Park,,2 PM to 6 PM,Sunday
+2026-11,FL,Phones,,,10 AM to 2 PM,Thursday
+2026-11,FL,Sports and outdoor gear,Parking lot or garage,,2 PM to 6 PM,Thursday
+2026-11,FL,Toys and children's items,,,2 PM to 6 PM,Sunday
+2026-11,FL,Wallets,,,2 PM to 6 PM,Saturday
+2026-11,FL,Wallets,Campus,,,Monday
+2026-11,FL,Wallets,,,,Wednesday
+2026-11,FL,Wallets,,,,Wednesday
+2026-11,FL,Wallets,Movie theater,,6 PM to 10 PM,Saturday
+2026-11,FL,Wallets,Gas station,,10 AM to 2 PM,Monday
+2026-11,FL,Wallets,Street or sidewalk,,,Friday
+2026-11,GA,Bags and luggage,,,10 PM to 12 AM,Thursday
+2026-11,GA,Bags and luggage,,,6 PM to 10 PM,Saturday
+2026-11,GA,"IDs, cards and documents",Downtown / city center,,,Monday
+2026-11,GA,Jewelry and watches,,,6 PM to 10 PM,Friday
+2026-11,GA,Keys and key fobs,,,10 PM to 12 AM,Tuesday
+2026-11,GA,Other electronics,Downtown / city center,Rideshare (Uber/Lyft),10 PM to 12 AM,Saturday
+2026-11,GA,Phones,Bar,,12 AM to 6 AM,Sunday
+2026-11,HI,Wallets,On public or private transport,Bus,10 AM to 2 PM,Tuesday
+2026-11,IA,Other electronics,,,10 AM to 2 PM,Monday
+2026-11,ID,Jewelry and watches,Bar,,12 AM to 6 AM,
+2026-11,ID,Keys and key fobs,,,2 PM to 6 PM,Sunday
+2026-11,ID,Wallets,Bar,,12 AM to 6 AM,Saturday
+2026-11,ID,Wallets,Parking lot or garage,,2 PM to 6 PM,Wednesday
+2026-11,ID,Wallets,,,,Wednesday
+2026-11,ID,Wallets,Gym,,12 AM to 6 AM,Thursday
+2026-11,IL,Bags and luggage,Shopping mall,,2 PM to 6 PM,Wednesday
+2026-11,IL,Jewelry and watches,,,,Monday
+2026-11,IL,Other electronics,Park,,6 PM to 10 PM,Saturday
+2026-11,IL,Other or unclassified,,,,Saturday
+2026-11,IL,Wallets,,,,Tuesday
+2026-11,IL,Wallets,,,2 PM to 6 PM,Tuesday
+2026-11,IL,Wallets,Street or sidewalk,,,Thursday
+2026-11,IL,Wallets,Street or sidewalk,,2 PM to 6 PM,Tuesday
+2026-11,IL,Wallets,,,,Monday
+2026-11,IN,Glasses and sunglasses,,,,Friday
+2026-11,IN,"IDs, cards and documents",,,10 PM to 12 AM,Thursday
+2026-11,IN,Keys and key fobs,Downtown / city center,,10 PM to 12 AM,Saturday
+2026-11,KS,Bags and luggage,,,6 PM to 10 PM,Friday
+2026-11,KS,Bags and luggage,Street or sidewalk,,,Thursday
+2026-11,KS,Wallets,,,2 PM to 6 PM,Friday
+2026-11,KS,Wallets,,,2 PM to 6 PM,Thursday
+2026-11,KY,Keys and key fobs,,,10 PM to 12 AM,Saturday
+2026-11,KY,Keys and key fobs,,,2 PM to 6 PM,Sunday
+2026-11,KY,Keys and key fobs,,,10 AM to 2 PM,Thursday
+2026-11,KY,Phones,,,2 PM to 6 PM,Saturday
+2026-11,KY,Phones,Downtown / city center,,6 PM to 10 PM,Monday
+2026-11,KY,Wallets,,,10 PM to 12 AM,Saturday
+2026-11,KY,Wallets,,,12 AM to 6 AM,Wednesday
+2026-11,KY,Wallets,Movie theater,,,Sunday
+2026-11,LA,Bags and luggage,Downtown / city center,Rideshare (Uber/Lyft),12 AM to 6 AM,Friday
+2026-11,LA,Bags and luggage,Bar,,10 PM to 12 AM,Saturday
+2026-11,LA,Jewelry and watches,,,6 PM to 10 PM,Tuesday
+2026-11,LA,Other electronics,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-11,LA,Pets,,,6 AM to 10 AM,Tuesday
+2026-11,LA,Wallets,Bar,,10 PM to 12 AM,Saturday
+2026-11,LA,Wallets,Parking lot or garage,,,Wednesday
+2026-11,MA,Bags and luggage,,,,
+2026-11,MA,Bags and luggage,Street or sidewalk,,10 PM to 12 AM,Wednesday
+2026-11,MA,Clothing and accessories,Beach,,10 AM to 2 PM,Saturday
+2026-11,MA,Clothing and accessories,Park,,6 PM to 10 PM,
+2026-11,MA,Clothing and accessories,,,6 PM to 10 PM,Sunday
+2026-11,MA,Jewelry and watches,,,6 PM to 10 PM,
+2026-11,MA,Jewelry and watches,,,,
+2026-11,MA,Jewelry and watches,,,,Saturday
+2026-11,MA,Keys and key fobs,,,10 PM to 12 AM,Tuesday
+2026-11,MA,Keys and key fobs,Street or sidewalk,Bus,6 AM to 10 AM,Monday
+2026-11,MA,Phones,,,10 AM to 2 PM,Monday
+2026-11,MA,Toys and children's items,,,,
+2026-11,MA,Wallets,Park,,2 PM to 6 PM,Tuesday
+2026-11,MA,Wallets,,,6 PM to 10 PM,Tuesday
+2026-11,MA,Wallets,,,6 PM to 10 PM,Tuesday
+2026-11,MA,Wallets,,,2 PM to 6 PM,Monday
+2026-11,MA,Wallets,Street or sidewalk,,12 AM to 6 AM,Thursday
+2026-11,MA,Wallets,Shopping mall,,,Friday
+2026-11,MD,Bags and luggage,,,2 PM to 6 PM,Thursday
+2026-11,MD,Bags and luggage,,,,Wednesday
+2026-11,MD,Bags and luggage,,,12 AM to 6 AM,Saturday
+2026-11,MI,Bags and luggage,Downtown / city center,,12 AM to 6 AM,Sunday
+2026-11,MI,Bags and luggage,Campus,,6 PM to 10 PM,Saturday
+2026-11,MI,Jewelry and watches,,,12 AM to 6 AM,Saturday
+2026-11,MI,Other electronics,,,,Thursday
+2026-11,MI,Wallets,Park,,2 PM to 6 PM,Saturday
+2026-11,MI,Wallets,,,,Saturday
+2026-11,MI,Wallets,Street or sidewalk,,2 PM to 6 PM,Tuesday
+2026-11,MN,Bags and luggage,Parking lot or garage,,,Wednesday
+2026-11,MN,Clothing and accessories,,,2 PM to 6 PM,Sunday
+2026-11,MN,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Tuesday
+2026-11,MN,Other or unclassified,On public or private transport,,6 PM to 10 PM,Thursday
+2026-11,MN,Other or unclassified,,,,Saturday
+2026-11,MN,Phones,Street or sidewalk,,6 AM to 10 AM,Friday
+2026-11,MO,Wallets,Parking lot or garage,,,Wednesday
+2026-11,MO,Wallets,,,10 AM to 2 PM,Sunday
+2026-11,MO,Wallets,Street or sidewalk,,2 PM to 6 PM,Monday
+2026-11,NC,Bags and luggage,Downtown / city center,,12 AM to 6 AM,Sunday
+2026-11,NC,Bags and luggage,,,6 PM to 10 PM,Friday
+2026-11,NC,Phones,,,10 AM to 2 PM,Saturday
+2026-11,NC,Wallets,,,,Tuesday
+2026-11,NC,Wallets,,,,Sunday
+2026-11,NC,Wallets,,,2 PM to 6 PM,Friday
+2026-11,NC,Wallets,,,,Friday
+2026-11,NE,Keys and key fobs,,,12 AM to 6 AM,Friday
+2026-11,NE,Keys and key fobs,Downtown / city center,,,Saturday
+2026-11,NE,Phones,Downtown / city center,,6 AM to 10 AM,Thursday
+2026-11,NE,Phones,,,6 AM to 10 AM,Saturday
+2026-11,NE,Wallets,,,,Monday
+2026-11,NE,Wallets,Parking lot or garage,,10 PM to 12 AM,Wednesday
+2026-11,NH,Wallets,,,,Monday
+2026-11,NH,Wallets,Downtown / city center,,10 PM to 12 AM,Friday
+2026-11,NJ,Bags and luggage,,,10 PM to 12 AM,Saturday
+2026-11,NJ,Bags and luggage,Park,,2 PM to 6 PM,Saturday
+2026-11,NJ,Bags and luggage,,,2 PM to 6 PM,Saturday
+2026-11,NJ,Clothing and accessories,,,10 AM to 2 PM,Friday
+2026-11,NJ,Clothing and accessories,,,2 PM to 6 PM,Saturday
+2026-11,NJ,Other electronics,Shopping mall,,6 PM to 10 PM,Saturday
+2026-11,NJ,Wallets,,,2 PM to 6 PM,Tuesday
+2026-11,NJ,Wallets,,,,Thursday
+2026-11,NM,Bags and luggage,,,2 PM to 6 PM,Sunday
+2026-11,NM,Jewelry and watches,,,,Monday
+2026-11,NM,Wallets,Gas station,,6 PM to 10 PM,Wednesday
+2026-11,NV,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-11,NY,Bags and luggage,On public or private transport,Bus,6 PM to 10 PM,Saturday
+2026-11,NY,Bags and luggage,,,12 AM to 6 AM,Sunday
+2026-11,NY,Glasses and sunglasses,,,10 PM to 12 AM,Friday
+2026-11,NY,Glasses and sunglasses,Street or sidewalk,,12 AM to 6 AM,Friday
+2026-11,NY,Glasses and sunglasses,,,2 PM to 6 PM,Sunday
+2026-11,NY,"IDs, cards and documents",,,10 PM to 12 AM,Friday
+2026-11,NY,"IDs, cards and documents",,,10 PM to 12 AM,Friday
+2026-11,NY,Keys and key fobs,,,,Monday
+2026-11,NY,Other electronics,,,10 PM to 12 AM,Tuesday
+2026-11,NY,Other electronics,Street or sidewalk,,,Monday
+2026-11,NY,Other or unclassified,,,10 AM to 2 PM,Thursday
+2026-11,NY,Wallets,Street or sidewalk,,10 PM to 12 AM,Saturday
+2026-11,NY,Wallets,,,2 PM to 6 PM,Tuesday
+2026-11,NY,Wallets,Parking lot or garage,,10 AM to 2 PM,Monday
+2026-11,OH,Bags and luggage,,,10 AM to 2 PM,Monday
+2026-11,OH,Glasses and sunglasses,Shopping mall,,2 PM to 6 PM,Saturday
+2026-11,OH,"IDs, cards and documents",Park,,10 AM to 2 PM,Saturday
+2026-11,OH,Keys and key fobs,Downtown / city center,,12 AM to 6 AM,Friday
+2026-11,OH,Keys and key fobs,Street or sidewalk,,,Thursday
+2026-11,OH,Keys and key fobs,Downtown / city center,,6 PM to 10 PM,Wednesday
+2026-11,OH,Other or unclassified,,,,Friday
+2026-11,OH,Pets,,,,Thursday
+2026-11,OH,Phones,,,10 AM to 2 PM,Monday
+2026-11,OH,Wallets,Street or sidewalk,,6 AM to 10 AM,Tuesday
+2026-11,OH,Wallets,,,12 AM to 6 AM,Tuesday
+2026-11,OH,Wallets,,,12 AM to 6 AM,Saturday
+2026-11,OH,Wallets,,,,Monday
+2026-11,OH,Wallets,Street or sidewalk,,2 PM to 6 PM,Saturday
+2026-11,OK,Bags and luggage,Street or sidewalk,,6 PM to 10 PM,Saturday
+2026-11,OK,Jewelry and watches,Parking lot or garage,,2 PM to 6 PM,Thursday
+2026-11,OK,Pets,,,6 PM to 10 PM,Friday
+2026-11,OK,Wallets,,,6 AM to 10 AM,Monday
+2026-11,OR,Bags and luggage,,,,Thursday
+2026-11,OR,Jewelry and watches,,,,Sunday
+2026-11,OR,Pets,,,12 AM to 6 AM,Monday
+2026-11,OR,Wallets,Downtown / city center,,,Friday
+2026-11,OR,Wallets,,,2 PM to 6 PM,
+2026-11,PA,Bags and luggage,,,6 PM to 10 PM,Thursday
+2026-11,PA,Bags and luggage,Store,,6 PM to 10 PM,Wednesday
+2026-11,PA,"IDs, cards and documents",,,2 PM to 6 PM,Friday
+2026-11,PA,Keys and key fobs,,,2 PM to 6 PM,Saturday
+2026-11,PA,Keys and key fobs,Street or sidewalk,,6 PM to 10 PM,Thursday
+2026-11,PA,Keys and key fobs,On public or private transport,Bus,10 AM to 2 PM,Sunday
+2026-11,PA,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Saturday
+2026-11,PA,Keys and key fobs,On public or private transport,,6 PM to 10 PM,Thursday
+2026-11,PA,Other electronics,On public or private transport,Rideshare (Uber/Lyft),10 PM to 12 AM,Friday
+2026-11,PA,Phones,Street or sidewalk,,12 AM to 6 AM,Monday
+2026-11,PA,Wallets,On public or private transport,Rideshare (Uber/Lyft),10 PM to 12 AM,Tuesday
+2026-11,PA,Wallets,,,12 AM to 6 AM,Sunday
+2026-11,PA,Wallets,,,10 PM to 12 AM,Friday
+2026-11,PA,Wallets,,,10 AM to 2 PM,Tuesday
+2026-11,PA,Wallets,,,2 PM to 6 PM,Friday
+2026-11,PR,Bags and luggage,,,,Monday
+2026-11,PR,Jewelry and watches,Downtown / city center,,,Friday
+2026-11,RI,Bags and luggage,Park,,,Friday
+2026-11,RI,Cash,,,10 AM to 2 PM,Wednesday
+2026-11,RI,"IDs, cards and documents",Cafe,,10 AM to 2 PM,Wednesday
+2026-11,RI,Keys and key fobs,,,,Monday
+2026-11,RI,Wallets,,,6 PM to 10 PM,Thursday
+2026-11,SC,Bags and luggage,Park,,2 PM to 6 PM,Saturday
+2026-11,SC,Glasses and sunglasses,Beach,,,
+2026-11,SC,Jewelry and watches,,,10 AM to 2 PM,Monday
+2026-11,SC,Jewelry and watches,On public or private transport,Rideshare (Uber/Lyft),6 PM to 10 PM,Friday
+2026-11,SC,Jewelry and watches,,,10 AM to 2 PM,Wednesday
+2026-11,SC,Keys and key fobs,Downtown / city center,,,Friday
+2026-11,SC,Keys and key fobs,Parking lot or garage,,,Wednesday
+2026-11,SC,Wallets,,,,Tuesday
+2026-11,SC,Wallets,Parking lot or garage,,,Sunday
+2026-11,SD,Keys and key fobs,,,,Sunday
+2026-11,SD,Other electronics,On public or private transport,Train,6 AM to 10 AM,Friday
+2026-11,TN,Wallets,,,6 PM to 10 PM,Saturday
+2026-11,TX,Cash,,,2 PM to 6 PM,Monday
+2026-11,TX,Jewelry and watches,,,,Saturday
+2026-11,TX,Keys and key fobs,,,12 AM to 6 AM,Saturday
+2026-11,TX,Keys and key fobs,,,6 PM to 10 PM,Saturday
+2026-11,TX,Other electronics,,,10 AM to 2 PM,Sunday
+2026-11,TX,Other electronics,Street or sidewalk,,6 PM to 10 PM,Thursday
+2026-11,TX,Other electronics,On public or private transport,Rideshare (Uber/Lyft),12 AM to 6 AM,Friday
+2026-11,TX,Phones,,,6 PM to 10 PM,Saturday
+2026-11,TX,Wallets,,,10 AM to 2 PM,Tuesday
+2026-11,TX,Wallets,Bar,,12 AM to 6 AM,Sunday
+2026-11,TX,Wallets,,,10 AM to 2 PM,Friday
+2026-11,TX,Wallets,,,10 PM to 12 AM,Friday
+2026-11,TX,Wallets,Street or sidewalk,,10 AM to 2 PM,Sunday
+2026-11,TX,Wallets,,,10 AM to 2 PM,Saturday
+2026-11,TX,Wallets,,,2 PM to 6 PM,Monday
+2026-11,TX,Wallets,,,,Tuesday
+2026-11,TX,Wallets,Gas station,,6 PM to 10 PM,Wednesday
+2026-11,TX,Wallets,,,6 PM to 10 PM,Saturday
+2026-11,UT,Wallets,Parking lot or garage,,6 PM to 10 PM,Saturday
+2026-11,VA,Clothing and accessories,Shopping mall,,6 PM to 10 PM,Monday
+2026-11,VA,Jewelry and watches,Park,,10 AM to 2 PM,Saturday
+2026-11,VA,Keys and key fobs,On public or private transport,Rideshare (Uber/Lyft),6 AM to 10 AM,Tuesday
+2026-11,VA,Other electronics,Airport,,10 PM to 12 AM,
+2026-11,VA,Wallets,Downtown / city center,,6 PM to 10 PM,Friday
+2026-11,VA,Wallets,Bar,,,Saturday
+2026-11,VA,Wallets,,,10 AM to 2 PM,Sunday
+2026-11,VA,Wallets,,,2 PM to 6 PM,Saturday
+2026-11,VA,Wallets,Shopping mall,,2 PM to 6 PM,Saturday
+2026-11,WA,Bags and luggage,,,12 AM to 6 AM,Tuesday
+2026-11,WA,Clothing and accessories,Downtown / city center,,10 AM to 2 PM,Wednesday
+2026-11,WA,Glasses and sunglasses,,,6 PM to 10 PM,Friday
+2026-11,WA,"IDs, cards and documents",Street or sidewalk,,6 PM to 10 PM,Wednesday
+2026-11,WA,"IDs, cards and documents",Subway station,Subway,,Wednesday
+2026-11,WA,Jewelry and watches,,,2 PM to 6 PM,Wednesday
+2026-11,WA,Jewelry and watches,Street or sidewalk,,6 AM to 10 AM,Thursday
+2026-11,WA,Other or unclassified,Bus stop,Bus,2 PM to 6 PM,Wednesday
+2026-11,WA,Pets,,,6 PM to 10 PM,Friday
+2026-11,WA,Phones,,,6 AM to 10 AM,Wednesday
+2026-11,WA,Phones,Parking lot or garage,,10 AM to 2 PM,Thursday
+2026-11,WA,Phones,,,6 PM to 10 PM,Wednesday
+2026-11,WA,Wallets,,,,Saturday
+2026-11,WA,Wallets,On public or private transport,Bus,6 PM to 10 PM,Sunday
+2026-11,WI,"IDs, cards and documents",Shopping mall,,10 AM to 2 PM,Monday
+2026-11,WI,Keys and key fobs,Downtown / city center,,10 AM to 2 PM,Saturday
+2026-11,WI,Keys and key fobs,Bar,,12 AM to 6 AM,Saturday
+2026-11,WI,Wallets,Shopping mall,,2 PM to 6 PM,Saturday
+2026-11,WI,Wallets,,,,Saturday
+2026-11,WI,Wallets,,,6 PM to 10 PM,Tuesday
+2026-12,AR,Medical items,Street or sidewalk,,,Saturday
+2026-12,AZ,Other electronics,,,6 PM to 10 PM,Wednesday
+2026-12,AZ,Phones,Bar,,10 AM to 2 PM,Saturday
+2026-12,CA,Bags and luggage,Park,,,Friday
+2026-12,CA,Clothing and accessories,,,2 PM to 6 PM,Monday
+2026-12,CA,Glasses and sunglasses,,,2 PM to 6 PM,Sunday
+2026-12,CA,Glasses and sunglasses,,,2 PM to 6 PM,Sunday
+2026-12,CA,Jewelry and watches,,,2 PM to 6 PM,Monday
+2026-12,CA,Keys and key fobs,,,6 PM to 10 PM,Friday
+2026-12,CA,Keys and key fobs,Street or sidewalk,,6 PM to 10 PM,Monday
+2026-12,CA,Keys and key fobs,,,6 AM to 10 AM,Wednesday
+2026-12,CA,Keys and key fobs,,,,Monday
+2026-12,CA,Other or unclassified,,,6 PM to 10 PM,Saturday
+2026-12,CA,Phones,Shopping mall,,,Wednesday
+2026-12,CA,Sports and outdoor gear,,,2 PM to 6 PM,Saturday
+2026-12,CA,Toys and children's items,,,10 AM to 2 PM,Monday
+2026-12,CA,Wallets,Gas station,,10 AM to 2 PM,Wednesday
+2026-12,CA,Wallets,Shopping mall,,6 PM to 10 PM,
+2026-12,CA,Wallets,,,10 AM to 2 PM,Saturday
+2026-12,CO,Bags and luggage,,,6 PM to 10 PM,
+2026-12,CO,Keys and key fobs,Trail,,10 AM to 2 PM,Saturday
+2026-12,CT,"IDs, cards and documents",Gas station,,10 PM to 12 AM,Friday
+2026-12,CT,Keys and key fobs,Street or sidewalk,,12 AM to 6 AM,Saturday
+2026-12,FL,"IDs, cards and documents",,,2 PM to 6 PM,Friday
+2026-12,FL,"IDs, cards and documents",Bar,,6 PM to 10 PM,Friday
+2026-12,FL,Keys and key fobs,Campus,,,Thursday
+2026-12,FL,Keys and key fobs,,,10 AM to 2 PM,Monday
+2026-12,FL,Other electronics,,,10 AM to 2 PM,Saturday
+2026-12,FL,Other electronics,,,2 PM to 6 PM,Wednesday
+2026-12,FL,Phones,Park,,12 AM to 6 AM,Thursday
+2026-12,FL,Wallets,Gas station,,,Wednesday
+2026-12,FL,Wallets,,,6 PM to 10 PM,Monday
+2026-12,FL,Wallets,,,,Saturday
+2026-12,FL,Wallets,Parking lot or garage,,6 PM to 10 PM,Friday
+2026-12,FL,Wallets,,,12 AM to 6 AM,Wednesday
+2026-12,GA,Bags and luggage,,,12 AM to 6 AM,Thursday
+2026-12,GA,Other or unclassified,,,,
+2026-12,GA,Other or unclassified,Cafe,,2 PM to 6 PM,Saturday
+2026-12,GA,Wallets,Shopping mall,,,Sunday
+2026-12,HI,Wallets,Bar,,12 AM to 6 AM,Friday
+2026-12,IA,Wallets,,,10 AM to 2 PM,Monday
+2026-12,IL,Jewelry and watches,,,10 AM to 2 PM,
+2026-12,IL,Phones,Cafe,,,
+2026-12,IL,Wallets,Bus stop,Bus,6 AM to 10 AM,Wednesday
+2026-12,KS,"IDs, cards and documents",Street or sidewalk,,,Tuesday
+2026-12,KY,Bags and luggage,Parking lot or garage,,,Wednesday
+2026-12,KY,Bags and luggage,,,12 AM to 6 AM,Sunday
+2026-12,LA,Bags and luggage,,,10 AM to 2 PM,Saturday
+2026-12,LA,Jewelry and watches,,,2 PM to 6 PM,Tuesday
+2026-12,LA,Other electronics,Cafe,,10 AM to 2 PM,Friday
+2026-12,LA,Wallets,,,6 PM to 10 PM,Friday
+2026-12,MA,Keys and key fobs,Street or sidewalk,,10 AM to 2 PM,Wednesday
+2026-12,MA,Other or unclassified,,,2 PM to 6 PM,Wednesday
+2026-12,MI,Cash,Bar,Rideshare (Uber/Lyft),10 PM to 12 AM,Thursday
+2026-12,MI,Clothing and accessories,,,6 PM to 10 PM,Tuesday
+2026-12,MI,Clothing and accessories,Parking lot or garage,,6 PM to 10 PM,Saturday
+2026-12,MN,Wallets,,,2 PM to 6 PM,Friday
+2026-12,NC,Other electronics,,,6 PM to 10 PM,Saturday
+2026-12,NE,Cash,,,,Wednesday
+2026-12,NJ,Bags and luggage,Street or sidewalk,,12 AM to 6 AM,Sunday
+2026-12,NJ,"IDs, cards and documents",,,,
+2026-12,NJ,Wallets,,,6 PM to 10 PM,Thursday
+2026-12,NJ,Wallets,,,10 AM to 2 PM,Friday
+2026-12,NM,Jewelry and watches,,,10 AM to 2 PM,Monday
+2026-12,NM,Wallets,,,12 AM to 6 AM,Saturday
+2026-12,NY,Clothing and accessories,Cafe,,2 PM to 6 PM,Tuesday
+2026-12,NY,Keys and key fobs,,,,Sunday
+2026-12,OH,Keys and key fobs,,,2 PM to 6 PM,Thursday
+2026-12,OK,Clothing and accessories,,,6 PM to 10 PM,Monday
+2026-12,OK,Wallets,Restaurant,,6 PM to 10 PM,
+2026-12,PA,Bags and luggage,,,10 AM to 2 PM,Friday
+2026-12,PA,"IDs, cards and documents",Downtown / city center,,6 PM to 10 PM,Tuesday
+2026-12,PA,Wallets,,,10 AM to 2 PM,Thursday
+2026-12,PR,Wallets,,,2 PM to 6 PM,Thursday
+2026-12,RI,Other electronics,,,,Friday
+2026-12,SC,Jewelry and watches,,,,Sunday
+2026-12,SC,Wallets,,,2 PM to 6 PM,Wednesday
+2026-12,SD,Glasses and sunglasses,,,10 AM to 2 PM,Wednesday
+2026-12,TN,Keys and key fobs,,,10 AM to 2 PM,
+2026-12,TX,Bags and luggage,,,6 AM to 10 AM,Saturday
+2026-12,TX,"IDs, cards and documents",,,,Wednesday
+2026-12,TX,Jewelry and watches,Parking lot or garage,,2 PM to 6 PM,Monday
+2026-12,TX,Wallets,,,10 AM to 2 PM,Monday
+2026-12,TX,Wallets,Street or sidewalk,,6 PM to 10 PM,Friday
+2026-12,VA,Keys and key fobs,,,2 PM to 6 PM,Friday
+2026-12,VA,Wallets,,,6 PM to 10 PM,Wednesday
+2026-12,VA,Wallets,Street or sidewalk,,12 AM to 6 AM,Saturday
+2026-12,VA,Wallets,Shopping mall,,2 PM to 6 PM,Sunday
+2026-12,WA,Bags and luggage,,,2 PM to 6 PM,Monday
+2026-12,WA,Bags and luggage,Street or sidewalk,,10 PM to 12 AM,Sunday
+2026-12,WA,Clothing and accessories,,,6 PM to 10 PM,Friday
+2026-12,WA,"IDs, cards and documents",Street or sidewalk,,10 PM to 12 AM,Thursday
+2026-12,WA,"IDs, cards and documents",,,10 AM to 2 PM,Saturday
+2026-12,WA,Jewelry and watches,Park,,2 PM to 6 PM,Saturday
+2026-12,WA,Keys and key fobs,,,,Saturday
+2026-12,WA,Other electronics,,,2 PM to 6 PM,Monday
+2026-12,WI,Keys and key fobs,On public or private transport,Bus,10 AM to 2 PM,Thursday

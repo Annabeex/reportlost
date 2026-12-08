@@ -68,6 +68,7 @@ export default function FoundItemsForm({ defaultCity = "" }: { defaultCity?: str
   const [errorMsg, setErrorMsg] = useState("");
   const [fixedTitle, setFixedTitle] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [publicSlug, setPublicSlug] = useState<string | null>(null);
 
   const handleImageUpload = async (file: File) => {
     setUploading(true);
@@ -195,6 +196,9 @@ export default function FoundItemsForm({ defaultCity = "" }: { defaultCity?: str
         throw new Error("Failed to submit found item");
       }
 
+      const data = await res.json().catch(() => ({} as any));
+      if (data?.slug) setPublicSlug(String(data.slug));
+
       setSuccess(true);
       setStep(3);
     } catch (err) {
@@ -305,7 +309,7 @@ export default function FoundItemsForm({ defaultCity = "" }: { defaultCity?: str
           <h2 className="text-lg sm:text-xl font-semibold">📩 Contact Information</h2>
 
           <div className="space-y-2">
-            <label className="block font-medium">📧 Your email address (optional)</label>
+            <label className="block font-medium">📧 Your email address (recommended)</label>
             <input
               type="email"
               className={inputBase}
@@ -313,6 +317,9 @@ export default function FoundItemsForm({ defaultCity = "" }: { defaultCity?: str
               onChange={(e) => setEmail(e.target.value)}
               inputMode="email"
             />
+            <p className="text-sm text-gray-600">
+              Not published. If someone describes the item as theirs, their message reaches you here.
+            </p>
           </div>
 
           <div className="space-y-2">
@@ -386,6 +393,14 @@ export default function FoundItemsForm({ defaultCity = "" }: { defaultCity?: str
           <p className="text-green-700 font-medium">
             Thank you for documenting this found item. The details can help its owner identify it.
           </p>
+          {publicSlug && (
+            <a
+              href={`/found/${publicSlug}`}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-green-700 px-5 font-semibold text-green-800 hover:bg-green-50"
+            >
+              View the public listing
+            </a>
+          )}
         </div>
       )}
     </div>

@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { buildFoundSlug } from "@/lib/foundPublic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -64,6 +65,25 @@ export async function POST(req: NextRequest) {
       phone,
       dropoff_location,
     };
+
+    // Adresse publique /found/<slug>. Non bloquant : un échec ici ne doit pas
+    // faire croire au trouveur que son dépôt a échoué.
+    async function ensureSlug(id: string | number): Promise<string | null> {
+      try {
+        const { data: cur } = await sb.from("found_items").select("slug").eq("id", id).maybeSingle();
+        if (cur?.slug) return String(cur.slug);
+        const slug = buildFoundSlug({ id, title, description, labels, objects, city, state_id });
+        const { error } = await sb.from("found_items").update({ slug }).eq("id", id);
+        if (error) {
+          console.warn("found-items: slug update failed:", error.message);
+          return null;
+        }
+        return slug;
+      } catch (e) {
+        console.warn("found-items: slug exception:", e);
+        return null;
+      }
+    }
 
     // Helpers to attempt insert using either `description` (preferred) or `text` (legacy)
     async function tryInsertWithDesc(row: Record<string, any>) {
@@ -133,7 +153,8 @@ export async function POST(req: NextRequest) {
             console.error("Failed to update existing found_items row:", upErr);
             return json({ ok: false, error: "update_failed", details: upErr }, { status: 500 });
           }
-          return json({ ok: true, id: existing.id, created_at: existing.created_at || null }, { status: 200 });
+          const slug = await ensureSlug(existing.id);
+          return json({ ok: true, id: existing.id, slug, created_at: existing.created_at || null }, { status: 200 });
         } catch (u) {
           console.error("Exception while updating existing row:", u);
           return json({ ok: false, error: "update_exception", details: String(u) }, { status: 500 });
@@ -146,7 +167,8 @@ export async function POST(req: NextRequest) {
     }
 
     // Success insert path
-    return json({ ok: true, id: insData.id, created_at: insData.created_at }, { status: 200 });
+    const slug = await ensureSlug(insData.id);
+    return json({ ok: true, id: insData.id, slug, created_at: insData.created_at }, { status: 200 });
   } catch (err: any) {
     console.error("Unexpected error on found-items endpoint:", err);
     return json({ ok: false, error: "invalid_request", details: String(err) }, { status: 500 });

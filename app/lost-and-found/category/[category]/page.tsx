@@ -10,6 +10,7 @@ import phrasesRaw from "@/lib/category-phrases.json";
 import { categoryContent } from "@/lib/category-content";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import FaqJsonLd from "@/components/FaqJsonLd";
+import { foundItemLabel } from "@/lib/foundPublic";
 
 
 // ✅ Category specs (Approche A)
@@ -29,7 +30,8 @@ type Report = {
   public_id?: string | number | null;
   created_at?: string | null;
   date?: string | null;
-  isFake?: boolean; // pour distinguer les seeds
+  isFake?: boolean; // conservé pour compatibilité, toujours false
+  hidePhoto?: boolean; // objets trouvés : photo jamais publiée
   slug?: string | null; // page publique /lost/... (vrais signalements)
 };
 
@@ -138,6 +140,7 @@ function categoryImage(categorySlug: string) {
 }
 
 function computeReportImage(r: Report) {
+  if (r.hidePhoto) return categoryImage(r.category);
   return r.image && /^https?:\/\//.test(r.image) ? r.image : categoryImage(r.category);
 }
 
@@ -227,21 +230,22 @@ async function searchTable(
   const sel =
     table === "lost_items"
       ? "id,title,city,state_id,object_photo,public_id,date,created_at,slug"
-      : "id,title,city,state_id,image_url,date,created_at";
+      : "id,title,description,labels,objects,city,state_id,image_url,date,created_at,slug";
 
-  const thirtyDaysAgoIso = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  // Sans limite de date : la liste ne peut pas être vide tant que la
+  // catégorie compte des signalements. Les dates affichées restent les vraies.
 
   // Dépôts du public uniquement : l'inventaire d'un établissement (titre
   // détaillé, photo) sert à vérifier les réclamations, il ne sort jamais ici.
-  const publicOnly = <T extends { is: (c: string, v: null) => T }>(query: T): T =>
-    table === "found_items" ? query.is("org_id", null) : query;
+  // Les objets trouvés n'apparaissent qu'avec leur page publique /found/<slug>.
+  const publicOnly = (query: any) =>
+    table === "found_items" ? query.is("org_id", null).not("slug", "is", null) : query;
 
   let q = publicOnly(sb
     .from(table)
     .select(sel)
     .or(or1)
-    .eq("country", "US") // pages américaines : jamais d'objet canadien
-    .gte("created_at", thirtyDaysAgoIso))
+    .eq("country", "US")) // pages américaines : jamais d'objet canadien
     .order("created_at", { ascending: false })
     .limit(limit);
 
@@ -254,8 +258,7 @@ async function searchTable(
       .from(table)
       .select(sel)
       .or(or2)
-      .eq("country", "US")
-      .gte("created_at", thirtyDaysAgoIso))
+      .eq("country", "US"))
       .order("created_at", { ascending: false })
       .limit(limit);
     ({ data, error } = await q);
@@ -276,8 +279,35 @@ async function searchTable(
     };
     return table === "lost_items"
       ? { ...base, image: r.object_photo || null, status: "lost" as const, slug: r.slug || null }
-      : { ...base, image: r.image_url || null, status: "found" as const };
+      // La photo d'un objet trouvé n'est jamais publiée : elle sert à vérifier
+      // les réclamations. On garde l'info « a une photo » pour le filtre animaux.
+      : {
+          ...base,
+          // Titre d'un trouvé = nature de l'objet seulement (le titre brut peut
+          // reprendre le début de la description, jamais publiée).
+          title: foundItemLabel(r) === "Item" ? "Found item" : foundItemLabel(r),
+          image: r.image_url || null,
+          hidePhoto: true,
+          status: "found" as const,
+          slug: r.slug || null,
+        };
   });
+}
+
+// Total réel de signalements de la catégorie (pertes + trouvés publiés).
+async function countTable(sb: SupabaseClient, table: "lost_items" | "found_items", keywords: string[]) {
+  try {
+    let q: any = sb
+      .from(table)
+      .select("id", { count: "exact", head: true })
+      .or(buildOrFilter(keywords, ["title", "description"]))
+      .eq("country", "US"); // même règle que la liste : jamais d'objet canadien
+    if (table === "found_items") q = q.is("org_id", null).not("slug", "is", null);
+    const { count, error } = await q;
+    return error ? 0 : count || 0;
+  } catch {
+    return 0;
+  }
 }
 
 // --------- Extra filtres “pets” ----------
@@ -293,15 +323,19 @@ function isPetReportLike(r: Report): boolean {
   return ANIMAL_RE.test(text);
 }
 
-async function fetchReportsByKeyword(categorySlug: string): Promise<{ lost: Report[]; found: Report[] }> {
+async function fetchReportsByKeyword(
+  categorySlug: string
+): Promise<{ lost: Report[]; found: Report[]; total: number }> {
   const sb = getSupabase();
 
   const base = normalizeCategory(categorySlug);
   const kws = KEYWORDS[base] ?? [base];
 
-  const [lostRaw, foundRaw] = await Promise.all([
-    searchTable(sb, "lost_items", kws, 5),
-    searchTable(sb, "found_items", kws, 5),
+  const [lostRaw, foundRaw, lostCount, foundCount] = await Promise.all([
+    searchTable(sb, "lost_items", kws, LIST_SIZE),
+    searchTable(sb, "found_items", kws, LIST_SIZE),
+    countTable(sb, "lost_items", kws),
+    countTable(sb, "found_items", kws),
   ]);
 
   let lost: Report[] = (lostRaw as any[]).map((r) => ({ ...r, category: categorySlug }));
@@ -312,156 +346,10 @@ async function fetchReportsByKeyword(categorySlug: string): Promise<{ lost: Repo
     found = found.filter(isPetReportLike);
   }
 
-  return { lost, found };
+  return { lost, found, total: lostCount + foundCount };
 }
 
-// ---------- Seeds (5 + 5 max) ----------
-function pick<T>(arr: T[]) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-const DEMO_CITIES = [
-  { city: "Seattle", state_id: "WA" },
-  { city: "Portland", state_id: "OR" },
-  { city: "San Francisco", state_id: "CA" },
-  { city: "Los Angeles", state_id: "CA" },
-  { city: "Denver", state_id: "CO" },
-  { city: "Austin", state_id: "TX" },
-  { city: "Chicago", state_id: "IL" },
-  { city: "Miami", state_id: "FL" },
-  { city: "Boston", state_id: "MA" },
-  { city: "New York", state_id: "NY" },
-];
-
-const SEED_TITLES: Record<string, { lost: string[]; found: string[] }> = {
-  keys: {
-    lost: ["Key ring with car fob", "Apartment keys with blue tag", "Office keys on ring", "House keys red cover", "Single car key – Toyota", "Keys with supermarket tag"],
-    found: ["Keys found near metro", "Car key in parking lot", "Key ring on park bench", "Keys turned in at reception", "House key by playground", "Keys found at café"],
-  },
-  wallet: {
-    lost: ["Black leather wallet", "Small brown card holder", "Wallet with zip pouch", "Travel wallet (passport)", "Minimalist wallet – charcoal", "Blue canvas wallet"],
-    found: ["Wallet found in bus", "Card holder at counter", "Wallet near ATM", "Travel wallet left in taxi", "Wallet at gym locker", "Wallet in library"],
-  },
-  electronics: {
-    lost: ["Tablet in gray sleeve", "Wireless earbuds in case", "Laptop charger USB-C", "Smartwatch dark strap", "Camera in small pouch", "Headphones in carry case"],
-    found: ["Tablet at museum", "Earbuds on path", "Power bank on bench", "Charger in lounge", "Headphones in gym", "Camera strap near fountain"],
-  },
-  phone: {
-    lost: ["iPhone in black case", "Android phone with cracked screen", "Phone with blue silicone case", "iPhone with clear case", "Black smartphone (no case)", "Phone left in rideshare"],
-    found: ["Phone found in taxi", "Phone turned in at front desk", "Smartphone found on train", "Phone found near food court", "Phone found in restroom", "Phone found at gym"],
-  },
-  glasses: {
-    lost: ["Reading glasses in case", "Black prescription glasses", "Sunglasses round brown", "Blue frame glasses", "Tortoiseshell glasses", "Aviator sunglasses"],
-    found: ["Glasses near fountain", "Sunglasses at desk", "Reading glasses in café", "Glasses on tram seat", "Glasses case in park", "Sunglasses on beach"],
-  },
-  documents: {
-    lost: ["ID card holder", "Passport cover – navy", "Envelope with papers", "Folder with receipts", "Student ID card", "Work badge"],
-    found: ["Passport at station", "ID card on sidewalk", "Paper folder in lobby", "Badge at office entrance", "Envelope near mailbox", "Docs at info desk"],
-  },
-  jewelry: {
-    lost: ["Gold ring small stone", "Silver bracelet", "Necklace heart pendant", "Single stud earring", "Watch leather strap", "Charm bracelet"],
-    found: ["Ring near fountain", "Bracelet at pool", "Necklace on steps", "Earring in parking", "Watch in locker room", "Pendant on trail"],
-  },
-  clothes: {
-    lost: ["Black hoodie", "Denim jacket", "Gray wool scarf", "Navy baseball cap", "Yellow raincoat", "Beige sweater"],
-    found: ["Jacket on bench", "Scarf at café", "Cap near field", "Coat in theater", "Hoodie at gym", "Sweater in library"],
-  },
-  bag: {
-    lost: ["Backpack dark gray", "Small handbag black", "Carry-on suitcase blue", "Tote bag with logo", "Canvas messenger bag", "Red gym bag"],
-    found: ["Backpack on bus", "Suitcase at airport", "Tote in bookstore", "Handbag in restroom", "Messenger bag at café", "Gym bag by court"],
-  },
-  pets: {
-    lost: ["Missing cat with collar", "Lost dog black harness", "Parrot green", "Tortoise in garden", "White rabbit", "Brown ferret"],
-    found: ["Cat found in courtyard", "Dog near park", "Bird on balcony", "Puppy turned in", "Rabbit near school", "Kitten by river"],
-  },
-  other: {
-    lost: ["Umbrella black", "Water bottle", "Dotted notebook", "Sketchbook", "Portable speaker", "Camera strap"],
-    found: ["Umbrella in lobby", "Bottle in gym", "Notebook turned in", "Speaker on lawn", "Tripod found", "Book on bench"],
-  },
-};
-
-function randomIsoWithinDays(minDaysAgo: number, maxDaysAgo: number) {
-  const dayMs = 24 * 60 * 60 * 1000;
-  const days = minDaysAgo + Math.random() * (maxDaysAgo - minDaysAgo);
-  const jitter = Math.random() * dayMs; // intra-day realism
-  return new Date(Date.now() - days * dayMs - jitter).toISOString();
-}
-
-function seedPets(count: number, status: "lost" | "found") {
-  const catsDogsTitles =
-    status === "lost"
-      ? ["Missing cat with collar", "Lost dog black harness", "Lost puppy", "Lost kitten", "Small dog – blue leash", "Black cat with bell"]
-      : ["Cat found near park", "Dog found by river", "Puppy turned in", "Kitten found near café", "Dog found in courtyard", "Cat found on steps"];
-
-  const othersTitles =
-    status === "lost"
-      ? ["Lost parrot", "Lost rabbit", "Lost tortoise", "Lost ferret", "Missing hamster"]
-      : ["Parrot found on balcony", "Rabbit found near school", "Tortoise found in garden", "Ferret found by trail", "Hamster found in yard"];
-
-  const nCatsDogs = Math.round(count * 0.85);
-  const nOthers = count - nCatsDogs;
-
-  const items: { title: string }[] = [];
-  for (let i = 0; i < nCatsDogs; i++) items.push({ title: catsDogsTitles[i % catsDogsTitles.length] });
-  for (let i = 0; i < nOthers; i++) items.push({ title: othersTitles[i % othersTitles.length] });
-
-  return items.map((it, i) => {
-    const loc = pick(DEMO_CITIES);
-    const iso = status === "found" ? randomIsoWithinDays(0.2, 10) : randomIsoWithinDays(2, 30);
-    return {
-      id: `seed-${status}-pets-${i}`,
-      title: it.title,
-      category: "pets",
-      city: loc.city,
-      state_id: loc.state_id,
-      image: null,
-      status,
-      isFake: true,
-      created_at: iso,
-      date: iso,
-    } as Report;
-  });
-}
-
-function seedReports(categorySlug: string, status: "lost" | "found", count: number): Report[] {
-  if (count <= 0) return [];
-  if (categorySlug === "pets") return seedPets(count, status);
-
-  const base = normalizeCategory(categorySlug);
-  const bank = SEED_TITLES[base] || SEED_TITLES.other;
-  const titles = bank[status] as string[];
-
-  const items: Report[] = [];
-  for (let i = 0; i < count; i++) {
-    const t = titles[i % titles.length] || `${status === "lost" ? "Lost" : "Found"} item`;
-    const loc = pick(DEMO_CITIES);
-
-    const iso = status === "found" ? randomIsoWithinDays(0.2, 10) : randomIsoWithinDays(2, 30);
-
-    items.push({
-      id: `seed-${status}-${categorySlug}-${i}`,
-      title: t,
-      category: categorySlug,
-      city: loc.city,
-      state_id: loc.state_id,
-      image: null,
-      status,
-      isFake: true,
-      created_at: iso,
-      date: iso,
-    });
-  }
-  return items;
-}
-
-function ensureTen(lost: Report[], found: Report[], categorySlug: string) {
-  const needLost = Math.max(0, 5 - lost.length);
-  const needFound = Math.max(0, 5 - found.length);
-  return {
-    lost: lost.concat(seedReports(categorySlug, "lost", needLost)),
-    found: found.concat(seedReports(categorySlug, "found", needFound)),
-  };
-}
+const LIST_SIZE = 10;
 
 // ---------- SEO ----------
 export async function generateMetadata({ params }: Props) {
@@ -495,11 +383,12 @@ export default async function CategoryPage({ params }: Props) {
   const phrase = phrasePool.length ? phrasePool[Math.floor(Math.random() * phrasePool.length)] : "";
   const staticPhrase = categoryContent[categorySlug] ?? "";
 
-  // fetch by keywords over last 30 days
-  const { lost, found } = await fetchReportsByKeyword(categorySlug);
-
-  // fill to 5/5 with realistic seeds if needed
-  const filled = ensureTen(lost, found, categorySlug);
+  // Signalements réels uniquement, pertes et trouvés mélangés, du plus récent
+  // au plus ancien. Aucun remplissage.
+  const { lost, found, total } = await fetchReportsByKeyword(categorySlug);
+  const latest = [...lost, ...found]
+    .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))
+    .slice(0, LIST_SIZE);
 
   const displayName = spec?.label ?? titleCase(categorySlug);
   const h1 = spec?.title ?? `Lost & Found: ${displayName}`;
@@ -562,18 +451,22 @@ export default async function CategoryPage({ params }: Props) {
         </div>
       ) : null}
 
-      {/* Recently found / recently lost */}
-      <div className="grid md:grid-cols-2 gap-8">
-        <div>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Recently Found {displayName}</h2>
-          <div className="space-y-4">{filled.found.map((r) => <ReportCard key={r.id} report={r} />)}</div>
+      {/* Derniers signalements réels (pertes + trouvés) */}
+      {latest.length > 0 && (
+        <div className="max-w-5xl mx-auto">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+            <h2 className="text-lg font-semibold text-gray-900">Latest {displayName.toLowerCase()} reports</h2>
+            {total > latest.length && (
+              <p className="text-sm text-gray-600">
+                The {latest.length} most recent of {total.toLocaleString("en-US")} filed on ReportLost
+              </p>
+            )}
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            {latest.map((r) => <ReportCard key={`${r.status}-${r.id}`} report={r} />)}
+          </div>
         </div>
-
-        <div>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Recently Reported Lost {displayName}</h2>
-          <div className="space-y-4">{filled.lost.map((r) => <ReportCard key={r.id} report={r} />)}</div>
-        </div>
-      </div>
+      )}
 
       {/* How to describe */}
       {spec?.howToDescribe?.length ? (
@@ -636,30 +529,6 @@ function formatLossDate(report: Report) {
   return d ? formatMonthDayYear(d) : "—";
 }
 
-function emailForReport(r: Report) {
-  if (!r.isFake && r.public_id != null && String(r.public_id).trim() !== "") {
-    return `item${String(r.public_id)}@reportlost.org`;
-  }
-  return "item94351@reportlost.org";
-}
-
-function mailtoHref(r: Report) {
-  const email = emailForReport(r);
-  const subject = encodeURIComponent(`Possible owner — ${r.title || "ReportLost.org"}`);
-  const loc = formatLocation(r.city, r.state_id);
-  const when = formatLossDate(r);
-
-  const body =
-    `Hello,%0D%0A%0D%0AI believe this item may be mine.%0D%0A` +
-    `Title: ${encodeURIComponent(r.title || "—")}%0D%0A` +
-    (loc !== "—" ? `Location: ${encodeURIComponent(loc)}%0D%0A` : "") +
-    (when !== "—" ? `Date: ${encodeURIComponent(when)}%0D%0A` : "") +
-    (r.public_id ? `Reference: ${encodeURIComponent(String(r.public_id))}%0D%0A` : "") +
-    `%0D%0ATo help verify ownership, I can provide evidence (photos, unique identifiers/serial numbers, distinguishing marks, or the last known location). Please let me know what proof you require and how to proceed.%0D%0A%0D%0AThank you.`;
-
-  return `mailto:${email}?subject=${subject}&body=${body}`;
-}
-
 function ReportCard({ report }: { report: Report }) {
   const imgSrc = computeReportImage(report);
   const location = formatLocation(report.city, report.state_id);
@@ -701,14 +570,13 @@ function ReportCard({ report }: { report: Report }) {
     </div>
   );
 
-  // TROUVÉS : contact par email (le propriétaire potentiel écrit au trouveur).
-  // PERDUS : pas de "contact by email" (illogique), lien vers la page du
-  // signalement quand il est réel, sinon carte simple.
-  if (report.status === "found") {
+  // TROUVÉS : page publique /found/<slug>, où le propriétaire décrit l'objet.
+  // (Avant : un mailto vers une adresse fixe, identique pour tous les objets.)
+  if (report.status === "found" && report.slug) {
     return (
-      <a href={mailtoHref(report)} className="block group" title="Contact by email">
+      <Link prefetch={false} href={`/found/${report.slug}`} className="block group" title="View found item">
         {cardInner}
-      </a>
+      </Link>
     );
   }
   if (!report.isFake && report.slug) {

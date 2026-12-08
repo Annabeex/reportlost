@@ -118,7 +118,7 @@ export default function Navbar() {
                   LOST
                 </Link>
                 <Link
-                  href="/report?tab=found"
+                  href="/report-found-item"
                   className="inline-flex items-center rounded-md bg-[#60a5fa] px-3 py-2 text-[11px] font-bold tracking-wide text-white"
                 >
                   <SmallCheck size={13} />
@@ -145,7 +145,7 @@ export default function Navbar() {
                 </Link>
 
                 <Link
-                  href="/report?tab=found"
+                  href="/report-found-item"
                   className="flex items-center font-semibold text-white no-underline"
                   style={{
                     position: 'relative',

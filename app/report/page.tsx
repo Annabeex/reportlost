@@ -1,6 +1,7 @@
 // app/report/page.tsx
 import ClientReportForm from "@/components/ClientReportForm";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Report a Lost Item",
@@ -23,7 +24,12 @@ export default function ReportPage({
   searchParams?: { tab?: string; category?: string; city?: string; item?: string };
 }) {
   const tabParam = (searchParams?.tab || "").toLowerCase();
-  const initialTab = tabParam === "found" ? "found" : "lost";
+  // Le dépôt d'objet trouvé a sa propre page (titre, canonique, contenu).
+  if (tabParam === "found") {
+    const city = (searchParams?.city || "").trim();
+    redirect(city ? `/report-found-item?city=${encodeURIComponent(city)}` : "/report-found-item");
+  }
+  const initialTab = "lost";
 
   // Catégorie à pré-remplir (ex: wallet, keys, phone…)
   const initialCategory =

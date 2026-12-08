@@ -70,6 +70,63 @@ const GUIDE_SCHEMA = `type CityGuide = {
 }`;
 
 // ---------------------------------------------------------------------------
+// Offres et angle de rédaction. V2 : version en place depuis septembre 2026.
+// V3 (décembre 2026) : aucun prix dans la page, une seule action, promesses
+// limitées à ce que fait réellement chaque formule. Choisie par { tone: 3 }.
+const OFFER_ANGLE_V2 = `Les options actuelles doivent être décrites correctement :
+- Free public listing : publication publique et consultable, sans recherche web active ni démarches de l'équipe.
+- Automatic search, $12 once : recherche automatique sur le web public pendant 6 mois, certificat ReportLost, adresse email anonyme liée au dossier et stickers QR reliés à cette adresse. Pas de recherche manuelle ni de démarches locales.
+- Team-assisted search, $25 once : tout le contenu de l'option à $12, avec 12 mois de veille, recherche manuelle, contact direct avec les services et lieux pertinents, dépôt du signalement auprès des services adaptés, et diffusion dans des groupes locaux selon leurs règles.
+Les correspondances potentielles des options payantes sont examinées avant notification. La récupération n'est jamais garantie.
+
+EXEMPLES D'OBJETS : varie les exemples selon les objets courants et ceux utiles administrativement, comme wallet, phone, keys, jewelry, passport ou ID. Cite un animal perdu si c'est pertinent pour la ville, sans en faire l'exemple principal.
+
+PRINCIPE DE RÉDACTION : conserve le schéma CityGuide et adapte les informations à la ville réelle. Reformule les phrases entre les villes. N'invente ni lieux, ni contacts, ni procédures. Pour une petite commune, préfère une page courte et exacte à des détails génériques.
+
+Angle de rédaction :
+- h1 : titre descriptif sur les démarches d'objets perdus dans la ville. N'annonce aucun résultat ni récupération.
+- heroSubtitle : résume les principaux canaux locaux et, si utile, distingue la publication gratuite des options de recherche payantes. N'affirme pas que ReportLost est un organisme officiel.
+- steps : décris les démarches de la personne, la publication gratuite et les services payants. Précise ce qui est inclus dans chaque option sans laisser entendre que l'option gratuite comprend la recherche de l'équipe ou la recherche web.
+- intro : présente les services locaux utiles et explique clairement comment ReportLost complète les démarches directes.
+- cards : cite les contacts locaux vérifiés et les procédures officielles. Indique où la personne peut faire la démarche elle-même et ce que l'équipe peut prendre en charge.
+- midCta / finalCta : ton informatif et organisationnel. Aucun levier de peur, d'urgence ou de délai. Les délais de conservation peuvent être mentionnés seulement comme une information locale vérifiée et utile.
+- ctaLabel / finalCtaLabel : libellés descriptifs comme "Create a report →" et "Compare search options →".
+- FAQ : questions locales concrètes, avec des réponses prudentes fondées sur les sources. Termine par le statut indépendant de ReportLost et l'absence de garantie de récupération.`;
+
+const OFFER_ANGLE_V3 = `Ce que fait chaque formule. Décris-les par ce qu'elles font, SANS AUCUN MONTANT EN DOLLARS dans la page : les prix sont présentés dans le formulaire, avant tout paiement.
+- Free report : publication gratuite d'une page publique, lisible par tous et indexée par les moteurs de recherche. Pas de recherche web, pas de démarche de l'équipe, pas d'adresse relais, pas de durée de veille.
+- Options payantes, proposées APRÈS le dépôt : surveillance en ligne pendant 6 mois (Automatic search) ou 12 mois (Team-assisted search), correspondances examinées avant notification ; avec Team-assisted search seulement, un membre de l'équipe contacte les services locaux et leur soumet le signalement quand ils l'acceptent.
+- La récupération n'est jamais garantie.
+
+EXEMPLES D'OBJETS : varie les exemples selon les objets courants et ceux utiles administrativement, comme wallet, phone, keys, jewelry, passport ou ID. Cite un animal perdu si c'est pertinent pour la ville, sans en faire l'exemple principal.
+
+PRINCIPE DE RÉDACTION : conserve le schéma CityGuide et adapte les informations à la ville réelle. Reformule les phrases entre les villes. N'invente ni lieux, ni contacts, ni procédures. Pour une petite commune, préfère une page courte et exacte à des détails génériques. La page aide d'abord la personne à agir ; ReportLost n'y apparaît que pour ce qu'il fait réellement.
+
+Angle de rédaction (version 3) :
+- h1 : commence TOUJOURS par "Lost and Found in {Ville}, {ST}" puis deux-points et une courte précision, par exemple "Lost and Found in {Ville}, {ST}: Where to Report a Lost Item". Ces mots sont ceux que les gens tapent dans Google.
+- heroSubtitle : 130 à 155 caractères, c'est aussi la meta description affichée par Google. Nomme 1 à 3 services locaux réels trouvés dans les résultats, avec le numéro du principal s'il est vérifié, puis une demi-phrase sur le free report. Modèle de forme, à remplir uniquement avec les services et numéros vérifiés de CETTE ville : "{Ville} Police ({numéro vérifié}) and City Hall handle items turned in locally. You can also publish a free report so a finder can see your description."
+- stepsHeading : "What to do now".
+- steps, exactement 3, dans cet ordre :
+  1. "Describe what you lost" : le free report et ce qu'il produit (une page publique indexée), rien de plus.
+  2. "Check the places that hold items" (ou une variante) : les services locaux nommés, avec leurs numéros vérifiés.
+  3. "Get help if you want it" : les options payantes décrites par ce qu'elles font, en précisant que les prix sont affichés avant tout choix et que le free report reste gratuit.
+- intro : où les objets perdus atterrissent réellement dans cette ville, puis ce que ReportLost fait et ne fait pas (il ne remplace pas les contacts directs).
+- cards : n'écris JAMAIS "we submit", "we route", "we generate", "we notify", "we coordinate" ou "we work with" pour une action. Une démarche faite par l'équipe s'écrit "With team-assisted search, a team member contacts … for you".
+- midCtaHeading : "Start with a free report". midCtaBody : une phrase, la même description sert aux services et à la personne qui trouve l'objet ; publier est gratuit.
+- finalCtaHeading : "Report what you lost in {Ville}". finalCtaBody : "Publishing is free. Assisted search options are presented after you submit, with their prices, and remain optional."
+- ctaLabel et finalCtaLabel : "Start my free report →".
+- FAQ : questions locales concrètes, réponses prudentes fondées sur les sources. Une question "What happens if my item isn't found after a few weeks?" distingue le free report (reste publié jusqu'à demande de retrait) et les options payantes (6 ou 12 mois de veille, correspondances vérifiées avant notification). Termine par le statut indépendant de ReportLost.`;
+
+// Formulations propres à la V3 : prix affichés et promesses que le
+// signalement gratuit ne tient pas.
+const BANNED_V3: { re: RegExp; why: string }[] = [
+  { re: /\$\s?\d/, why: "montant affiché dans le guide (V3 : prix dans le formulaire seulement)" },
+  { re: /\blet us handle\b/i, why: "promesse au-delà du gratuit" },
+  { re: /\bwe (route|submit|file|notify|coordinate)\b/i, why: "action de l'équipe présentée comme automatique" },
+  { re: /\bwe work with\b/i, why: "partenariat non établi" },
+];
+
+// ---------------------------------------------------------------------------
 // Seuils : une commune de 800 habitants n'a ni aéroport ni réseau de bus, et
 // une photo générée pour elle ne ressemblera à rien de réel.
 const SMALL_TOWN_POP = 5000; // en dessous : rédaction plus courte
@@ -99,10 +156,11 @@ function collectStrings(v: any, out: string[] = []): string[] {
   return out;
 }
 
-function auditGuide(guide: any): { phrase: string; why: string }[] {
+function auditGuide(guide: any, tone = 2): { phrase: string; why: string }[] {
   const found: { phrase: string; why: string }[] = [];
+  const rules = tone === 3 ? [...BANNED, ...BANNED_V3] : BANNED;
   for (const s of collectStrings(guide)) {
-    for (const b of BANNED) {
+    for (const b of rules) {
       const m = s.match(b.re);
       if (m) found.push({ phrase: m[0], why: b.why });
     }
@@ -112,7 +170,9 @@ function auditGuide(guide: any): { phrase: string; why: string }[] {
 
 export async function POST(req: NextRequest) {
   try {
-    const { city, state, autoPublish } = await req.json();
+    const { city, state, autoPublish, tone: toneRaw, preview } = await req.json();
+    // tone 3 = gabarit V3 ; preview = rédige et renvoie le guide sans rien enregistrer.
+    const tone = Number(toneRaw) === 3 ? 3 : 2;
     if (!city || !state) return NextResponse.json({ error: "city et state requis" }, { status: 400 });
 
     const sb = getSupabaseAdmin();
@@ -196,25 +256,7 @@ export async function POST(req: NextRequest) {
       `Tu rédiges la page "lost & found" d'une ville américaine pour ReportLost.org, au format JSON CityGuide.
 Tu rédiges une page d'information locale sur les objets perdus. Utilise un ton neutre, organisationnel et factuel. La page doit rester utile aux personnes qui publient un signalement gratuit ou contactent directement les services locaux. ReportLost est une option de recherche complémentaire, pas un service public.
 
-Les options actuelles doivent être décrites correctement :
-- Free public listing : publication publique et consultable, sans recherche web active ni démarches de l'équipe.
-- Automatic search, $12 once : recherche automatique sur le web public pendant 6 mois, certificat ReportLost, adresse email anonyme liée au dossier et stickers QR reliés à cette adresse. Pas de recherche manuelle ni de démarches locales.
-- Team-assisted search, $25 once : tout le contenu de l'option à $12, avec 12 mois de veille, recherche manuelle, contact direct avec les services et lieux pertinents, dépôt du signalement auprès des services adaptés, et diffusion dans des groupes locaux selon leurs règles.
-Les correspondances potentielles des options payantes sont examinées avant notification. La récupération n'est jamais garantie.
-
-EXEMPLES D'OBJETS : varie les exemples selon les objets courants et ceux utiles administrativement, comme wallet, phone, keys, jewelry, passport ou ID. Cite un animal perdu si c'est pertinent pour la ville, sans en faire l'exemple principal.
-
-PRINCIPE DE RÉDACTION : conserve le schéma CityGuide et adapte les informations à la ville réelle. Reformule les phrases entre les villes. N'invente ni lieux, ni contacts, ni procédures. Pour une petite commune, préfère une page courte et exacte à des détails génériques.
-
-Angle de rédaction :
-- h1 : titre descriptif sur les démarches d'objets perdus dans la ville. N'annonce aucun résultat ni récupération.
-- heroSubtitle : résume les principaux canaux locaux et, si utile, distingue la publication gratuite des options de recherche payantes. N'affirme pas que ReportLost est un organisme officiel.
-- steps : décris les démarches de la personne, la publication gratuite et les services payants. Précise ce qui est inclus dans chaque option sans laisser entendre que l'option gratuite comprend la recherche de l'équipe ou la recherche web.
-- intro : présente les services locaux utiles et explique clairement comment ReportLost complète les démarches directes.
-- cards : cite les contacts locaux vérifiés et les procédures officielles. Indique où la personne peut faire la démarche elle-même et ce que l'équipe peut prendre en charge.
-- midCta / finalCta : ton informatif et organisationnel. Aucun levier de peur, d'urgence ou de délai. Les délais de conservation peuvent être mentionnés seulement comme une information locale vérifiée et utile.
-- ctaLabel / finalCtaLabel : libellés descriptifs comme "Create a report →" et "Compare search options →".
-- FAQ : questions locales concrètes, avec des réponses prudentes fondées sur les sources. Termine par le statut indépendant de ReportLost et l'absence de garantie de récupération.
+${tone === 3 ? OFFER_ANGLE_V3 : OFFER_ANGLE_V2}
 
 Règles strictes sur le périmètre du service :
 - N'écris jamais qu'un rapport est systématiquement déposé auprès de la police. Explique que les services décident s'ils acceptent un dépôt par un tiers ; indique les coordonnées et étapes à suivre si la personne doit faire le dépôt elle-même.
@@ -296,7 +338,7 @@ ${results}`,
     // 2bis) Audit de conformité. Si le modèle a glissé de l'urgence artificielle,
     // une durée obsolète ou une promesse de résultat, on lui fait réécrire une
     // fois en lui citant ses propres phrases. S'il récidive, on ne publie pas.
-    let violations = auditGuide(guide);
+    let violations = auditGuide(guide, tone);
     if (violations.length) {
       console.warn(`[city-guide] ${cityName} : ${violations.length} violation(s)`, violations);
       const list = violations.map((v) => `- "${v.phrase}" (${v.why})`).join("\n");
@@ -314,7 +356,7 @@ Réponds UNIQUEMENT avec le JSON complet et valide.\n\nSchéma :\n${GUIDE_SCHEMA
       );
       const fixed = parseGuide(rawFix);
       if (fixed) {
-        const stillBad = auditGuide(fixed);
+        const stillBad = auditGuide(fixed, tone);
         if (!stillBad.length) {
           guide = fixed;
           violations = [];
@@ -351,6 +393,47 @@ Réponds UNIQUEMENT avec le JSON complet et valide.\n\nSchéma :\n${GUIDE_SCHEMA
       if (!Array.isArray(guide[k])) guide[k] = [];
     }
 
+    // 3bis) Aperçu : rien n'est enregistré, ni guide, ni titre, ni image.
+    if (preview) {
+      return NextResponse.json({ ok: true, preview: true, tone, guide, queries });
+    }
+
+    // 3ter) Sauvegarde de la version en place AVANT de l'écraser, pour pouvoir
+    // revenir en arrière (POST /api/admin/city-guide-restore). Sans sauvegarde
+    // possible, on n'écrase pas une page existante.
+    {
+      const citySlugKey = cityName.trim().toLowerCase();
+      const { data: prev } = await sb
+        .from("city_guides")
+        .select("guide, tone_version, status, verified")
+        .eq("state_id", stateAbbr)
+        .eq("city_slug", citySlugKey)
+        .maybeSingle();
+      if (prev) {
+        const { data: seoPrev } = await sb
+          .from("us_cities")
+          .select("static_title, static_content")
+          .eq("id", cityRow.id)
+          .maybeSingle();
+        const { error: bkErr } = await sb.from("city_guide_backups").insert({
+          state_id: stateAbbr,
+          city_slug: citySlugKey,
+          guide: prev.guide,
+          tone_version: prev.tone_version ?? 1,
+          status: prev.status,
+          verified: !!prev.verified,
+          static_title: seoPrev?.static_title ?? null,
+          static_content: seoPrev?.static_content ?? null,
+        });
+        if (bkErr) {
+          return NextResponse.json(
+            { error: `Sauvegarde impossible, guide existant conservé : ${bkErr.message}` },
+            { status: 500 }
+          );
+        }
+      }
+    }
+
     // 4) Sauvegarde (brouillon par défaut, ou publication directe non vérifiée)
     const status = autoPublish ? "published" : "draft";
     const { error: upErr } = await sb.from("city_guides").upsert(
@@ -360,7 +443,7 @@ Réponds UNIQUEMENT avec le JSON complet et valide.\n\nSchéma :\n${GUIDE_SCHEMA
         // hors index (la page cherche la valeur trimmee) et produit une URL
         // malformee dans sitemap-cities.xml.
         city_slug: cityName.trim().toLowerCase(),
-        tone_version: 2,
+        tone_version: tone,
         guide,
         status,
         verified: false,
@@ -396,7 +479,10 @@ Réponds UNIQUEMENT avec le JSON complet et valide.\n\nSchéma :\n${GUIDE_SCHEMA
         // ce qui plombait le CTR des pages enrichies.
         const seoPatch: Record<string, string> = {};
         if (seoRow) {
-          seoPatch.static_title = `Lost & Found in ${cityName}, ${stateAbbr}: Report a Lost Item`;
+          seoPatch.static_title =
+            tone === 3
+              ? `Lost & Found in ${cityName}, ${stateAbbr}: Police Contacts and Free Report`
+              : `Lost & Found in ${cityName}, ${stateAbbr}: Report a Lost Item`;
           const desc = stripHtml(guide.heroSubtitle || (Array.isArray(guide.intro) ? guide.intro[0] : "") || "");
           if (desc) seoPatch.static_content = desc.slice(0, 300);
         }

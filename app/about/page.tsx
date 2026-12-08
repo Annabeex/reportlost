@@ -175,6 +175,17 @@ export default function AboutPage() {
         </div>
       </div>
 
+      <p className="mb-10">
+        Our first data study,{" "}
+        <a
+          href="/most-commonly-lost-items"
+          className="text-blue-600 hover:underline"
+        >
+          What people lose most
+        </a>
+        , analyzes 1,886 lost-item reports.
+      </p>
+
       <p className="text-sm">
         💌 <strong>Questions, feedback, or press inquiries?</strong>
         <br />
