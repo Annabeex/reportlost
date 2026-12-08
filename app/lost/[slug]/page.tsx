@@ -471,8 +471,11 @@ export default async function LostReportPage({ params }: PageProps) {
         <ol className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-1.5 gap-y-1 px-4 py-3 text-[12.5px] text-slate-500">
           {crumbs.map((c, i) => {
             const last = i === crumbs.length - 1;
+            // Clé = position seule. Une clé « URL + index » partait dans le code de
+            // la page (« …/ma/boston3 ») et Google l'explorait comme un lien :
+            // 239 fausses 404 dans la Search Console (27/11/2026).
             return (
-              <li key={c.url + i} className="flex items-center gap-1.5">
+              <li key={i} className="flex items-center gap-1.5">
                 {i > 0 && <span className="text-slate-300">›</span>}
                 {last ? (
                   <span className="text-slate-600">{c.name}</span>

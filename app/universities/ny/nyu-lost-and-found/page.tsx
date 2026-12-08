@@ -269,7 +269,7 @@ export default async function NyuLostFoundPage() {
               </p>
             </div>
             <Link
-              href="/report?tab=found"
+              href="/report-found-item"
               className="relative z-10 inline-block text-center bg-white text-[#1f6b3a] font-bold py-3 px-6 rounded-lg hover:bg-green-50 transition shadow-md"
             >
               Report a Found Item
