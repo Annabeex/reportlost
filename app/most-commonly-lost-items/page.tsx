@@ -7,6 +7,8 @@ import type { Metadata } from "next";
 const PAGE_URL = "https://reportlost.org/most-commonly-lost-items";
 const CSV_PATH = "/research/reportlost-lost-item-reports-2025-2026.csv";
 const CHART_PATH = "/research/most-commonly-lost-items.svg";
+const DOI = "10.5281/zenodo.24981532";
+const DOI_URL = `https://doi.org/${DOI}`;
 
 export const metadata: Metadata = {
   title: "What People Lose Most: 1,886 Lost-Item Reports, Analyzed | ReportLost",
@@ -73,6 +75,8 @@ const jsonLd = {
   description:
     "Anonymized record-level data on 1,886 lost-item reports filed on ReportLost.org for losses in the United States: month of report, state, item category, place type, transport mode, time of day and day of the week.",
   url: PAGE_URL,
+  identifier: DOI_URL,
+  sameAs: "https://zenodo.org/records/24981532",
   license: "https://creativecommons.org/licenses/by/4.0/",
   creator: { "@type": "Organization", name: "ReportLost", url: "https://reportlost.org" },
   temporalCoverage: "2025-07-21/2026-12-08",
@@ -418,6 +422,10 @@ export default function MostCommonlyLostItemsPage() {
         :{" "}
         <a href={CSV_PATH} className="text-blue-600 hover:underline" download>
           download the data (CSV)
+        </a>
+        . The same data is archived on Zenodo with a permanent identifier:{" "}
+        <a href={DOI_URL} className="text-blue-600 hover:underline">
+          doi:{DOI}
         </a>
         .
       </p>
