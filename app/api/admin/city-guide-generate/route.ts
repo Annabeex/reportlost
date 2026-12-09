@@ -131,6 +131,8 @@ const BANNED_V3: { re: RegExp; why: string }[] = [
   { re: /\b(fastest|permanent)\b/i, why: "superlatif ou absolu sur ReportLost" },
   { re: /\bfree platform\b/i, why: "ReportLost a aussi des options payantes" },
   { re: /\bcontact details\b/i, why: "les coordonnées du propriétaire ne sont jamais publiées" },
+  { re: /\b\d+\s*(?:to|-|–)\s*\d+\s*days\b/i, why: "durée de conservation générale non sourcée" },
+  { re: /\b(many|most)\s+(airports|airlines|police departments|agencies|services|businesses)\s+(hold|keep)\b/i, why: "généralité non sourcée" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -395,6 +397,22 @@ Réponds UNIQUEMENT avec le JSON complet et valide.\n\nSchéma :\n${GUIDE_SCHEMA
     }
     guide.state = stateAbbr;
     guide.citySlug = cityName.trim().toLowerCase();
+
+    // V3 : un groupe social qui nomme un autre comté que ceux cités ailleurs
+    // dans le guide est écarté (ex. groupe du comté de Dane sur la page d'une
+    // commune du comté de Pepin). Contrôle mécanique : le prompt seul ne suffit pas.
+    if (tone === 3 && Array.isArray(guide.social)) {
+      const countyRe = /\b([A-Z][A-Za-z.'-]+(?:\s[A-Z][A-Za-z.'-]+)?)\s+Count(?:y|ies)\b/g;
+      const { social: _s, ...rest } = guide;
+      const known = new Set(
+        [...JSON.stringify(rest).matchAll(countyRe)].map((m) => m[1].toLowerCase())
+      );
+      guide.social = guide.social.filter((entry: any) => {
+        const txt = Array.isArray(entry) ? entry.join(" ") : String(entry || "");
+        const named = [...txt.matchAll(countyRe)].map((m) => m[1].toLowerCase());
+        return named.every((c) => known.has(c));
+      });
+    }
     // Filets de sécurité : tableaux toujours présents (le rendu ne doit jamais casser)
     for (const k of ["steps", "intro", "cards", "areas", "social", "faq", "nearby"]) {
       if (!Array.isArray(guide[k])) guide[k] = [];
