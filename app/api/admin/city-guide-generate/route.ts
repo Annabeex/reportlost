@@ -94,7 +94,8 @@ Angle de rédaction :
 - FAQ : questions locales concrètes, avec des réponses prudentes fondées sur les sources. Termine par le statut indépendant de ReportLost et l'absence de garantie de récupération.`;
 
 const OFFER_ANGLE_V3 = `Ce que fait chaque formule. Décris-les par ce qu'elles font, SANS AUCUN MONTANT EN DOLLARS dans la page : les prix sont présentés dans le formulaire, avant tout paiement.
-- Free report : publication gratuite d'une page publique, lisible par tous et indexée par les moteurs de recherche. Pas de recherche web, pas de démarche de l'équipe, pas d'adresse relais, pas de durée de veille.
+- Free report : publication gratuite d'une page publique, lisible par tous et indexée par les moteurs de recherche. La page porte une adresse de transfert propre au signalement : une personne qui trouve l'objet peut écrire au propriétaire sans que son e-mail ni son téléphone soient publiés. Pas de recherche web, pas de démarche de l'équipe, pas de durée de veille.
+- N'écris JAMAIS que les coordonnées du propriétaire sont publiées, ni qu'il faut en mettre dans la description, ni qu'on le contacte « directement ». Formule : "a finder can write to you through the page, without your email or phone being published".
 - Options payantes, proposées APRÈS le dépôt : surveillance en ligne pendant 6 mois (Automatic search) ou 12 mois (Team-assisted search), correspondances examinées avant notification ; avec Team-assisted search seulement, un membre de l'équipe contacte les services locaux et leur soumet le signalement quand ils l'acceptent.
 - La récupération n'est jamais garantie.
 
@@ -103,8 +104,9 @@ EXEMPLES D'OBJETS : varie les exemples selon les objets courants et ceux utiles 
 PRINCIPE DE RÉDACTION : conserve le schéma CityGuide et adapte les informations à la ville réelle. Reformule les phrases entre les villes. N'invente ni lieux, ni contacts, ni procédures. Pour une petite commune, préfère une page courte et exacte à des détails génériques. La page aide d'abord la personne à agir ; ReportLost n'y apparaît que pour ce qu'il fait réellement.
 
 Angle de rédaction (version 3) :
+- badge : exactement "{Ville}, {ST}".
 - h1 : commence TOUJOURS par "Lost and Found in {Ville}, {ST}" puis deux-points et une courte précision, par exemple "Lost and Found in {Ville}, {ST}: Where to Report a Lost Item". Ces mots sont ceux que les gens tapent dans Google.
-- heroSubtitle : 130 à 155 caractères, c'est aussi la meta description affichée par Google. Nomme 1 à 3 services locaux réels trouvés dans les résultats, avec le numéro du principal s'il est vérifié, puis une demi-phrase sur le free report. Modèle de forme, à remplir uniquement avec les services et numéros vérifiés de CETTE ville : "{Ville} Police ({numéro vérifié}) and City Hall handle items turned in locally. You can also publish a free report so a finder can see your description."
+- heroSubtitle : 130 à 155 caractères, c'est aussi la meta description affichée par Google. Nomme 1 à 3 services locaux réels trouvés dans les résultats, avec le numéro du principal s'il est vérifié, puis une demi-phrase sur le free report. Ne cite la mairie (City Hall) que si les résultats montrent qu'elle reçoit des objets trouvés ; sinon cite seulement le service qui les détient. Modèle de forme, à remplir uniquement avec les services et numéros vérifiés de CETTE ville : "{Ville} Police ({numéro vérifié}) and City Hall handle items turned in locally. You can also publish a free report so a finder can see your description."
 - stepsHeading : "What to do now".
 - steps, exactement 3, dans cet ordre :
   1. "Describe what you lost" : le free report et ce qu'il produit (une page publique indexée), rien de plus.
@@ -115,6 +117,8 @@ Angle de rédaction (version 3) :
 - midCtaHeading : "Start with a free report". midCtaBody : une phrase, la même description sert aux services et à la personne qui trouve l'objet ; publier est gratuit.
 - finalCtaHeading : "Report what you lost in {Ville}". finalCtaBody : "Publishing is free. Assisted search options are presented after you submit, with their prices, and remain optional."
 - ctaLabel et finalCtaLabel : "Start my free report →".
+- Aucun superlatif ni absolu sur ReportLost : jamais "fastest", "best", "permanent", "guaranteed", ni "free platform" (il existe des options payantes). Aucune durée de conservation chiffrée ("30 to 90 days") si elle ne figure pas dans les résultats pour CE service.
+- social : uniquement des groupes de la même ville ou du même comté. Un groupe qui nomme une autre ville ou un autre comté est écarté.
 - FAQ : questions locales concrètes, réponses prudentes fondées sur les sources. Une question "What happens if my item isn't found after a few weeks?" distingue le free report (reste publié jusqu'à demande de retrait) et les options payantes (6 ou 12 mois de veille, correspondances vérifiées avant notification). Termine par le statut indépendant de ReportLost.`;
 
 // Formulations propres à la V3 : prix affichés et promesses que le
@@ -124,6 +128,9 @@ const BANNED_V3: { re: RegExp; why: string }[] = [
   { re: /\blet us handle\b/i, why: "promesse au-delà du gratuit" },
   { re: /\bwe (route|submit|file|notify|coordinate)\b/i, why: "action de l'équipe présentée comme automatique" },
   { re: /\bwe work with\b/i, why: "partenariat non établi" },
+  { re: /\b(fastest|permanent)\b/i, why: "superlatif ou absolu sur ReportLost" },
+  { re: /\bfree platform\b/i, why: "ReportLost a aussi des options payantes" },
+  { re: /\bcontact details\b/i, why: "les coordonnées du propriétaire ne sont jamais publiées" },
 ];
 
 // ---------------------------------------------------------------------------
