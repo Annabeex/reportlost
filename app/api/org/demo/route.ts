@@ -18,6 +18,7 @@ import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { toCsv } from "@/lib/csv";
 import { signRows } from "@/lib/orgPhotos";
 import { maskDemoEmail, maskDemoName, maskDemoText } from "@/lib/demoLimit";
+import { readTrialToken } from "@/lib/demoTrial";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -56,6 +57,12 @@ export async function GET(req: NextRequest) {
 
   const part = req.nextUrl.searchParams.get("part") || "me";
 
+  // Objets d'essai (voir lib/demoTrial.ts) : chaque visiteur ne voit que les
+  // siens, en plus de l'inventaire fictif commun.
+  const trialToken = readTrialToken(req);
+  const onlyMine = (q: any) =>
+    trialToken ? q.or(`demo_token.is.null,demo_token.eq.${trialToken}`) : q.is("demo_token", null);
+
   if (part === "me") {
     return NextResponse.json({
       ok: true,
@@ -70,15 +77,22 @@ export async function GET(req: NextRequest) {
   }
 
   if (part === "items") {
-    const { data } = await sb
-      .from("found_items")
-      .select(ITEM_COLS)
-      .eq("org_id", org.id)
+    const { data } = await onlyMine(
+      sb
+        .from("found_items")
+        .select(`${ITEM_COLS}, demo_token, demo_listed`)
+        .eq("org_id", org.id)
+    )
       .order("created_at", { ascending: false })
       .limit(500);
+    // Un objet d'essai est stocké hors de la page publique ; le tableau de bord
+    // montre le choix que le visiteur a fait (demo_listed).
+    const rows = (data || []).map(({ demo_token, demo_listed, ...r }: any) =>
+      demo_token ? { ...r, public_visible: demo_listed !== false, trial: true } : r
+    );
     // Photos privées de la démo : liens signés, comme dans le vrai tableau de
     // bord. Seules les lignes de l'établissement fictif sont signées.
-    return NextResponse.json({ ok: true, items: await signRows(sb, data || []) });
+    return NextResponse.json({ ok: true, items: await signRows(sb, rows) });
   }
 
   if (part === "intakes") {
@@ -126,10 +140,12 @@ export async function GET(req: NextRequest) {
     if (!id) return nope();
     const { data: item } = await sb
       .from("found_items")
-      .select("id, org_id")
+      .select("id, org_id, demo_token")
       .eq("id", id)
       .maybeSingle();
     if (!item || item.org_id !== org.id) return NextResponse.json({ error: "introuvable" }, { status: 404 });
+    // L'objet d'essai d'un autre visiteur n'existe pas pour celui-ci.
+    if (item.demo_token && item.demo_token !== trialToken) return NextResponse.json({ error: "introuvable" }, { status: 404 });
     const { data: events } = await sb
       .from("org_item_events")
       .select("id, type, note, actor_email, created_at")
@@ -147,10 +163,12 @@ export async function GET(req: NextRequest) {
 
   if (part === "export") {
     const status = req.nextUrl.searchParams.get("status") || "";
-    let q = sb
-      .from("found_items")
-      .select("org_ref, title, description, date, dropoff_location, storage_location, status, legal_deadline, public_label, public_visible, created_at")
-      .eq("org_id", org.id)
+    let q = onlyMine(
+      sb
+        .from("found_items")
+        .select("org_ref, title, description, date, dropoff_location, storage_location, status, legal_deadline, public_label, public_visible, created_at")
+        .eq("org_id", org.id)
+    )
       .order("created_at", { ascending: true })
       .limit(1000);
     if (STATUS_LABEL[status]) q = q.eq("status", status);

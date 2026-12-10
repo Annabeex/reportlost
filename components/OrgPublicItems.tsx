@@ -3,7 +3,7 @@
 // avec un champ de recherche. Le filtre se fait dans le navigateur : la page
 // reste servie depuis le cache, et la recherche ne porte que sur ce qui est
 // déjà public (catégorie, date, lieu). Rien de privé ne transite.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import OrgClaimForm from "@/components/OrgClaimForm";
 import CategoryIcon from "@/components/orgPublic/CategoryIcon";
 import { themeOf } from "@/lib/orgTheme";
@@ -16,6 +16,8 @@ export type PublicItem = {
   place: string | null;
   /** "item" = détenu par l'établissement ; "report" = encore chez le trouveur */
   kind: "item" | "report";
+  /** Objet d'essai de la démo, enregistré par CE visiteur (voir lib/demoTrial.ts). */
+  mine?: boolean;
 };
 
 // Un mot tapé peut viser une catégorie voisine : « earbuds » doit trouver
@@ -69,10 +71,21 @@ export default function OrgPublicItems({
 }) {
   const t = themeOf(scope);
   const [query, setQuery] = useState("");
+  // Démo : les objets d'essai de ce visiteur ne sont publics pour personne ;
+  // son navigateur les demande et les ajoute en tête de SA vue.
+  const [mine, setMine] = useState<PublicItem[]>([]);
+  useEffect(() => {
+    if (!/^demo-/.test(orgSlug)) return;
+    fetch(`/api/org/demo/items?slug=${encodeURIComponent(orgSlug)}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => setMine(Array.isArray(j?.items) ? j.items : []))
+      .catch(() => {});
+  }, [orgSlug]);
+  const allItems = useMemo(() => (mine.length ? [...mine, ...items] : items), [mine, items]);
   const q = query.trim().toLowerCase();
-  const shownItems = useMemo(() => (q ? items.filter((i) => matches(i, q, showDate, showPlace)) : items), [items, q, showDate, showPlace]);
+  const shownItems = useMemo(() => (q ? allItems.filter((i) => matches(i, q, showDate, showPlace)) : allItems), [allItems, q, showDate, showPlace]);
   const shownReports = useMemo(() => (q ? reports.filter((i) => matches(i, q, showDate, showPlace)) : reports), [reports, q, showDate, showPlace]);
-  const total = items.length + reports.length;
+  const total = allItems.length + reports.length;
 
   // Une ligne par objet, dans un seul bloc à filets : à pleine largeur c'est
   // plus lisible qu'une grille de cartes, et le formulaire de réclamation
@@ -92,7 +105,13 @@ export default function OrgPublicItems({
           </span>
         )}
         <span className="ml-auto" />
-        <OrgClaimForm scope={scope} orgSlug={orgSlug} itemId={it.id} label={it.label} kind={it.kind} />
+        {it.mine ? (
+          <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[12.5px] font-semibold text-amber-900">
+            Your test item · only you see it
+          </span>
+        ) : (
+          <OrgClaimForm scope={scope} orgSlug={orgSlug} itemId={it.id} label={it.label} kind={it.kind} />
+        )}
       </div>
     </div>
   );
@@ -106,7 +125,7 @@ export default function OrgPublicItems({
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-[17px] font-bold text-gray-900">Items held at the office</h2>
             <span className="text-[13px] text-gray-500">
-              {q ? `${compte} of ${total} shown` : `${items.length} listed`}
+              {q ? `${compte} of ${total} shown` : `${allItems.length} listed`}
             </span>
           </div>
           {total > 0 && (
@@ -131,7 +150,7 @@ export default function OrgPublicItems({
           )}
         </div>
 
-        {items.length === 0 ? (
+        {allItems.length === 0 ? (
           <div className="px-5 py-12 text-center text-[14.5px] text-gray-500">
             No items listed at the moment. Check back soon — new finds are added as they come in.
           </div>

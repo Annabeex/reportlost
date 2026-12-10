@@ -56,7 +56,7 @@ export async function uploadOrgPhoto(
   sb: SupabaseClient,
   orgId: string,
   file: Blob,
-  folder: "" | "intake" = ""
+  folder: "" | "intake" | "trial" = ""
 ): Promise<{ ref: string } | { error: string }> {
   if (!file || file.size === 0) return { error: "Empty file." };
   if (file.size > MAX_PHOTO_BYTES) return { error: "The photo is too large." };

@@ -112,6 +112,9 @@ function catImage(title?: string | null) {
 export default function PortalDashboard({ demo = false, demoVenue = false }: { demo?: boolean; demoVenue?: boolean }) {
   const router = useRouter();
   const { scope, base, words } = usePortal();
+  // Démos avec essai réel : l'organisation générique et le campus. La démo
+  // police (/lost-property/demo) reste en lecture seule.
+  const demoBase = demo ? (demoVenue ? "/institutions/demo" : scope === "campus" ? "/campus/demo" : undefined) : undefined;
   const [org, setOrg] = useState<any>(null);
   const [orgs, setOrgs] = useState<any[]>([]);
   const [cross, setCross] = useState(0);
@@ -419,6 +422,7 @@ export default function PortalDashboard({ demo = false, demoVenue = false }: { d
     <div className="min-h-screen bg-[#f7f8fa]">
       <PortalNav
         demo={demo}
+        demoBase={demoBase}
         current="inventory"
         pending={pending}
         orgs={orgs}
@@ -431,7 +435,17 @@ export default function PortalDashboard({ demo = false, demoVenue = false }: { d
           <div className="mx-auto max-w-5xl px-4 py-3 text-[13.5px] text-amber-900">
             <strong className="font-bold">Demonstration.</strong> Every item below is made up. You can
             click anything — nothing is saved, and reloading the page brings the demo back as it was.
-            Logging new items, the review queue and the team screens need an account, which is free.
+            {demoBase ? (
+              <>
+                {" "}
+                <Link href={`${demoBase}/new`} className="font-semibold underline">
+                  Try it with a real item: take a photo and log it →
+                </Link>{" "}
+                It appears here and on the demo public page, only in your browser, and is deleted after one day.
+              </>
+            ) : (
+              <> Logging new items, the review queue and the team screens need an account, which is free.</>
+            )}
           </div>
         </div>
       )}
@@ -456,7 +470,12 @@ export default function PortalDashboard({ demo = false, demoVenue = false }: { d
               View public page ↗
             </a>
           )}
-          {demo ? (
+          {demo && demoBase ? (
+            <Link href={`${demoBase}/new`}
+              className="rounded-lg bg-gradient-to-r from-[#26723e] to-[#2ea052] px-4 py-2.5 font-semibold text-white shadow">
+              + Log a found item
+            </Link>
+          ) : demo ? (
             <span
               title="Available with an account. The demo is read-only."
               className="cursor-not-allowed rounded-lg bg-gradient-to-r from-[#26723e] to-[#2ea052] px-4 py-2.5 font-semibold text-white opacity-60 shadow">

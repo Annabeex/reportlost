@@ -111,22 +111,35 @@ export default async function InstitutionsPage() {
               Your found items in one inventory, and a public page where people check before they come to the desk.
             </h1>
             <p className="text-[18px] leading-relaxed text-gray-700">
-              For universities, colleges, museums and venues in the United States. The service is free. Your public page
-              goes live after a manual review by our team.
+              For universities, colleges, museums and venues in the United States. Your public page goes live after a
+              manual review by our team.
             </p>
+            {/* Le prix, dès l'en-tête : c'est la première question d'un responsable. */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-[#cfe5d6] bg-white px-5 py-3.5">
+              <span className="text-[30px] font-bold leading-none text-[#1f6b3a]">$0</span>
+              <span className="min-w-0 flex-1 text-[15px] leading-snug text-gray-700">
+                Free to use. No card, no contract. The first {FOUNDING_PLACES} approved institutions keep every future
+                paid option at no cost.
+              </span>
+            </div>
             <div className="mt-2 flex flex-wrap items-center gap-5">
               <a href="#start" className="rounded-[10px] bg-[#1f6b3a] px-[22px] py-3.5 text-[16px] font-semibold text-white hover:bg-[#14532d]">
                 Create your institution account
               </a>
               <span className="text-[15px] text-gray-600">
-                Or open a demo: <Link href="/institutions/demo" className="text-[#1f6b3a] underline">organization</Link> or{" "}
-                <Link href="/campus/demo" className="text-[#1f6b3a] underline">campus</Link> · no account needed
+                Or, with no account:{" "}
+                <Link href="/institutions/demo/new" className="font-semibold text-[#1f6b3a] underline">
+                  log a real item from a photo
+                </Link>
+                <br />
+                Demos: <Link href="/institutions/demo" className="text-[#1f6b3a] underline">organization</Link> ·{" "}
+                <Link href="/campus/demo" className="text-[#1f6b3a] underline">campus</Link>
               </span>
             </div>
           </div>
           <figure className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/institutions/dashboard-demo.webp" width={1952} height={1048}
+            <img src="/images/institutions/dashboard-demo.webp" width={2000} height={1094}
               alt="The office inventory of a demo organization: found items with their photos, claims pending, holding deadlines"
               className="h-auto w-full rounded-xl border border-gray-300 shadow-[0_12px_32px_rgba(17,24,39,0.10)]" />
             <figcaption className="text-[13px] text-gray-600">What your office sees. Demo data: every item is made up.</figcaption>
@@ -191,7 +204,7 @@ export default async function InstitutionsPage() {
       <section className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-12 px-6 py-12">
         <figure className="flex min-w-0 flex-[1_1_600px] flex-col gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/institutions/public-page-demo.webp" width={1998} height={1400} loading="lazy"
+          <img src="/images/institutions/public-page-demo.webp" width={2080} height={1376} loading="lazy"
             alt="The public lost and found page of a demo organization, listing items by category, date and place"
             className="h-auto w-full rounded-xl border border-gray-300" />
           <figcaption className="text-[13px] text-gray-600">
@@ -280,7 +293,9 @@ export default async function InstitutionsPage() {
               Paid options may be added later, such as more photo scans or several sites under one account. The first{" "}
               {FOUNDING_PLACES} approved institutions keep every one of them at no cost.
             </p>
-            {left !== null && (
+            {/* Le compteur n'apparaît qu'à partir de 10 vrais établissements validés :
+                avant, « 100 places sur 100 » donnerait l'impression d'un programme vide. */}
+            {taken !== null && taken >= 10 && left !== null && (
               <p className="text-[14px] text-gray-600">{left} of {FOUNDING_PLACES} places left.</p>
             )}
           </div>

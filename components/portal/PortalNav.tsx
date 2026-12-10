@@ -14,6 +14,7 @@ import { usePortal } from "@/lib/portal";
 export default function PortalNav({
   current,
   demo = false,
+  demoBase,
   pending = 0,
   orgs,
   activeId,
@@ -24,6 +25,9 @@ export default function PortalNav({
   /** Écran de démonstration : les autres écrans exigent un compte, leurs
    *  liens renverraient le visiteur sur la page de connexion. */
   demo?: boolean;
+  /** Démo avec essai réel (/institutions/demo, /campus/demo) : l'inventaire et
+   *  « Log an item » restent ouverts, vers les écrans de la démo. */
+  demoBase?: string;
   pending?: number;
   orgs: { id: string; name: string; type: string; city?: string | null }[];
   activeId: string;
@@ -33,9 +37,14 @@ export default function PortalNav({
 }) {
   const { base, otherBase, words, other } = usePortal();
 
+  // En démo, seuls l'inventaire et la saisie ont un écran sans compte.
+  const demoHref = (key: typeof current) =>
+    demoBase ? (key === "inventory" ? demoBase : key === "new" ? `${demoBase}/new` : null) : null;
   const link = (key: typeof current, href: string, label: ReactNode) =>
     current === key ? (
       <span key={key} className="font-bold text-gray-900">{label}</span>
+    ) : demo && demoHref(key) ? (
+      <Link key={key} href={demoHref(key)!} className="hover:text-gray-900">{label}</Link>
     ) : demo ? (
       <span key={key} title="Available with an account. The demo is read-only." className="cursor-not-allowed text-gray-400">
         {label}

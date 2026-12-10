@@ -11,13 +11,15 @@
 //   contact du trouveur, dépôt confirmé  effacé après 90 jours
 //   déclaration de perte .............. supprimée 365 jours après sa création
 //   invitation expirée ................ supprimée après 30 jours
+//   objet d'essai de la démo .......... supprimé après 1 jour, photo comprise
 //
 // GET ?dry=1 : compte sans rien supprimer.
 // ⚠️ Fermé par défaut : sans CRON_SECRET défini, la route refuse tout. Une route
 // qui supprime des données ne doit jamais être « ouverte en attendant ».
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
-import { removePhoto } from "@/lib/orgPhotos";
+import { removePhoto, ORG_BUCKET } from "@/lib/orgPhotos";
+import { TRIAL_SLUGS } from "@/lib/demoTrial";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -114,6 +116,36 @@ export async function GET(req: NextRequest) {
     const q = sb.from("org_invites").select("id", { count: "exact", head: true }).lt("expires_at", iso(30));
     done.invites = (await q).count || 0;
     if (!dry) await sb.from("org_invites").delete().lt("expires_at", iso(30));
+  }
+
+  // 7. Essais de la démo (lib/demoTrial.ts) : fiches et photos après un jour,
+  //    y compris les photos envoyées sans que la fiche soit enregistrée.
+  {
+    const { data } = await sb
+      .from("found_items")
+      .select("id, image_url")
+      .not("demo_token", "is", null)
+      .lt("created_at", iso(1))
+      .limit(BATCH);
+    done.demo_trials = data?.length || 0;
+    if (!dry) for (const it of data || []) {
+      await removePhoto(sb, it.image_url);
+      await sb.from("org_matches").delete().eq("found_item_id", String(it.id));
+      await sb.from("org_item_events").delete().eq("item_id", String(it.id));
+      await sb.from("found_items").delete().eq("id", it.id);
+    }
+    done.demo_trial_photos = 0;
+    for (const slug of Object.values(TRIAL_SLUGS)) {
+      const { data: o } = await sb.from("organizations").select("id").eq("slug", slug).maybeSingle();
+      if (!o) continue;
+      const folder = `org_items/${o.id}/trial`;
+      const { data: files } = await sb.storage.from(ORG_BUCKET).list(folder, { limit: 1000 });
+      const old = (files || [])
+        .filter((f: any) => f?.name && f.created_at && Date.parse(f.created_at) < Date.now() - 86400000)
+        .map((f: any) => `${folder}/${f.name}`);
+      done.demo_trial_photos += old.length;
+      if (!dry && old.length) await sb.storage.from(ORG_BUCKET).remove(old);
+    }
   }
 
   return NextResponse.json({ ok: true, dry, done });

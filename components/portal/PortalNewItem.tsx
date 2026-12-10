@@ -16,6 +16,7 @@ import { usePortal, portalFetch, portalUpload } from "@/lib/portal";
 import { scopeOfType, portalBase } from "@/lib/orgScope";
 import { orgRetention, retentionDeadline, deadlineTracking } from "@/lib/orgRetention";
 import { compressImage } from "@/lib/imageCompress";
+import { demoFetch } from "@/lib/portalDemo";
 
 const CARD = "rounded-2xl border border-gray-200 bg-white";
 const FIELD =
@@ -39,9 +40,14 @@ function fmtBytes(n: number) {
   return n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)} MB` : `${Math.round(n / 1000)} KB`;
 }
 
-export default function PortalNewItem() {
+/** demo : essai réel depuis une démo (/institutions/demo/new, /campus/demo/new).
+ *  La photo, le scan et l'enregistrement passent par les routes d'essai de la
+ *  démo (voir lib/demoTrial.ts) ; l'objet n'est visible que pour ce visiteur. */
+export default function PortalNewItem({ demo }: { demo?: "venue" | "campus" } = {}) {
   const router = useRouter();
   const { scope, base } = usePortal();
+  const demoBase = demo === "venue" ? "/institutions/demo" : demo === "campus" ? "/campus/demo" : undefined;
+  const home = demoBase || `${base}/dashboard`;
   const today = new Date().toISOString().slice(0, 10);
 
   const [mode, setMode] = useState<"scan" | "manual">("scan");
@@ -79,9 +85,13 @@ export default function PortalNewItem() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const api = useCallback(
-    (url: string, init?: RequestInit) => portalFetch(scope, url, init),
-    [scope]
+    (url: string, init?: RequestInit) => (demo ? demoFetch(url, init, demo) : portalFetch(scope, url, init)),
+    [scope, demo]
   );
+  const postJson = (url: string, body: unknown) =>
+    demo
+      ? fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      : api(url, { method: "POST", body: JSON.stringify(body) });
 
   const load = useCallback(async () => {
     try {
@@ -123,15 +133,12 @@ export default function PortalNewItem() {
     setReadMs(null);
     const started = Date.now();
     try {
-      const r = await api("/api/org/analyze-item", {
-        method: "POST",
-        body: JSON.stringify({ photo_ref: photoRef }),
-      });
+      const r = await postJson(demo ? `/api/org/demo/scan?org=${demo}` : "/api/org/analyze-item", { photo_ref: photoRef });
       const j = await r.json();
       if (r.status === 402) {
         // Plafond atteint : on bascule en saisie manuelle plutôt que de laisser
         // l'agent devant un bouton qui ne fera plus rien.
-        setQuota({ used: Number(j?.used || 0), quota: Number(j?.quota || 0) });
+        setQuota(j?.quota ? { used: Number(j?.used || 0), quota: Number(j.quota) } : null);
         setQuotaMsg(String(j?.message || "Automatic scan is unavailable this month."));
         setMode("manual");
         return;
@@ -167,7 +174,9 @@ export default function PortalNewItem() {
       // L'envoi passe par le serveur : bucket privé, type réel vérifié.
       const fd = new FormData();
       fd.set("photo", file, file.name);
-      const r = await portalUpload(scope, "/api/org/photos", fd);
+      const r = demo
+        ? await fetch(`/api/org/demo/photo?org=${demo}`, { method: "POST", body: fd })
+        : await portalUpload(scope, "/api/org/photos", fd);
       const j = await r.json().catch(() => null);
       if (!r.ok || !j?.ref) throw new Error(j?.error || `Error ${r.status}`);
       const ref = String(j.ref);
@@ -196,7 +205,7 @@ export default function PortalNewItem() {
     setBusy(true);
     setErr(null);
     try {
-      const r = await api("/api/org/items", { method: "POST", body: JSON.stringify(form) });
+      const r = await postJson(demo ? `/api/org/demo/items?org=${demo}` : "/api/org/items", form);
       const j = await r.json();
       if (!r.ok) throw new Error(j?.error || r.statusText);
       if (againRef.current) {
@@ -210,7 +219,7 @@ export default function PortalNewItem() {
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
-      router.push(`${base}/dashboard`);
+      router.push(home);
     } catch (e: any) {
       if (String(e?.message) === "no-session") { router.push(`${base}/login`); return; }
       setErr(String(e?.message || e));
@@ -243,6 +252,8 @@ export default function PortalNewItem() {
   return (
     <div className="min-h-screen bg-[#f7f8fa]">
       <PortalNav
+        demo={!!demo}
+        demoBase={demoBase}
         current="new"
         pending={pending}
         orgs={orgs}
@@ -252,6 +263,14 @@ export default function PortalNewItem() {
       />
 
       <form onSubmit={submit} className="mx-auto max-w-6xl px-5 py-8">
+        {demo && (
+          <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[14px] text-amber-900">
+            <strong className="font-bold">Demonstration.</strong> Take a photo of any object around you: the scan
+            fills in the form, you add where it was found and where you store it, then save. The item really is
+            saved, but only your browser sees it, on the demo inventory and the demo public page. It is deleted
+            after one day.
+          </div>
+        )}
         <h1 className="text-3xl font-bold tracking-tight">Log a New Found Item</h1>
 
         {saved && (
@@ -288,7 +307,7 @@ export default function PortalNewItem() {
 
         {quotaMsg && (
           <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-[14px] text-amber-900">
-            <b>Monthly scan limit reached</b> ({quota?.used}/{quota?.quota}). {quotaMsg}
+            <b>Monthly scan limit reached</b>{quota ? ` (${quota.used}/${quota.quota})` : ""}. {quotaMsg}
           </div>
         )}
 
@@ -524,7 +543,7 @@ export default function PortalNewItem() {
             </button>
             <button
               type="button"
-              onClick={() => router.push(`${base}/dashboard`)}
+              onClick={() => router.push(home)}
               className="text-[14px] text-gray-500 underline"
             >
               Cancel

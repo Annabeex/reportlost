@@ -253,7 +253,12 @@ export default function CategoryIcon({ label, size = 20, ...rest }: P & { label?
       aria-hidden="true"
       focusable="false"
       {...rest}
+      className={`rl-cat-icon ${rest.className || ""}`}
     >
+      {/* La règle globale « path { fill; stroke } » de globals.css (carte des
+          États-Unis) repeignait les traits en gris clair et blanc : ce
+          sélecteur, plus précis, rend aux icônes leur trait réel. */}
+      <style>{`.rl-cat-icon path{fill:none;stroke:currentColor;stroke-width:1.5;cursor:inherit}.rl-cat-icon path:hover{fill:none}`}</style>
       {ICONS[key] || ICONS.tag}
     </svg>
   );
