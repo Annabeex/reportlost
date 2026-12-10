@@ -165,9 +165,13 @@ export default function HomeClient({ stats }: { stats: HomeStats }) {
     <>
       {/* --- En-tête : la promesse et les deux entrées (perdu / trouvé).
           Aucun prix ici : ils sont présentés une seule fois, plus bas. --- */}
-      <section className="w-full bg-gradient-to-b from-blue-50/70 to-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-12 px-6 py-14 md:py-16">
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5">
+      <section className="w-full bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-12 md:flex-row md:gap-12 md:py-14">
+          {/* La carte des États-Unis, à gauche comme avant (chargée à la demande). */}
+          <div className="w-full md:w-[48%]">
+            <LazyInteractiveMap />
+          </div>
+          <div className="flex w-full min-w-0 flex-col gap-5 md:w-[52%]">
             <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-blue-700">Lost and found in the United States</p>
             <h1 className="text-[32px] font-bold leading-[1.1] tracking-tight text-gray-900 md:text-[42px]">
               Lost something? Publish a report people can find.
@@ -193,27 +197,6 @@ export default function HomeClient({ stats }: { stats: HomeStats }) {
             </p>
           </div>
 
-          {/* Exemple de fiche, présenté comme tel : ce que le visiteur obtient. */}
-          <figure className="flex min-w-0 flex-[1_1_380px] flex-col gap-2">
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-[0_12px_32px_rgba(17,24,39,0.10)]">
-              <div className="flex items-start gap-4">
-                <div aria-hidden className="flex h-20 w-20 flex-none items-center justify-center rounded-xl bg-gray-100 text-[34px]">🎒</div>
-                <div className="min-w-0">
-                  <p className="text-[12.5px] font-semibold uppercase tracking-wide text-blue-700">Lost item report</p>
-                  <p className="text-[20px] font-bold text-gray-900">Black backpack</p>
-                  <p className="text-[14.5px] text-gray-600">Union Station, Chicago, IL · November 28</p>
-                </div>
-              </div>
-              <p className="mt-4 text-[15px] leading-relaxed text-gray-700">
-                Laptop sleeve inside, keychain with a small blue tag on the zipper.
-              </p>
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
-                <span className="text-[13.5px] text-gray-500">Email hidden · relay address</span>
-                <span aria-hidden className="rounded-lg bg-blue-600 px-4 py-2 text-[14px] font-semibold text-white">I found this item</span>
-              </div>
-            </div>
-            <figcaption className="text-[13px] text-gray-500">Example of a published report. Details are made up.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -244,7 +227,8 @@ export default function HomeClient({ stats }: { stats: HomeStats }) {
       </section>
 
       {/* --- Fonctionnement --- */}
-      <section className="mx-auto w-full max-w-6xl px-6 pt-16">
+      <section className="mt-12 w-full bg-blue-50/70 py-14">
+        <div className="mx-auto max-w-6xl px-6">
         <h2 className="text-[26px] font-bold tracking-tight text-gray-900 md:text-[28px]">How it works</h2>
         <ol className="mt-7 grid gap-5 md:grid-cols-3">
           {[
@@ -252,13 +236,14 @@ export default function HomeClient({ stats }: { stats: HomeStats }) {
             { t: 'Your report goes online', d: 'It is listed with other reports from your city and can appear in web searches. Your contact details are not shown.' },
             { t: 'A finder contacts you', d: 'Their message reaches you by email. You decide whether to answer and how to arrange the return.' },
           ].map((s, i) => (
-            <li key={s.t} className="rounded-2xl border border-gray-200 p-6">
+            <li key={s.t} className="rounded-2xl border border-blue-100 bg-white p-6">
               <span className="text-[13px] font-bold text-blue-700">{i + 1}</span>
               <h3 className="mt-1 text-[18px] font-semibold text-gray-900">{s.t}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-gray-700">{s.d}</p>
             </li>
           ))}
         </ol>
+        </div>
       </section>
 
       {/* --- Les options payantes : présentées UNE seule fois sur la page --- */}
@@ -302,24 +287,8 @@ export default function HomeClient({ stats }: { stats: HomeStats }) {
         </p>
       </section>
 
-      {/* --- Établissements : lien interne vers /institutions --- */}
-      <section className="mx-auto w-full max-w-6xl px-6 pb-4 pt-16">
-        <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-[#14532d] px-8 py-7 text-white">
-          <div className="min-w-0 flex-[1_1_420px]">
-            <h2 className="text-[21px] font-bold">Do you run a lost and found office?</h2>
-            <p className="mt-1 text-[15px] text-emerald-100">
-              Free lost and found software for universities, museums, venues and offices: an inventory, photo scan and
-              a public page.
-            </p>
-          </div>
-          <Link href="/institutions" prefetch={false} className="rounded-[10px] bg-white px-5 py-3 font-semibold text-[#14532d] hover:bg-emerald-50">
-            ReportLost.org for institutions
-          </Link>
-        </div>
-      </section>
-
       {/* --- Section villes majeures --- */}
-      <section className="bg-white w-full px-8 py-10 mx-auto">
+      <section className="bg-white w-full px-8 pt-16 pb-4 mx-auto">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-center text-xl font-bold text-gray-800 mb-6">
             Explore Lost & Found Services in Major U.S. Cities
@@ -347,6 +316,22 @@ export default function HomeClient({ stats }: { stats: HomeStats }) {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* --- Établissements : lien interne vers /institutions --- */}
+      <section className="mx-auto w-full max-w-6xl px-6 pb-4 pt-16">
+        <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-[#14532d] px-8 py-7 text-white">
+          <div className="min-w-0 flex-[1_1_420px]">
+            <h2 className="text-[21px] font-bold">Do you run a lost and found office?</h2>
+            <p className="mt-1 text-[15px] text-emerald-100">
+              Free lost and found software for universities, museums, venues and offices: an inventory, photo scan and
+              a public page.
+            </p>
+          </div>
+          <Link href="/institutions" prefetch={false} className="rounded-[10px] bg-white px-5 py-3 font-semibold text-[#14532d] hover:bg-emerald-50">
+            ReportLost.org for institutions
+          </Link>
         </div>
       </section>
 
@@ -464,20 +449,6 @@ export default function HomeClient({ stats }: { stats: HomeStats }) {
               })}
             </div>
           )}
-        </div>
-      </section>
-      {/* --- Carte : déplacée de l'en-tête vers le bas de page. Elle garde ses
-          liens vers les États, utiles à la navigation et au référencement. --- */}
-      <section className="w-full bg-white px-8 pb-16 pt-4">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="mb-2 text-center text-xl font-bold text-gray-800">Lost and found by state</h2>
-          <p className="mb-6 text-center text-[15px] text-gray-600">
-            Select a state, or see the{' '}
-            <Link href="/lost-and-found" prefetch={false} className="text-blue-700 underline">list of all states</Link>.
-          </p>
-          <div className="mx-auto max-w-3xl">
-            <LazyInteractiveMap />
-          </div>
         </div>
       </section>
     </>
