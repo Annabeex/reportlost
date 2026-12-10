@@ -106,7 +106,11 @@ export default function AdminOrgsPage() {
       const j = await r.json();
       if (!r.ok) throw new Error(j?.error || r.statusText);
       setOrgs((prev) => prev.map((x) => (x.id === o.id ? { ...x, verified } : x)));
-      if (j.notified) alert(`✅ ${o.name} validée, mail de bienvenue envoyé.`);
+      if (j.firstApproval) {
+        alert(j.notified
+          ? `✅ ${o.name} validée, mail de bienvenue envoyé.`
+          : `⚠️ ${o.name} validée, mais le mail de bienvenue n'est PAS parti (pas d'adresse ou échec d'envoi). Écrivez-lui directement.`);
+      }
     } catch (e: any) {
       alert(`Erreur : ${e?.message || e}`);
     } finally {

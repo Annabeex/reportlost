@@ -87,6 +87,8 @@ export async function PATCH(req: NextRequest) {
     if (!org) return NextResponse.json({ error: "organisation introuvable" }, { status: 404 });
 
     const firstApproval = verified && !org.verified;
+    // Vrai seulement si le mail de bienvenue est réellement parti.
+    let welcomeSent = false;
     const { error } = await sb.from("organizations").update({ verified }).eq("id", id);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
@@ -104,7 +106,7 @@ export async function PATCH(req: NextRequest) {
       }
       if (to) {
         try {
-          await sendMailDirect({
+          welcomeSent = await sendMailDirect({
             to,
             subject: `${org.name} is now live on ReportLost`,
             text: `Hello,
@@ -127,7 +129,7 @@ ReportLost.org`,
       }
     }
 
-    return NextResponse.json({ ok: true, notified: firstApproval });
+    return NextResponse.json({ ok: true, firstApproval, notified: welcomeSent });
   } catch (e: any) {
     return NextResponse.json({ error: String(e?.message || e) }, { status: 500 });
   }

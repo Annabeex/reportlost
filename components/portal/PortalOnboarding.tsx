@@ -4,12 +4,16 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { usePortal, portalFetch } from "@/lib/portal";
-import { ORG_TYPES } from "@/lib/orgScope";
+import { ORG_TYPES, otherScope, portalBase, scopeOfType } from "@/lib/orgScope";
 
 export default function PortalOnboarding() {
   const router = useRouter();
   const { scope, base, words } = usePortal();
+  // Tous les types, ceux de ce portail d'abord : un musée arrivé par /campus
+  // (ou une université par /org) trouve quand même le sien, et l'établissement
+  // est ensuite ouvert dans le bon portail.
   const types = ORG_TYPES[scope];
+  const otherTypes = ORG_TYPES[otherScope(scope)];
   const [form, setForm] = useState({
     name: "",
     type: types[0].v,
@@ -31,7 +35,7 @@ export default function PortalOnboarding() {
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j?.error || r.statusText);
-      router.push(`${base}/dashboard`);
+      router.push(`${portalBase(scopeOfType(form.type))}/dashboard`);
     } catch (e: any) {
       if (String(e?.message) === "no-session") { router.push(`${base}/login`); return; }
       setErr(String(e?.message || e));
@@ -55,7 +59,12 @@ export default function PortalOnboarding() {
         <div>
           <label className="block font-medium mb-1">Type</label>
           <select value={form.type} onChange={set("type")} className={cls}>
-            {types.map((t) => <option key={t.v} value={t.v}>{t.l}</option>)}
+            <optgroup label={scope === "campus" ? "Campus" : "Organizations"}>
+              {types.map((t) => <option key={t.v} value={t.v}>{t.l}</option>)}
+            </optgroup>
+            <optgroup label={scope === "campus" ? "Other institutions" : "Campus"}>
+              {otherTypes.map((t) => <option key={t.v} value={t.v}>{t.l}</option>)}
+            </optgroup>
           </select>
         </div>
         <div className="grid grid-cols-2 gap-3">
