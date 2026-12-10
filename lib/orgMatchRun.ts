@@ -23,6 +23,22 @@ const FOUND_FIELDS = "id, org_id, org_ref, title, description, date, city, dropo
 /** Fenêtre de recherche : au-delà, un rapprochement n'a plus de sens. */
 const WINDOW_DAYS = 45;
 
+/** Ville utilisée comme filtre de rapprochement. Les jokers de LIKE et de
+ *  PostgREST (% _ * \\) sont retirés : une ville « % » ou « * » aurait
+ *  comparé l'objet à tous les signalements du pays. Moins de 2 caractères :
+ *  pas de ville, donc pas de rapprochement avec les signalements du site. */
+export function matchCity(c: unknown): string | null {
+  const s = String(c ?? "").replace(/[%_*\\]/g, "").trim();
+  return s.length >= 2 ? s : null;
+}
+
+/** État à deux lettres, ou null. Sert à départager les homonymes
+ *  (Portland OR / ME, London KY / London ON). */
+export function matchState(s: unknown): string | null {
+  const v = String(s ?? "").trim().toUpperCase();
+  return /^[A-Z]{2}$/.test(v) ? v : null;
+}
+
 function isoDaysAgo(n: number): string {
   return new Date(Date.now() - n * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
@@ -153,7 +169,13 @@ export async function runMatchForLostItem(lostId: string): Promise<number> {
     const sb = getSupabaseAdmin();
     if (!sb || !lostId) return 0;
 
-    const { data: lost } = await sb.from("lost_items").select(LOST_FIELDS).eq("id", lostId).maybeSingle();
+    // Seuls les signalements publics sont proposés aux établissements.
+    const { data: lost } = await sb
+      .from("lost_items")
+      .select(LOST_FIELDS)
+      .eq("id", lostId)
+      .eq("is_public", true)
+      .maybeSingle();
     if (!lost) return 0;
 
     // On ne compare qu'aux objets encore détenus, dans la fenêtre utile.
@@ -166,12 +188,16 @@ export async function runMatchForLostItem(lostId: string): Promise<number> {
       .in("status", ["stored", "claim_pending"])
       .gte("date", isoDaysAgo(WINDOW_DAYS))
       .limit(400);
-    if ((lost as any).city) q = q.ilike("city", String((lost as any).city).trim());
+    // Sans ville exploitable, pas de comparaison : sinon la perte serait
+    // comparée aux objets de tous les établissements du pays.
+    const lostCity = matchCity((lost as any).city);
+    if (!lostCity) return 0;
+    q = q.ilike("city", lostCity);
 
     const { data: foundsAll } = await q;
     // Les établissements qui ont coupé le rapprochement automatique sortent
     // du jeu : rien ne doit apparaître dans leur « To review ».
-    const founds = await keepAutoMatch(sb, (foundsAll || []) as FoundRow[]);
+    const founds = await keepAutoMatch(sb, (foundsAll || []) as FoundRow[], matchState((lost as any).state_id));
     if (!founds.length) return 0;
 
     const results = matchOneToMany(lost as LostRow, founds as FoundRow[]);
@@ -207,12 +233,25 @@ async function autoMatchEnabled(sb: any, orgId: string): Promise<boolean> {
   return data?.auto_match !== false;
 }
 
-async function keepAutoMatch(sb: any, founds: FoundRow[]): Promise<FoundRow[]> {
+// Seuls les établissements VÉRIFIÉS reçoivent des signalements du site dans
+// leur « To review » : un compte créé par n'importe qui ne doit jamais voir les
+// descriptions des signalements des clients de ReportLost.
+// Même État exigé quand les deux côtés le connaissent : le nom de ville seul
+// mélangeait les homonymes, y compris des signalements canadiens.
+async function keepAutoMatch(sb: any, founds: FoundRow[], lostState: string | null = null): Promise<FoundRow[]> {
   const ids = [...new Set(founds.map((f) => f.org_id).filter(Boolean))] as string[];
-  if (!ids.length) return founds;
-  const { data } = await sb.from("organizations").select("id, auto_match").in("id", ids);
-  const off = new Set((data || []).filter((o: any) => o.auto_match === false).map((o: any) => String(o.id)));
-  return founds.filter((f) => !off.has(String(f.org_id)));
+  if (!ids.length) return [];
+  const { data } = await sb.from("organizations").select("id, auto_match, verified, state_id").in("id", ids);
+  const ok = new Set(
+    (data || [])
+      .filter((o: any) => o.verified === true && o.auto_match !== false)
+      .filter((o: any) => {
+        const st = matchState(o.state_id);
+        return !lostState || !st || st === lostState;
+      })
+      .map((o: any) => String(o.id))
+  );
+  return founds.filter((f) => ok.has(String(f.org_id)));
 }
 
 /* ------------------------------------------------------------------ */
@@ -291,14 +330,28 @@ export async function runMatchForFoundItem(foundId: string): Promise<number> {
     if (!found || !(found as any).org_id) return 0;
     if (!(await autoMatchEnabled(sb, String((found as any).org_id)))) return 0;
 
-    let q = sb
-      .from("lost_items")
-      .select(LOST_FIELDS)
-      .gte("date", isoDaysAgo(WINDOW_DAYS))
-      .limit(400);
-    if ((found as any).city) q = q.ilike("city", String((found as any).city).trim());
-
-    const { data: siteLosts } = await q;
+    // Signalements du site : seulement pour un établissement VÉRIFIÉ, seulement
+    // dans sa ville (comparée sans jokers), seulement les signalements publics.
+    const { data: orgRow } = await sb
+      .from("organizations")
+      .select("verified, state_id")
+      .eq("id", (found as any).org_id)
+      .maybeSingle();
+    const foundCity = matchCity((found as any).city);
+    const orgState = matchState(orgRow?.state_id);
+    let siteLosts: any[] = [];
+    if (orgRow?.verified === true && foundCity) {
+      let lq = sb
+        .from("lost_items")
+        .select(LOST_FIELDS)
+        .eq("is_public", true)
+        .ilike("city", foundCity)
+        .gte("date", isoDaysAgo(WINDOW_DAYS))
+        .limit(400);
+      if (orgState) lq = lq.ilike("state_id", orgState);
+      const { data } = await lq;
+      siteLosts = data || [];
+    }
 
     // Les déclarations faites directement à CET établissement (page publique,
     // QR code « Lost something? ») : toujours comparées, quelle que soit la ville.

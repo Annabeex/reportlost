@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getOrgContext } from "@/lib/orgAuth";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { normalizeRetentionDays, orgRetention } from "@/lib/orgRetention";
+import { sendMailDirect } from "@/lib/mailer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,7 +40,8 @@ export async function PATCH(req: NextRequest) {
   if (b?.public_intro !== undefined) patch.public_intro = String(b.public_intro || "").trim().slice(0, 600) || null;
   if (b?.public_hours !== undefined) patch.public_hours = String(b.public_hours || "").trim().slice(0, 300) || null;
   if (b?.public_location !== undefined) patch.public_location = String(b.public_location || "").trim().slice(0, 200) || null;
-  if (b?.city !== undefined) patch.city = String(b.city || "").trim().slice(0, 80) || null;
+  // Jokers de recherche retirés : la ville sert de filtre au rapprochement.
+  if (b?.city !== undefined) patch.city = String(b.city || "").replace(/[%_*\\]/g, "").trim().slice(0, 80) || null;
   if (b?.state_id !== undefined) patch.state_id = String(b.state_id || "").trim().toUpperCase().slice(0, 2) || null;
   if (b?.public_email !== undefined) {
     const em = String(b.public_email || "").trim().toLowerCase().slice(0, 160);
@@ -67,6 +69,32 @@ export async function PATCH(req: NextRequest) {
   const sb = getSupabaseAdmin()!;
   const { error } = await sb.from("organizations").update(patch).eq("id", ctx.org.id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  // Nom, ville et État ont été vérifiés par Anna : un changement après coup
+  // lui est signalé (la page publique et les QR codes restent en ligne).
+  if (ctx.org.verified) {
+    const watched: [string, string | null, string | null][] = [
+      ["Nom", ctx.org.name, patch.name],
+      ["Ville", ctx.org.city, patch.city],
+      ["État", ctx.org.state_id, patch.state_id],
+    ];
+    const changed = watched.filter(([, before, after]) => after !== undefined && (after || null) !== (before || null));
+    if (changed.length) {
+      await sendMailDirect({
+        to: "support@reportlost.org",
+        subject: `Portail : ${ctx.org.name} a modifié son identité`,
+        text: `Un établissement vérifié a modifié des informations contrôlées à sa validation.
+
+${changed.map(([k, b, a]) => `${k} : ${b || "-"} → ${a || "-"}`).join("\n")}
+
+Modifié par : ${ctx.email}
+Établissement : ${ctx.org.slug}
+Suspendre si besoin : https://reportlost.org/admin/orgs`,
+        fromName: "ReportLost portail",
+        noBcc: true,
+      }).catch(() => false);
+    }
+  }
 
   // Changer la durée sans recalculer laisserait deux règles cohabiter dans le
   // même inventaire, sans rien pour l'expliquer. On reprend donc les objets

@@ -7,6 +7,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { isDemoSlug, demoQuotaReached, DEMO_LIMIT_MESSAGE } from "@/lib/demoLimit";
 import { sendMailDirect } from "@/lib/mailer";
 import { isIsoDate } from "@/lib/orgItems";
 
@@ -41,8 +42,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Please enter your name and a valid email address." }, { status: 400 });
     }
 
+
     const sb = getSupabaseAdmin();
     if (!sb) return NextResponse.json({ error: "unavailable" }, { status: 500 });
+
+    // Page de démonstration : 3 dépôts d'essai (DEMO_MAX_PER_EMAIL) par adresse e-mail,
+    // tous formulaires confondus. La démo est lisible sans connexion, mais la
+    // route de démo masque noms, e-mails et téléphones (lib/demoLimit.ts).
+    if (isDemoSlug(slug) && (await demoQuotaReached(sb, slug, email))) {
+      return NextResponse.json({ error: DEMO_LIMIT_MESSAGE }, { status: 429 });
+    }
 
     const { data: org } = await sb
       .from("organizations")
@@ -93,10 +102,9 @@ export async function POST(req: NextRequest) {
 
     // Comparaison immédiate avec l'inventaire. `await` volontaire (une promesse
     // non attendue est tuée sur Vercel) ; encapsulée, elle ne peut rien casser.
-    let matched = 0;
     try {
       const { runMatchForCampusReport } = await import("@/lib/orgMatchRun");
-      matched = await runMatchForCampusReport(String(row.id));
+      await runMatchForCampusReport(String(row.id));
     } catch (e) {
       console.warn("runMatchForCampusReport (ignoré):", (e as Error)?.message || e);
     }
@@ -113,16 +121,16 @@ Reference: ${code}
 Item: ${title}
 Date lost: ${lostAt}${lostLocation ? `\nPlace: ${lostLocation}` : ""}
 
-${matched > 0
-  ? "An item held by the office may match your report. A staff member checks it and contacts you at this address if it is yours."
-  : "At the moment, no item held by the office matches your report. Your report stays open: it is compared with every item handed in from now on, and the office contacts you at this address if one matches. You do not need to file the report again."}
+Your report is compared with the items the office holds, including items handed in from now on. If one matches, the office contacts you at this address. You do not need to file the report again.
 
 ReportLost.org, on behalf of ${org.name}`,
       fromName: "ReportLost",
       noBcc: true,
     }).catch(() => false);
 
-    return NextResponse.json({ ok: true, code, matched: matched > 0 });
+    // Jamais de « correspondance : oui / non » dans la réponse ni dans l'e-mail :
+    // en changeant un détail à chaque essai, on devinerait ce que le bureau détient.
+    return NextResponse.json({ ok: true, code });
   } catch (e: any) {
     return NextResponse.json({ error: String(e?.message || e) }, { status: 500 });
   }

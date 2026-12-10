@@ -141,7 +141,7 @@ export default function PortalDashboard({ demo = false }: { demo?: boolean }) {
   >(null);
 
   const api = useCallback(
-    (url: string, init?: RequestInit) => (demo ? demoFetch(url, init) : portalFetch(scope, url, init)),
+    (url: string, init?: RequestInit) => (demo ? demoFetch(url, init, scope) : portalFetch(scope, url, init)),
     [scope, demo]
   );
 
@@ -443,7 +443,7 @@ export default function PortalDashboard({ demo = false }: { demo?: boolean }) {
           </div>
           {org.verified && (
             <a href={publicPath(org)} target="_blank" rel="noopener"
-              title={org.public_listing ? "What students see: your listed items, the claim and report forms" : "Your list is off: students see only the lost item report form"}
+              title={org.public_listing ? `What ${words.owners} see: your listed items, the claim and report forms` : `Your list is off: ${words.owners} see only the lost item report form`}
               className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50">
               View public page ↗
             </a>

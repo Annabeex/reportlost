@@ -90,6 +90,11 @@ export async function POST(req: NextRequest) {
     sb.from("org_invites").select("id, email").eq("org_id", ctx.org.id).is("accepted_at", null),
   ]);
   const existing = (pendingInvites || []).find((i: any) => String(i.email).toLowerCase() === email);
+  // Avant validation, un compte ne doit pas pouvoir faire envoyer des dizaines
+  // d'e-mails depuis le domaine de ReportLost.
+  if (!existing && !ctx.org.verified && (nMembers || 0) + (pendingInvites || []).length >= 3) {
+    return NextResponse.json({ error: "Until your account is approved, you can invite up to 2 colleagues." }, { status: 400 });
+  }
   if (!existing && (nMembers || 0) + (pendingInvites || []).length >= MAX_TEAM) {
     return NextResponse.json({ error: `A team is limited to ${MAX_TEAM} people. Contact us to raise the limit.` }, { status: 400 });
   }

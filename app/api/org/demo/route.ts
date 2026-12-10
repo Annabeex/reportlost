@@ -16,13 +16,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { toCsv } from "@/lib/csv";
+import { maskDemoEmail, maskDemoName, maskDemoText } from "@/lib/demoLimit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** Le seul établissement que cette route peut lire. Non exporté :
- *  Next.js refuse tout export non prévu dans un fichier route.ts. */
-const DEMO_SLUG = "demo-police";
+/** Les SEULS établissements que cette route peut lire, écrits en dur. Le
+ *  paramètre « org » choisit entre les deux, jamais un slug libre.
+ *  Non exportés : Next.js refuse tout export non prévu dans un route.ts. */
+const DEMO_SLUGS = { agency: "demo-police", campus: "demo-campus-safety" } as const;
 
 const ITEM_COLS =
   "id, org_ref, title, description, image_url, date, dropoff_location, storage_location, status, legal_deadline, public_visible, public_label, created_at";
@@ -40,10 +42,11 @@ export async function GET(req: NextRequest) {
   const sb = getSupabaseAdmin();
   if (!sb) return NextResponse.json({ error: "unavailable" }, { status: 503 });
 
+  const demoScope = req.nextUrl.searchParams.get("org") === "campus" ? "campus" : "agency";
   const { data: org } = await sb
     .from("organizations")
     .select("*")
-    .eq("slug", DEMO_SLUG)
+    .eq("slug", DEMO_SLUGS[demoScope])
     .maybeSingle();
   if (!org) return NextResponse.json({ error: "demo not set up" }, { status: 404 });
 
@@ -56,7 +59,7 @@ export async function GET(req: NextRequest) {
       org,
       orgs: [org],
       allOrgs: [org],
-      scope: "agency",
+      scope: demoScope,
       role: "admin",
       demo: true,
     });
@@ -80,7 +83,13 @@ export async function GET(req: NextRequest) {
       .eq("status", "pending")
       .order("created_at", { ascending: false })
       .limit(100);
-    return NextResponse.json({ ok: true, intakes: data || [] });
+    // Dépôts d'essai de vrais visiteurs : coordonnées masquées.
+    const intakes = (data || []).map((r: any) => ({
+      ...r,
+      finder_name: maskDemoName(r.finder_name),
+      finder_email: maskDemoEmail(r.finder_email),
+    }));
+    return NextResponse.json({ ok: true, intakes });
   }
 
   if (part === "lost-reports") {
@@ -91,7 +100,13 @@ export async function GET(req: NextRequest) {
       .eq("status", "open")
       .order("created_at", { ascending: false })
       .limit(100);
-    return NextResponse.json({ ok: true, reports: data || [] });
+    const reports = (data || []).map((r: any) => ({
+      ...r,
+      name: maskDemoName(r.name),
+      email: maskDemoEmail(r.email),
+      phone: r.phone ? "•••" : null,
+    }));
+    return NextResponse.json({ ok: true, reports });
   }
 
   if (part === "matches") {
@@ -116,7 +131,12 @@ export async function GET(req: NextRequest) {
       .eq("item_id", id)
       .order("created_at", { ascending: false })
       .limit(100);
-    return NextResponse.json({ ok: true, events: events || [] });
+    const masked = (events || []).map((ev: any) => ({
+      ...ev,
+      note: maskDemoText(ev.note),
+      actor_email: maskDemoEmail(ev.actor_email),
+    }));
+    return NextResponse.json({ ok: true, events: masked });
   }
 
   if (part === "export") {

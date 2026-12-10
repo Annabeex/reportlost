@@ -21,7 +21,7 @@ export default function OrgLostReportForm({ scope, orgSlug, orgName }: { scope: 
   });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const [done, setDone] = useState<{ code: string; matched: boolean } | null>(null);
+  const [done, setDone] = useState<{ code: string } | null>(null);
 
   const set = (k: keyof typeof form) => (e: any) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -37,7 +37,7 @@ export default function OrgLostReportForm({ scope, orgSlug, orgName }: { scope: 
       });
       const j = await r.json().catch(() => null);
       if (!r.ok || !j?.code) throw new Error(j?.error || "The report could not be sent. Please try again.");
-      setDone({ code: String(j.code), matched: !!j.matched });
+      setDone({ code: String(j.code) });
     } catch (e2) {
       setErr((e2 as Error).message);
     } finally {

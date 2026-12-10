@@ -58,7 +58,11 @@ export async function GET(req: NextRequest) {
   // Deux origines côté perte : les déclarations du site (lost_items) et celles
   // faites directement à l'établissement (org_lost_reports, préfixe campus:).
   const campusIds = lostIds.filter((id) => String(id).startsWith(CAMPUS_PREFIX)).map((id) => String(id).slice(CAMPUS_PREFIX.length));
-  const siteIds = lostIds.filter((id) => !String(id).startsWith(CAMPUS_PREFIX));
+  // Signalements du site : réservés aux établissements VÉRIFIÉS. Un compte
+  // suspendu après coup ne doit plus relire ce qu'il avait reçu.
+  const siteIds = ctx.org.verified
+    ? lostIds.filter((id) => !String(id).startsWith(CAMPUS_PREFIX))
+    : [];
 
   const [{ data: founds }, { data: losts }, { data: campus }] = await Promise.all([
     sb.from("found_items").select(FOUND_FIELDS).in("id", foundIds),
@@ -137,7 +141,9 @@ export async function GET(req: NextRequest) {
 /* PATCH : la décision                                                 */
 /* ------------------------------------------------------------------ */
 
-const ACTIONS = ["confirm", "dismiss", "ask_proof"] as const;
+// « ask_proof » retiré : aucun écran ne l'utilisait, et il écrivait dans le
+// journal l'envoi d'une question qui ne partait jamais.
+const ACTIONS = ["confirm", "dismiss"] as const;
 type Action = (typeof ACTIONS)[number];
 
 export async function PATCH(req: NextRequest) {
@@ -161,6 +167,9 @@ export async function PATCH(req: NextRequest) {
     .eq("org_id", ctx.org.id)
     .maybeSingle();
   if (!match) return NextResponse.json({ error: "not found" }, { status: 404 });
+  if (!ctx.org.verified && !String(match.lost_item_id).startsWith(CAMPUS_PREFIX)) {
+    return NextResponse.json({ error: "not found" }, { status: 404 });
+  }
 
   const now = new Date().toISOString();
   const patch: Record<string, any> = {

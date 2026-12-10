@@ -11,6 +11,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
 import { uploadOrgPhoto } from "@/lib/orgPhotos";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { isDemoSlug, demoQuotaReached, DEMO_LIMIT_MESSAGE } from "@/lib/demoLimit";
 import { sendMailDirect } from "@/lib/mailer";
 import { isIsoDate, guessPublicLabel } from "@/lib/orgItems";
 
@@ -67,6 +68,13 @@ export async function POST(req: NextRequest) {
 
     const sb = getSupabaseAdmin();
     if (!sb) return NextResponse.json({ error: "unavailable" }, { status: 500 });
+
+    // Page de démonstration : 3 dépôts d'essai (DEMO_MAX_PER_EMAIL) par adresse e-mail,
+    // tous formulaires confondus. La démo est lisible sans connexion, mais la
+    // route de démo masque noms, e-mails et téléphones (lib/demoLimit.ts).
+    if (isDemoSlug(slug) && (await demoQuotaReached(sb, slug, finderEmail))) {
+      return NextResponse.json({ error: DEMO_LIMIT_MESSAGE }, { status: 429 });
+    }
 
     const { data: org } = await sb
       .from("organizations")

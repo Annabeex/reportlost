@@ -89,10 +89,10 @@ async function getData(slug: string) {
 
 export async function listMetadata(slug: string): Promise<Metadata> {
   const data = await getData(slug);
-  if (!data) return { title: "Lost & Found | ReportLost" };
+  if (!data) return { title: "Lost & Found" };
   const { org } = data;
   return {
-    title: `Lost & Found — ${org.name} | ReportLost`,
+    title: `Lost & Found — ${org.name}`,
     description: `Found items currently held by ${org.name}${org.city ? ` in ${org.city}` : ""}. Recognize yours? Submit a claim with proof of ownership.`,
     alternates: { canonical: `https://reportlost.org${publicPath(org)}` },
     // Sans liste publiée, la page n'a rien à proposer à un moteur de recherche.
