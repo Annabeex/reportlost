@@ -64,11 +64,19 @@ const INCLUDED = [
   "A message window to the ReportLost team for administrators: questions, bugs, custom integrations.",
 ];
 
-const NOT_DONE = [
-  "It does not connect to your student information system or ID card system. It holds only what people type into its forms.",
-  "It does not store, ship or return items. They stay with your office.",
-  "It does not decide who owns an item. Matches are suggestions; your staff decide.",
-  "It does not guarantee that an item will be found or returned.",
+// Icônes au trait, dessinées ici : pas de bibliothèque d'icônes à charger.
+const ICON_PATHS: Record<string, string[]> = {
+  systems: ["M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z", "M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6", "M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6", "M3 3l18 18"],
+  items: ["M21 8l-9-5-9 5 9 5 9-5z", "M3 8v8l9 5 9-5V8", "M12 13v8"],
+  staff: ["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M16 11l2 2 4-4"],
+  promise: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z", "M12 8v4", "M12 16h.01"],
+};
+
+const NOT_DONE: { icon: string; t: string; d: string }[] = [
+  { icon: "systems", t: "Separate from your campus systems", d: "No connection to your student information or ID card systems. It holds only what people type into its forms." },
+  { icon: "items", t: "Items stay with your office", d: "ReportLost does not store, ship or return anything." },
+  { icon: "staff", t: "Your staff decide", d: "Matches are suggestions. Ownership is decided by your staff, never by the software." },
+  { icon: "promise", t: "No promise of return", d: "The service does not guarantee that an item will be found or returned." },
 ];
 
 const RETENTION: [string, string][] = [
@@ -117,8 +125,8 @@ export default async function InstitutionsPage() {
           </div>
           <figure className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/institutions/dashboard-demo.webp" width={990} height={600}
-              alt="The office inventory of a demo university: items found, claims pending, holding deadlines"
+            <img src="/images/institutions/dashboard-demo.webp" width={992} height={532}
+              alt="The office inventory of a demo university: found items with their photos, claims pending, holding deadlines"
               className="h-auto w-full rounded-xl border border-gray-300 shadow-[0_12px_32px_rgba(17,24,39,0.10)]" />
             <figcaption className="text-[13px] text-gray-600">What your office sees. Demo data: every item is made up.</figcaption>
           </figure>
@@ -164,11 +172,23 @@ export default async function InstitutionsPage() {
 
       {/* Ce que le service ne fait pas */}
       <section className="border-y border-gray-200 bg-[#f6f8f7]">
-        <div className="mx-auto flex max-w-[1120px] flex-col gap-4 px-6 py-14">
+        <div className="mx-auto max-w-[1120px] px-6 py-14">
           <h2 className={H2}>What the service does not do</h2>
-          <div className="grid gap-4 text-[15px] leading-relaxed text-gray-700 sm:grid-cols-2 lg:grid-cols-4">
-            {NOT_DONE.map((x) => <p key={x}>{x}</p>)}
-          </div>
+          <p className="mb-8 mt-2 max-w-[680px] text-[16.5px] text-gray-600">Stated plainly, so your team knows where the tool stops.</p>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {NOT_DONE.map((x) => (
+              <li key={x.t} className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f3ec] text-[#1f6b3a]">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+                    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {ICON_PATHS[x.icon].map((d) => <path key={d} d={d} />)}
+                  </svg>
+                </span>
+                <h3 className="text-[17px] font-semibold text-gray-900">{x.t}</h3>
+                <p className="text-[15px] leading-relaxed text-gray-700">{x.d}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
