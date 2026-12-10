@@ -189,9 +189,9 @@ export default async function InstitutionsPage() {
 
       {/* Inclus */}
       <section className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-12 px-6 py-12">
-        <figure className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
+        <figure className="flex min-w-0 flex-[1_1_600px] flex-col gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/institutions/public-page-demo.webp" width={2208} height={1427} loading="lazy"
+          <img src="/images/institutions/public-page-demo.webp" width={1998} height={1400} loading="lazy"
             alt="The public lost and found page of a demo organization, listing items by category, date and place"
             className="h-auto w-full rounded-xl border border-gray-300" />
           <figcaption className="text-[13px] text-gray-600">
@@ -201,7 +201,7 @@ export default async function InstitutionsPage() {
             <Link href="/campus/demo-campus-safety" className="text-[#1f6b3a] underline">campus</Link>
           </figcaption>
         </figure>
-        <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-3.5">
+        <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-3.5">
           <h2 className={H2}>Included in every account</h2>
           <ul className="flex list-disc flex-col gap-2.5 pl-5 text-[15.5px] leading-relaxed text-gray-700">
             {INCLUDED.map((x) => <li key={x}>{x}</li>)}
@@ -220,7 +220,11 @@ export default async function InstitutionsPage() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f3ec] text-[#1f6b3a]">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
                     strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    {ICON_PATHS[x.icon].map((d) => <path key={d} d={d} />)}
+                    {/* Style en ligne : la règle globale « path { fill; stroke } » de globals.css
+                        (carte des États-Unis) repeindrait sinon ces icônes en blanc. */}
+                    {ICON_PATHS[x.icon].map((d) => (
+                      <path key={d} d={d} style={{ fill: "none", stroke: "currentColor", strokeWidth: 1.8, cursor: "inherit" }} />
+                    ))}
                   </svg>
                 </span>
                 <h3 className="text-[17px] font-semibold text-gray-900">{x.t}</h3>
