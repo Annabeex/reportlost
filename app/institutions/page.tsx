@@ -150,6 +150,42 @@ export default async function InstitutionsPage() {
         </ol>
       </section>
 
+      {/* Deux outils montrés en vrai : la saisie par photo et l'affiche du bureau */}
+      <section className="mx-auto max-w-[1120px] px-6 pb-4 pt-12">
+        <div className="grid gap-6 md:grid-cols-5">
+          <figure className="flex min-w-0 flex-col gap-4 md:col-span-3">
+            <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-[#f6f8f7] p-4 sm:h-[380px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/institutions/photo-scan.webp" width={1088} height={622} loading="lazy"
+                alt="The log screen after a photo scan: item type and detailed description filled in from the photo of a pair of glasses"
+                className="max-h-full w-auto max-w-full rounded-lg border border-gray-200 bg-white shadow-sm" />
+            </div>
+            <figcaption className="flex flex-col gap-1.5">
+              <h3 className="text-[18px] font-semibold">Log an item from a photo</h3>
+              <p className="text-[15px] leading-relaxed text-gray-700">
+                Take a photo at the desk. The scan suggests the item type and a detailed description; staff correct
+                anything before saving. 100 scans a month are included.
+              </p>
+            </figcaption>
+          </figure>
+          <figure className="flex min-w-0 flex-col gap-4 md:col-span-2">
+            <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-[#f6f8f7] p-4 sm:h-[380px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/institutions/desk-poster.webp" width={760} height={984} loading="lazy"
+                alt="The printable Lost and Found poster of a demo university, with two QR codes: Lost something? and Found something?"
+                className="max-h-full w-auto max-w-full rounded-md border border-gray-200 bg-white shadow-sm" />
+            </div>
+            <figcaption className="flex flex-col gap-1.5">
+              <h3 className="text-[18px] font-semibold">A poster for the desk</h3>
+              <p className="text-[15px] leading-relaxed text-gray-700">
+                One PDF, Letter or A4: a full-page poster, a half-page poster and four cards to cut out. One QR code
+                opens your list of found items, the other the hand-in form.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       {/* Inclus */}
       <section className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-12 px-6 py-12">
         <figure className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
