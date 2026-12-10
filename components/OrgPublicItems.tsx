@@ -117,7 +117,7 @@ export default function OrgPublicItems({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search: keys, backpack, library, September 14…"
+                placeholder="Search: keys, backpack, entrance, September 14…"
                 autoComplete="off"
                 className={`mt-3 w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-[15px] text-gray-900 focus:outline-none focus:ring-2 ${t.field}`}
               />

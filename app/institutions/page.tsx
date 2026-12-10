@@ -73,7 +73,7 @@ const ICON_PATHS: Record<string, string[]> = {
 };
 
 const NOT_DONE: { icon: string; t: string; d: string }[] = [
-  { icon: "systems", t: "Separate from your campus systems", d: "No connection to your student information or ID card systems. It holds only what people type into its forms." },
+  { icon: "systems", t: "Separate from your other systems", d: "No connection to your ticketing, membership, student or ID card systems. It holds only what people type into its forms." },
   { icon: "items", t: "Items stay with your office", d: "ReportLost does not store, ship or return anything." },
   { icon: "staff", t: "Your staff decide", d: "Matches are suggestions. Ownership is decided by your staff, never by the software." },
   { icon: "promise", t: "No promise of return", d: "The service does not guarantee that an item will be found or returned." },
@@ -126,8 +126,8 @@ export default async function InstitutionsPage() {
           </div>
           <figure className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/institutions/dashboard-demo.webp" width={992} height={532}
-              alt="The office inventory of a demo university: found items with their photos, claims pending, holding deadlines"
+            <img src="/images/institutions/dashboard-demo.webp" width={1952} height={1048}
+              alt="The office inventory of a demo organization: found items with their photos, claims pending, holding deadlines"
               className="h-auto w-full rounded-xl border border-gray-300 shadow-[0_12px_32px_rgba(17,24,39,0.10)]" />
             <figcaption className="text-[13px] text-gray-600">What your office sees. Demo data: every item is made up.</figcaption>
           </figure>
@@ -157,7 +157,7 @@ export default async function InstitutionsPage() {
           <figure className="flex min-w-0 flex-col gap-4 md:col-span-3">
             <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-[#f6f8f7] p-4 sm:h-[380px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/institutions/photo-scan.webp" width={1088} height={622} loading="lazy"
+              <img src="/images/institutions/photo-scan.webp" width={2168} height={1252} loading="lazy"
                 alt="The log screen after a photo scan: item type and detailed description filled in from the photo of a pair of glasses"
                 className="max-h-full w-auto max-w-full rounded-lg border border-gray-200 bg-white shadow-sm" />
             </div>
@@ -172,8 +172,8 @@ export default async function InstitutionsPage() {
           <figure className="flex min-w-0 flex-col gap-4 md:col-span-2">
             <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-[#f6f8f7] p-4 sm:h-[380px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/institutions/desk-poster.webp" width={760} height={984} loading="lazy"
-                alt="The printable Lost and Found poster of a demo university, with two QR codes: Lost something? and Found something?"
+              <img src="/images/institutions/desk-poster.webp" width={1520} height={1967} loading="lazy"
+                alt="The printable Lost and Found poster of a demo organization, with two QR codes: Lost something? and Found something?"
                 className="max-h-full w-auto max-w-full rounded-md border border-gray-200 bg-white shadow-sm" />
             </div>
             <figcaption className="flex flex-col gap-1.5">
@@ -191,11 +191,11 @@ export default async function InstitutionsPage() {
       <section className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-12 px-6 py-12">
         <figure className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/institutions/public-page-demo.webp" width={1110} height={776} loading="lazy"
-            alt="The public lost and found page of a demo university, listing items by category, date and place"
+          <img src="/images/institutions/public-page-demo.webp" width={2208} height={1427} loading="lazy"
+            alt="The public lost and found page of a demo organization, listing items by category, date and place"
             className="h-auto w-full rounded-xl border border-gray-300" />
           <figcaption className="text-[13px] text-gray-600">
-            What the public sees, at reportlost.org/campus/your-office.{" "}
+            What the public sees on your page.{" "}
             Open a demo page:{" "}
             <Link href="/lost-property/demo-organization" className="text-[#1f6b3a] underline">organization</Link> or{" "}
             <Link href="/campus/demo-campus-safety" className="text-[#1f6b3a] underline">campus</Link>
