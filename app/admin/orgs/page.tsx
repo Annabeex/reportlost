@@ -205,6 +205,7 @@ export default function AdminOrgsPage() {
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-3xl font-bold">🏛️ Organisations</h1>
         <a href="/admin" className="text-sm text-gray-500 underline">← Admin</a>
+        <a href="/admin/support" className="text-sm font-semibold text-emerald-700 underline">💬 Support établissements</a>
       </div>
       <p className="text-sm text-gray-500">
         Valider une organisation active sa page publique et lui envoie automatiquement le mail de

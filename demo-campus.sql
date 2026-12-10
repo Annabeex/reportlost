@@ -159,6 +159,22 @@ select f.org_id, f.id::text, v.type, v.note, 'desk@demo-university.example', now
  where o.slug = 'demo-campus-safety'
    and f.title = 'Brown leather wallet, cards inside, no cash';
 
+-- ── 5b. Vraies photos (voir demo-campus-photos.sql) ──────────────────────────
+update found_items f
+   set title = v.title, description = v.descr, public_label = v.label, image_url = v.img
+  from (values
+    ('F-0006', 'Five keys, black and red heads',   'Five keys on a plain ring: two with black heads, one with a red head, two brass.',          'Keys',                 '/images/keys-campus.jpeg'),
+    ('F-0007', 'Black hooded rain jacket',         'Black waterproof jacket with a hood, small logo on the chest, zip pockets.',                 'Jacket',               '/images/coat-campus.jpeg'),
+    ('F-0008', 'Plaid scarf with fringe trim',     'Burgundy, orange and white plaid scarf, fringe at both ends, small label tag.',             'Hat / scarf / gloves', '/images/scarf-campus.jpg'),
+    ('F-0009', 'Smartphone in a dark case',        'Smartphone in a dark blue case, scratched screen, no SIM tray visible.',                    'Phone',                '/images/phone-campus.jpg'),
+    ('F-0010', 'Tortoiseshell frame eyeglasses',   'Clear lenses, brown and black tortoiseshell frame.',                                         'Glasses',              '/images/glasses-campus.jpg'),
+    ('F-0011', 'Grey suede bifold wallet',         'Grey suede bifold wallet, worn corners.',                                                     'Wallet',               '/images/wallet-campus.jpeg'),
+    ('F-0012', 'Sage green insulated water bottle','Sage green insulated bottle with a carry handle in the lid, small logo near the base.',      'Water bottle',         '/images/gourde-campus.jpg')
+  ) as v(ref, title, descr, label, img)
+ where f.org_id = (select id from organizations where slug = 'demo-campus-safety')
+   and f.org_ref = v.ref;
+
+
 -- ── 6. Vérification ─────────────────────────────────────────────────────────
 select o.slug, o.name, o.verified, o.auto_match, o.city, o.public_listing, o.short_code,
        (select count(*) from found_items f where f.org_id = o.id)      as objets,

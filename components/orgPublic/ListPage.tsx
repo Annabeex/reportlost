@@ -274,7 +274,7 @@ export default async function ListPage({ slug, scope }: { slug: string; scope: O
           </p>
           <p>
             Powered by ReportLost.org ·{" "}
-            <Link href={`${portalBase(scopeOfType(org.type))}/login`} className="underline hover:text-gray-700">
+            <Link href="/institutions" className="underline hover:text-gray-700">
               Create a page for your office
             </Link>
           </p>

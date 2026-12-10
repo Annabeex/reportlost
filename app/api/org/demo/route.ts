@@ -16,6 +16,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { toCsv } from "@/lib/csv";
+import { signRows } from "@/lib/orgPhotos";
 import { maskDemoEmail, maskDemoName, maskDemoText } from "@/lib/demoLimit";
 
 export const runtime = "nodejs";
@@ -72,7 +73,9 @@ export async function GET(req: NextRequest) {
       .eq("org_id", org.id)
       .order("created_at", { ascending: false })
       .limit(500);
-    return NextResponse.json({ ok: true, items: data || [] });
+    // Photos privées de la démo : liens signés, comme dans le vrai tableau de
+    // bord. Seules les lignes de l'établissement fictif sont signées.
+    return NextResponse.json({ ok: true, items: await signRows(sb, data || []) });
   }
 
   if (part === "intakes") {
