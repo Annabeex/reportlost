@@ -119,7 +119,8 @@ export default async function InstitutionsPage() {
                 Create your institution account
               </a>
               <span className="text-[15px] text-gray-600">
-                Or open the <Link href="/campus/demo" className="text-[#1f6b3a] underline">campus demo</Link> · no account needed
+                Or open a demo: <Link href="/institutions/demo" className="text-[#1f6b3a] underline">organization</Link> or{" "}
+                <Link href="/campus/demo" className="text-[#1f6b3a] underline">campus</Link> · no account needed
               </span>
             </div>
           </div>
@@ -195,7 +196,9 @@ export default async function InstitutionsPage() {
             className="h-auto w-full rounded-xl border border-gray-300" />
           <figcaption className="text-[13px] text-gray-600">
             What the public sees, at reportlost.org/campus/your-office.{" "}
-            <Link href="/campus/demo-campus-safety" className="text-[#1f6b3a] underline">Open the demo page</Link>
+            Open a demo page:{" "}
+            <Link href="/lost-property/demo-organization" className="text-[#1f6b3a] underline">organization</Link> or{" "}
+            <Link href="/campus/demo-campus-safety" className="text-[#1f6b3a] underline">campus</Link>
           </figcaption>
         </figure>
         <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-3.5">

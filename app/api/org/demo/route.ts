@@ -25,7 +25,7 @@ export const dynamic = "force-dynamic";
 /** Les SEULS établissements que cette route peut lire, écrits en dur. Le
  *  paramètre « org » choisit entre les deux, jamais un slug libre.
  *  Non exportés : Next.js refuse tout export non prévu dans un route.ts. */
-const DEMO_SLUGS = { agency: "demo-police", campus: "demo-campus-safety" } as const;
+const DEMO_SLUGS = { agency: "demo-police", campus: "demo-campus-safety", venue: "demo-organization" } as const;
 
 const ITEM_COLS =
   "id, org_ref, title, description, image_url, date, dropoff_location, storage_location, status, legal_deadline, public_visible, public_label, created_at";
@@ -43,11 +43,14 @@ export async function GET(req: NextRequest) {
   const sb = getSupabaseAdmin();
   if (!sb) return NextResponse.json({ error: "unavailable" }, { status: 503 });
 
-  const demoScope = req.nextUrl.searchParams.get("org") === "campus" ? "campus" : "agency";
+  const which = req.nextUrl.searchParams.get("org");
+  const demoKey = which === "campus" ? "campus" : which === "venue" ? "venue" : "agency";
+  // La démo générique appartient au portail des structures (type other).
+  const demoScope = demoKey === "campus" ? "campus" : "agency";
   const { data: org } = await sb
     .from("organizations")
     .select("*")
-    .eq("slug", DEMO_SLUGS[demoScope])
+    .eq("slug", DEMO_SLUGS[demoKey])
     .maybeSingle();
   if (!org) return NextResponse.json({ error: "demo not set up" }, { status: 404 });
 

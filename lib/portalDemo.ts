@@ -41,7 +41,7 @@ const fakeOk = (body: unknown = { ok: true }) =>
     headers: { "Content-Type": "application/json" },
   });
 
-export async function demoFetch(url: string, init?: RequestInit, scope: "campus" | "agency" = "agency"): Promise<Response> {
+export async function demoFetch(url: string, init?: RequestInit, scope: "campus" | "agency" | "venue" = "agency"): Promise<Response> {
   const method = String(init?.method || "GET").toUpperCase();
 
   // Rien n'est envoyé. L'appelant reçoit un succès et met à jour son état local.
@@ -52,8 +52,9 @@ export async function demoFetch(url: string, init?: RequestInit, scope: "campus"
   // vide exactement comme il lirait une liste vide.
   if (!part) return fakeOk({ ok: true });
 
-  // Deux établissements fictifs : le commissariat (/lost-property/demo) et
-  // l'université (/campus/demo). Le serveur ne connaît que ces deux-là.
-  const org = scope === "campus" ? "&org=campus" : "";
+  // Trois établissements fictifs : le commissariat (/lost-property/demo),
+  // l'université (/campus/demo) et la démo générique (/institutions/demo). Le serveur
+  // ne connaît que ces trois-là.
+  const org = scope === "campus" ? "&org=campus" : scope === "venue" ? "&org=venue" : "";
   return fetch(`/api/org/demo?${part}${org}`, { cache: "no-store" });
 }

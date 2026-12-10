@@ -109,7 +109,7 @@ function catImage(title?: string | null) {
 /** demo : écran de démonstration ouvert sans compte (/org/demo).
  *  Les lectures passent par la route publique, les écritures ne sortent pas
  *  du navigateur. Voir lib/portalDemo.ts. */
-export default function PortalDashboard({ demo = false }: { demo?: boolean }) {
+export default function PortalDashboard({ demo = false, demoVenue = false }: { demo?: boolean; demoVenue?: boolean }) {
   const router = useRouter();
   const { scope, base, words } = usePortal();
   const [org, setOrg] = useState<any>(null);
@@ -141,8 +141,8 @@ export default function PortalDashboard({ demo = false }: { demo?: boolean }) {
   >(null);
 
   const api = useCallback(
-    (url: string, init?: RequestInit) => (demo ? demoFetch(url, init, scope) : portalFetch(scope, url, init)),
-    [scope, demo]
+    (url: string, init?: RequestInit) => (demo ? demoFetch(url, init, demoVenue ? "venue" : scope) : portalFetch(scope, url, init)),
+    [scope, demo, demoVenue]
   );
 
   const load = useCallback(async () => {
