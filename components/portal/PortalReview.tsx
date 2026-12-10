@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { setActiveOrgId } from "@/components/OrgSwitcher";
 import PortalNav from "@/components/portal/PortalNav";
+import PortalFooter from "@/components/portal/PortalFooter";
 import { usePortal, portalFetch } from "@/lib/portal";
 import { scopeOfType, portalBase } from "@/lib/orgScope";
 
@@ -143,7 +144,7 @@ export default function PortalReview() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa]">
+    <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
       <PortalNav
         current="review"
         pending={matches.length}
@@ -322,6 +323,7 @@ export default function PortalReview() {
           </div>
         )}
       </div>
+      <PortalFooter org={org} />
     </div>
   );
 }

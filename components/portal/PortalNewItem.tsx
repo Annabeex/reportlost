@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { setActiveOrgId } from "@/components/OrgSwitcher";
 import PortalNav from "@/components/portal/PortalNav";
+import PortalFooter from "@/components/portal/PortalFooter";
 import { usePortal, portalFetch, portalUpload } from "@/lib/portal";
 import { scopeOfType, portalBase } from "@/lib/orgScope";
 import { orgRetention, retentionDeadline, deadlineTracking } from "@/lib/orgRetention";
@@ -250,7 +251,7 @@ export default function PortalNewItem({ demo }: { demo?: "venue" | "campus" } = 
     on ? <span className="font-normal text-gray-400"> (suggested)</span> : null;
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa]">
+    <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
       <PortalNav
         demo={!!demo}
         demoBase={demoBase}
@@ -551,6 +552,7 @@ export default function PortalNewItem({ demo }: { demo?: "venue" | "campus" } = 
           </section>
         </div>
       </form>
+      <PortalFooter org={org} demo={!!demo} />
     </div>
   );
 }

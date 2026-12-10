@@ -3,6 +3,7 @@
 // à l'inventaire, avec quel rôle, et l'invitation d'un collègue par e-mail.
 import { useCallback, useEffect, useState } from "react";
 import PortalNav from "@/components/portal/PortalNav";
+import PortalFooter from "@/components/portal/PortalFooter";
 import { supabaseBrowser } from "@/lib/supabaseBrowser";
 import { usePortalSession } from "@/lib/portalSession";
 
@@ -81,7 +82,7 @@ export default function PortalTeam() {
   const isAdmin = myRole === "admin";
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa]">
+    <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
       <PortalNav current="team" pending={pending} orgs={orgs} activeId={orgId} crossPortal={cross} onChangeOrg={switchOrg} />
       <div className="mx-auto max-w-3xl px-4 py-8">
         <h1 className="text-2xl font-bold text-gray-900">Team</h1>
@@ -227,6 +228,7 @@ export default function PortalTeam() {
           </>
         )}
       </div>
+      <PortalFooter orgs={orgs} activeId={orgId} />
     </div>
   );
 }

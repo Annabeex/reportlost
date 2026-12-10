@@ -22,7 +22,9 @@
 import { usePathname } from "next/navigation";
 
 // /ca : les pages canadiennes ont leur propre bandeau et pied de page (app/ca/layout.tsx).
-const SANS_CHROME = /^\/(org|campus|lost-property|at|ca)(\/|$)/;
+// /institutions/demo : démo du portail, qui a son propre en-tête et pied de page
+// (la page de présentation /institutions, elle, garde ceux du site).
+const SANS_CHROME = /^\/(org|campus|lost-property|at|ca|institutions\/demo)(\/|$)/;
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "";

@@ -5,6 +5,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import PortalNav from "@/components/portal/PortalNav";
+import PortalFooter from "@/components/portal/PortalFooter";
 import { usePortalSession } from "@/lib/portalSession";
 import { parseCsv, parseLooseDate, toCsv } from "@/lib/csv";
 
@@ -144,7 +145,7 @@ export default function PortalImport() {
   if (!org) return <div className="p-10 text-gray-500">Loading…</div>;
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa]">
+    <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
       <PortalNav current="import" pending={pending} orgs={orgs} activeId={String(org.id)} crossPortal={cross} onChangeOrg={switchOrg} />
       <div className="mx-auto max-w-4xl px-4 py-8">
         <h1 className="text-2xl font-bold text-gray-900">Import items</h1>
@@ -266,6 +267,7 @@ export default function PortalImport() {
 
         {err && <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[14px] text-red-700">{err}</div>}
       </div>
+      <PortalFooter org={org} />
     </div>
   );
 }

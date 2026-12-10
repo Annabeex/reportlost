@@ -6,6 +6,7 @@ import Link from "next/link";
 import { supabaseBrowser } from "@/lib/supabaseBrowser";
 import { setActiveOrgId } from "@/components/OrgSwitcher";
 import PortalNav from "@/components/portal/PortalNav";
+import PortalFooter from "@/components/portal/PortalFooter";
 import RetentionSetting from "@/components/portal/RetentionSetting";
 import OrgProfile from "@/components/portal/OrgProfile";
 import { DISPOSITIONS, LEAVING_STATUSES, type Disposition } from "@/lib/orgDisposition";
@@ -419,7 +420,7 @@ export default function PortalDashboard({ demo = false, demoVenue = false }: { d
     `rounded-full border px-3 py-1.5 text-xs font-medium ${on ? "border-emerald-300 bg-emerald-50 text-emerald-800" : "border-gray-300 bg-gray-50 text-gray-500"}`;
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa]">
+    <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
       <PortalNav
         demo={demo}
         demoBase={demoBase}
@@ -728,9 +729,11 @@ export default function PortalDashboard({ demo = false, demoVenue = false }: { d
                 à l'accueil ou retire le signalement. */}
             {finderCards.map((it) => (
               <div key={`intake-${it.id}`} className="relative flex flex-col overflow-hidden rounded-xl border border-violet-200 bg-white">
-                <div className="relative h-24 bg-gray-50">
+                <div className="relative h-36 bg-gray-100">
+                  {/* Vraie photo : entière (object-contain), pour reconnaître l'objet d'un
+                      coup d'œil ; l'illustration de catégorie, elle, remplit la vignette. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={it.photo_url || catImage(it.title)} alt="" className="h-full w-full object-cover" />
+                  <img src={it.photo_url || catImage(it.title)} alt="" className={`h-full w-full ${it.photo_url ? "object-contain" : "object-cover"}`} />
                   <span className="absolute left-1.5 top-1.5 rounded-full bg-violet-50 px-1.5 py-0.5 text-[10px] font-medium text-violet-800">Kept by finder</span>
                   <span className="absolute right-1.5 top-1.5 rounded-full bg-white/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-900" title="Reference given to the finder">{it.code}</span>
                 </div>
@@ -829,9 +832,11 @@ export default function PortalDashboard({ demo = false, demoVenue = false }: { d
                     </div>
                   </div>
                 )}
-                  <div className="relative h-24 bg-gray-50">
+                  <div className="relative h-36 bg-gray-100">
+                    {/* Vraie photo : entière (object-contain), pour reconnaître l'objet d'un
+                        coup d'œil ; l'illustration de catégorie, elle, remplit la vignette. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={it.image_url || catImage(it.title)} alt="" className="h-full w-full object-cover" />
+                    <img src={it.image_url || catImage(it.title)} alt="" className={`h-full w-full ${it.image_url ? "object-contain" : "object-cover"}`} />
                     <span className={`absolute left-1.5 top-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${STATUS_STYLE[it.status || "stored"]}`}>
                       {STATUS_LABEL[it.status || "stored"]}
                     </span>
@@ -977,6 +982,7 @@ export default function PortalDashboard({ demo = false, demoVenue = false }: { d
           )}
         </div>
       </div>
+      <PortalFooter org={org} demo={demo} />
     </div>
   );
 }
