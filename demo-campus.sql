@@ -27,7 +27,8 @@ update organizations set
   public_hours      = E'Mon–Fri 8:30 am – 6:00 pm\nClosed on university holidays',
   public_location   = E'Campus Safety office, Student Center, ground floor\nAsk at the front desk',
   public_show_date  = true,
-  public_show_place = true
+  public_show_place = true,
+  deadline_tracking = true       -- montre les échéances de conservation
 where slug = 'demo-campus-safety';
 
 -- ── 2. Inventaire neuf ──────────────────────────────────────────────────────
@@ -67,11 +68,11 @@ begin
       ('Silver MacBook Air, sticker on the lid',           'Laptop',              6,  'Student center, study lounge',        'Campus Safety · safe'),
       ('Three keys on a university lanyard',               'Keys',                8,  'Residence hall lobby',                'Campus Safety · drawer 1'),
       ('Navy hoodie, size M',                              'Jacket',             11,  'Lecture hall B',                      'Campus Safety · shelf D'),
-      ('Stainless water bottle, covered in stickers',      'Water bottle',       13,  'Recreation center, main floor',       'Campus Safety · shelf D'),
+      ('Grey wool scarf',                                  'Hat / scarf / gloves', 13, 'Recreation center, main floor',       'Campus Safety · shelf D'),
       ('Organic chemistry textbook, highlighted',          'Book / notebook',    17,  'Main library, 2nd floor',             'Campus Safety · shelf B'),
       ('Prescription glasses in a black case',             'Glasses',            23,  'Bus stop outside the student center', 'Campus Safety · drawer 2'),
       ('Brown leather wallet, cards inside, no cash',      'Wallet',             38,  'Parking structure, level 3',          'Campus Safety · safe'),
-      ('Black umbrella',                                   'Umbrella',           52,  'Arts building entrance',              'Campus Safety · shelf D')
+      ('Sunglasses, black frame',                          'Glasses',            52,  'Arts building entrance',              'Campus Safety · drawer 2')
     ) as t(title, label, days_ago, place, storage)
   loop
     update organizations set ref_seq = ref_seq + 1

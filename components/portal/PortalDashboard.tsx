@@ -95,9 +95,9 @@ const CAT_IMAGES: [RegExp, string][] = [
   [/key/i, "keys.jpg"],
   [/bag|backpack|luggage|suitcase/i, "bag-suitcase.jpg"],
   [/ring|bracelet|necklace|jewel|watch|earring/i, "jewelry.jpg"],
-  [/laptop|macbook|computer|tablet|ipad|camera|headphone|airpod|earbud|drive|usb|charger|kindle/i, "electronic-devices.jpg"],
+  [/laptop|macbook|computer|tablet|ipad|camera|headphone|airpod|earbud|drive|usb|charger|kindle|calculator/i, "electronic-devices.jpg"],
   [/glasses|sunglass/i, "glasses.jpg"],
-  [/passport|license|document|card|id\b/i, "documents.jpg"],
+  [/passport|license|document|card|id\b|book|notebook|binder/i, "documents.jpg"],
   [/cat\b|dog\b|pet/i, "pets.jpg"],
   [/jacket|coat|hoodie|sweater|scarf|hat\b|cap\b|glove|shirt|shoe|cloth/i, "clothes.jpg"],
 ];
