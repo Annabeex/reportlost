@@ -67,6 +67,16 @@ export default function PortalLogin() {
     return () => { alive = false; };
   }, [acceptInvite]);
 
+  // Retour par /auth/confirm (lien des e-mails sur le domaine du site) : le
+  // jeton est déjà vérifié là-bas, l'événement PASSWORD_RECOVERY a eu lieu sur
+  // l'autre page. « ?reset=1 » + une session ouverte = choisir le mot de passe.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("reset") !== "1") return;
+    supabaseBrowser.auth.getSession().then(({ data: { session } }) => {
+      if (session) { setMode("newpass"); setPassword(""); setMsg(null); }
+    });
+  }, []);
+
   // Retour du mail « mot de passe oublié » : Supabase ouvre une session
   // temporaire et le signale par l'événement PASSWORD_RECOVERY. On ne redirige
   // PAS vers le tableau de bord : la personne doit d'abord choisir son mot de passe.
