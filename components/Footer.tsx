@@ -25,6 +25,7 @@ export default function Footer() {
             <li><Link href="/found">Found items</Link></li>
             <li><Link href="/lost-pet-poster">Free lost pet poster</Link></li>
             <li><Link href="/report-lost-pet">Report a lost pet</Link></li>
+            <li><Link href="/institutions">For institutions</Link></li>
           </ul>
         </div>
 

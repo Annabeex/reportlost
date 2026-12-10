@@ -11,24 +11,38 @@ import { parseCsv, parseLooseDate, toCsv } from "@/lib/csv";
 
 type FieldKey = "title" | "found_at" | "description" | "found_location" | "storage_location" | "status" | "ref";
 
-const FIELDS: { key: FieldKey; label: string; required?: boolean; guess: RegExp }[] = [
-  { key: "title", label: "Item", required: true, guess: /^(item|title|name|object|article|what|type|category)/i },
-  { key: "found_at", label: "Date found", required: true, guess: /(date.*(found|receiv|logged|turn)|found.*(date|on)|^date$|received)/i },
-  { key: "description", label: "Description", guess: /(descr|detail|note|comment|remark)/i },
-  { key: "found_location", label: "Found location", guess: /(found.*(loc|at|where|place)|where|location.*found|building|place)/i },
-  { key: "storage_location", label: "Storage location", guess: /(stor|shelf|bin|locker|box|kept)/i },
+const FIELDS: { key: FieldKey; label: string; required?: boolean; guess: RegExp; fallback?: RegExp }[] = [
+  { key: "title", label: "Item", required: true, guess: /^(item|title|name|object|article|what|property|description of item)/i, fallback: /^(category|type|item type)/i },
+  { key: "found_at", label: "Date found", required: true, guess: /(date.*(found|receiv|logged|turn|in)|found.*(date|on)|^date$|received)/i },
+  { key: "description", label: "Description", guess: /(descr|detail|note|comment|remark|color|colour)/i },
+  { key: "found_location", label: "Found location", guess: /(found.*(loc|at|where|place)|where|location.*found|^location$|^area$|building|place)/i },
+  { key: "storage_location", label: "Storage location", guess: /(stor|shelf|bin|locker|box|kept|cabinet|drawer)/i },
   { key: "status", label: "Status", guess: /(status|state|outcome|disposition)/i },
-  { key: "ref", label: "Reference / tag number", guess: /(^ref|reference|tag|^id$|number|^no\.?$|#)/i },
+  // La référence passe en premier : « Item # » ou « Tag no. » est un numéro,
+  // pas le nom de l'objet. Un téléphone ou un e-mail n'est jamais une
+  // référence (elle est imprimée et affichée sur la page publique).
+  { key: "ref", label: "Reference / tag number", guess: /^(?!.*(phone|mobile|cell|tel|e-?mail|zip|postal))(.*\b(ref|reference|tag|ticket|case|log|control|item)\s*(#|no\.?|num(ber)?|id)(?![a-z]).*|ref\.?|reference|tag|id|#|no\.?|number)$/i },
 ];
+// Ordre de devinette : la référence d'abord, l'affichage garde l'ordre ci-dessus.
+const GUESS_ORDER = [...FIELDS.filter((f) => f.key === "ref"), ...FIELDS.filter((f) => f.key !== "ref")];
 
 function mapStatus(raw: string): string {
-  const s = raw.toLowerCase();
+  const s = raw.toLowerCase().trim();
   if (!s) return "stored";
-  if (/return|claimed|picked|collected|owner/.test(s)) return "returned";
-  if (/dispos|donat|discard|destroy|transfer|police|auction|sold|trash|recycl/.test(s)) return "disposed";
-  if (/claim|pending/.test(s)) return "claim_pending";
+  // Sortie définitive d'abord (« Unclaimed - donated » est parti), puis les
+  // négations : « Unclaimed », « Not returned », « Not picked up »,
+  // « Awaiting owner » désignent un objet encore au bureau.
+  if (/dispos|donat|discard|destroy|transfer|police|auction|sold|trash|recycl|shred/.test(s)) return "disposed";
+  if (/\b(un|not|non)[\s-]?(claimed|returned|picked|collected|released)|awaiting|waiting|open|on hand|in storage|stored|held|available|active/.test(s)) return "stored";
+  if (/return|^claimed|\bclaimed by|picked up|collected|released to|reunited|delivered|shipped/.test(s)) return "returned";
+  if (/claim|pending|owner (notified|contacted)|contacted/.test(s)) return "claim_pending";
   return "stored";
 }
+
+// Colonnes qui ressemblent à des données sur une personne (celle qui a trouvé
+// ou perdu l'objet) : jamais reprises par défaut dans les notes.
+const PERSONAL = /(phone|mobile|cell|tel\b|e-?mail|address|street|zip|postal|finder|owner|claimant|guest|student|employee|contact|name of|first ?name|last ?name|full ?name|surname|ssn|social security|birth|dob|license|driver|passport|signature)/i;
+
 const STATUS_LABEL: Record<string, string> = {
   stored: "In storage", claim_pending: "Claim pending", returned: "Returned", disposed: "Disposed",
 };
@@ -42,6 +56,9 @@ export default function PortalImport() {
   const [body, setBody] = useState<string[][]>([]);
   const [map, setMap] = useState<Record<FieldKey, number>>({} as Record<FieldKey, number>);
   const [dayFirst, setDayFirst] = useState(false);
+  // Colonnes du fichier sans équivalent chez nous : gardées (true) dans les
+  // notes du bureau, ou ignorées (false).
+  const [keep, setKeep] = useState<Record<number, boolean>>({});
   const [listPublic, setListPublic] = useState(true);
   const [err, setErr] = useState("");
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
@@ -59,8 +76,9 @@ export default function PortalImport() {
       const hs = rows[0];
       const used = new Set<number>();
       const m = {} as Record<FieldKey, number>;
-      for (const fdef of FIELDS) {
-        const i = hs.findIndex((h, idx) => !used.has(idx) && fdef.guess.test(h));
+      for (const fdef of GUESS_ORDER) {
+        let i = hs.findIndex((h, idx) => !used.has(idx) && fdef.guess.test(h.trim()));
+        if (i < 0 && fdef.fallback) i = hs.findIndex((h, idx) => !used.has(idx) && fdef.fallback!.test(h.trim()));
         m[fdef.key] = i;
         if (i >= 0) used.add(i);
       }
@@ -68,14 +86,31 @@ export default function PortalImport() {
       setHeaders(hs);
       setBody(rows.slice(1));
       setMap(m);
+      const k: Record<number, boolean> = {};
+      hs.forEach((h, i) => { k[i] = !PERSONAL.test(h); });
+      setKeep(k);
     } catch (e2) {
       setErr((e2 as Error).message);
     }
   };
 
   // Lignes normalisées + problèmes, recalculés à chaque changement de colonne.
+  // Colonnes affectées à un de nos champs, et les autres.
+  const assigned = useMemo(() => new Set(Object.values(map).filter((i) => i >= 0)), [map]);
+  const others = useMemo(
+    () => headers.map((h, i) => ({ h: h || `Column ${i + 1}`, i, sample: body.find((r) => (r[i] || "").trim())?.[i]?.trim() || "" }))
+      .filter((c) => !assigned.has(c.i)),
+    [headers, body, assigned]
+  );
+
   const prepared = useMemo(() => {
     const cell = (r: string[], k: FieldKey) => (map[k] >= 0 ? r[map[k]] || "" : "");
+    const kept = others.filter((c) => keep[c.i]);
+    const notes = (r: string[]) => kept
+      .map((c) => [c.h.trim(), (r[c.i] || "").trim()])
+      .filter(([, v]) => v)
+      .map(([h, v]) => `${h}: ${v}`)
+      .join(" · ");
     const ok: any[] = [];
     const bad: { line: number; reason: string }[] = [];
     body.forEach((r, i) => {
@@ -87,7 +122,7 @@ export default function PortalImport() {
         index: i + 2,
         title,
         found_at: date,
-        description: cell(r, "description"),
+        description: [cell(r, "description").trim(), notes(r)].filter(Boolean).join("\n"),
         found_location: cell(r, "found_location"),
         storage_location: cell(r, "storage_location"),
         status: mapStatus(cell(r, "status")),
@@ -95,7 +130,7 @@ export default function PortalImport() {
       });
     });
     return { ok, bad };
-  }, [body, map, dayFirst]);
+  }, [body, map, dayFirst, others, keep]);
 
   const ready = map.title >= 0 && map.found_at >= 0;
 
@@ -208,6 +243,31 @@ export default function PortalImport() {
                       </label>
                     ))}
                   </div>
+                  {others.length > 0 && (
+                    <div className="mt-5 border-t border-gray-100 pt-4">
+                      <h3 className="text-[14.5px] font-bold text-gray-900">Other columns in your file</h3>
+                      <p className="mt-0.5 text-[13px] text-gray-500">
+                        Ticked columns are added to each item&apos;s description, which only your team sees. Columns that look like
+                        personal details are left out unless you tick them.
+                      </p>
+                      <ul className="mt-2 divide-y divide-gray-100">
+                        {others.map((c) => (
+                          <li key={c.i}>
+                            <label className="flex items-start gap-2.5 py-2 text-[14px]">
+                              <input type="checkbox" checked={!!keep[c.i]} onChange={(e) => setKeep((k) => ({ ...k, [c.i]: e.target.checked }))}
+                                className="mt-0.5 h-4 w-4 accent-emerald-600" />
+                              <span className="min-w-0">
+                                <span className="font-semibold text-gray-800">{c.h}</span>
+                                {c.sample && <span className="text-gray-500"> · e.g. {c.sample.length > 40 ? `${c.sample.slice(0, 40)}…` : c.sample}</span>}
+                                {PERSONAL.test(c.h) && <span className="block text-[12.5px] text-amber-700">Looks like personal details</span>}
+                              </span>
+                            </label>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   <div className="mt-4 flex flex-col gap-2 text-[14px] text-gray-700">
                     <label className="flex items-center gap-2">
                       <input type="checkbox" checked={dayFirst} onChange={(e) => setDayFirst(e.target.checked)} className="h-4 w-4 accent-emerald-600" />
@@ -236,19 +296,20 @@ export default function PortalImport() {
                       </p>
                     )}
                     <div className="mt-3 overflow-x-auto">
-                      <table className="w-full min-w-[640px] text-left text-[13px]">
+                      <table className="w-full min-w-[760px] text-left text-[13px]">
                         <thead className="text-gray-500">
-                          <tr><th className="py-1.5 pr-3">Item</th><th className="pr-3">Found</th><th className="pr-3">Where</th><th className="pr-3">Storage</th><th className="pr-3">Status</th><th>Ref.</th></tr>
+                          <tr><th className="py-1.5 pr-3">Item</th><th className="pr-3">Found</th><th className="pr-3">Where</th><th className="pr-3">Storage</th><th className="pr-3">Status</th><th className="pr-3">Ref.</th><th>Description and notes</th></tr>
                         </thead>
                         <tbody>
                           {prepared.ok.slice(0, 5).map((r) => (
                             <tr key={r.index} className="border-t border-gray-100 text-gray-800">
                               <td className="max-w-[220px] truncate py-1.5 pr-3 font-medium">{r.title}</td>
-                              <td className="pr-3">{r.found_at}</td>
+                              <td className="whitespace-nowrap pr-3">{r.found_at}</td>
                               <td className="max-w-[160px] truncate pr-3">{r.found_location}</td>
                               <td className="max-w-[120px] truncate pr-3">{r.storage_location}</td>
                               <td className="pr-3">{STATUS_LABEL[r.status]}</td>
-                              <td className="text-gray-500">{r.ref || "new"}</td>
+                              <td className="whitespace-nowrap pr-3 text-gray-500">{r.ref || "new"}</td>
+                              <td className="max-w-[260px] truncate text-gray-600" title={r.description}>{r.description.replace(/\n/g, " · ")}</td>
                             </tr>
                           ))}
                         </tbody>

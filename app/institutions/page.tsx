@@ -17,11 +17,20 @@ import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 
 export const revalidate = 3600;
 
+// Titre et description écrits sur la recherche réelle d'un responsable :
+// « free lost and found software », pas « lost and found management ».
 export const metadata: Metadata = {
-  title: "Lost and found management for institutions",
+  title: "Free lost and found software for institutions",
   description:
-    "A found-item inventory for universities, colleges, museums and venues, with a public page where people check before coming to the desk. Free to use; each account is reviewed by our team.",
+    "Free lost and found software for universities, museums, venues and offices in the United States: a found-item inventory, photo scan, claims, and a public page people check before coming to the desk. No card, no contract.",
   alternates: { canonical: "https://reportlost.org/institutions" },
+  openGraph: {
+    title: "Free lost and found software for institutions | ReportLost",
+    description:
+      "A found-item inventory with photo scan, claims and a public page. Free for the institution and for the people who check the list.",
+    url: "https://reportlost.org/institutions",
+    type: "website",
+  },
 };
 
 const FOUNDING_PLACES = 100;
@@ -94,6 +103,68 @@ const SETUP = [
   { t: "Link your page", d: "Add a link from your current lost and found webpage, so people find the list." },
 ];
 
+// FAQ : visible sur la page ET reprise en données structurées. Les moteurs et
+// les assistants IA lisent ces réponses telles quelles : chacune doit rester
+// exacte. La réponse « free » reprend mot pour mot le paragraphe validé par
+// Anna dans l'e-mail de prospection.
+const FAQ: { q: string; a: string; link?: { href: string; label: string } }[] = [
+  {
+    q: "Is it really free?",
+    a: "For your office and for your visitors, it is. Checking your list, sending a claim or contacting your office costs nothing. ReportLost.org is funded by an optional service for people who ask us to search for them: only that search work and the steps we take on their behalf are paid. There is no advertising on your page, we do not sell any data, and you can export your inventory at any time.",
+  },
+  {
+    q: "Can we bring in the log we keep in a spreadsheet or in another software?",
+    a: "Yes. Export it as a CSV file and import it from your account. You match your columns to ours; columns we do not have, such as color or brand, can be kept in each item's description, which only your staff sees. Importing the same file twice does not create duplicates.",
+  },
+  {
+    q: "Do you ship items to their owners?",
+    a: "No. Items stay with your office. The owner collects the item at your desk, or your office arranges shipping its own way.",
+  },
+  {
+    q: "Who sees what?",
+    a: "The public page shows a category, the date and the place for each item. Descriptions, photos, names, email addresses and phone numbers stay with your staff.",
+  },
+  {
+    q: "Do we need to install anything or connect it to our systems?",
+    a: "No. It runs in a web browser, on a computer or a phone, and it is not connected to your other systems.",
+  },
+  {
+    q: "Can we stop using it?",
+    a: "Yes, at any time. There is no contract. Export your inventory as a CSV file first if you want to keep it.",
+  },
+  {
+    q: "Where is it available?",
+    a: "In the United States.",
+  },
+  {
+    q: "How does it compare with Chargerback, Boomerang and other lost and found software?",
+    a: "Some tools charge the institution a subscription. Others are free for the institution and charge the owner for the return shipping. ReportLost.org has no subscription, and the owner pays nothing to us to get an item back; it does not handle shipping.",
+    link: { href: "/institutions/compare", label: "See the comparison of lost and found software" },
+  },
+];
+
+const JSON_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "ReportLost.org for institutions",
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Lost and found software",
+    operatingSystem: "Web browser",
+    url: "https://reportlost.org/institutions",
+    description:
+      "Lost and found software for universities, museums, venues and offices in the United States: found-item inventory, photo scan, claims review, a public page of found items, printable QR posters, CSV import and export.",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    areaServed: { "@type": "Country", name: "United States" },
+    publisher: { "@type": "Organization", name: "ReportLost.org", url: "https://reportlost.org" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+
 const H2 = "text-[26px] font-bold tracking-tight text-gray-900";
 
 export default async function InstitutionsPage() {
@@ -102,13 +173,16 @@ export default async function InstitutionsPage() {
 
   return (
     <main className="bg-white text-gray-900">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       {/* En-tête */}
       <section className="border-b border-gray-200 bg-[#f6f8f7]">
         <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-12 px-6 py-16 md:py-20">
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1f6b3a]">Lost and found management</p>
-            <h1 className="text-[34px] font-bold leading-[1.12] tracking-tight md:text-[44px]">
-              Your found items in one inventory, and a public page where people check before they come to the desk.
+            <h1 className="flex flex-col gap-5">
+              <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1f6b3a]">Free lost and found software</span>
+              <span className="text-[34px] font-bold leading-[1.12] tracking-tight md:text-[44px]">
+                Your found items in one inventory, and a public page where people check before they come to the desk.
+              </span>
             </h1>
             <p className="text-[18px] leading-relaxed text-gray-700">
               For universities, colleges, museums and venues in the United States. Your public page goes live after a
@@ -298,6 +372,9 @@ export default async function InstitutionsPage() {
             {taken !== null && taken >= 10 && left !== null && (
               <p className="text-[14px] text-gray-600">{left} of {FOUNDING_PLACES} places left.</p>
             )}
+            <p className="text-[14.5px]">
+              <Link href="/institutions/compare" className="text-[#1f6b3a] underline">How this compares with other lost and found software</Link>
+            </p>
           </div>
         </div>
       </section>
@@ -314,6 +391,30 @@ export default async function InstitutionsPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* Questions fréquentes */}
+      <section id="faq" className="mx-auto max-w-[1120px] px-6 pb-6 pt-14">
+        <h2 className={`${H2} mb-6`}>Questions</h2>
+        <div className="divide-y divide-gray-200 rounded-2xl border border-gray-200">
+          {FAQ.map((f) => (
+            <details key={f.q} className="group px-5 py-4 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16.5px] font-semibold text-gray-900">
+                {f.q}
+                <span aria-hidden="true" className="text-[20px] font-normal text-[#1f6b3a] transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-2.5 max-w-[820px] text-[15.5px] leading-relaxed text-gray-700">
+                {f.a}
+                {f.link && (
+                  <>
+                    {" "}
+                    <Link href={f.link.href} className="text-[#1f6b3a] underline">{f.link.label}</Link>.
+                  </>
+                )}
+              </p>
+            </details>
+          ))}
+        </div>
       </section>
 
       {/* Inscription : deux portails selon le type d'établissement */}

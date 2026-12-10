@@ -37,6 +37,9 @@ const STATIC_PATHS = [
   "/about",
   "/contact",
   "/helpcenter",
+  // Pages qui présentent l'outil aux établissements (ajout du 10/12/2026).
+  "/institutions",
+  "/institutions/compare",
   // "/universities" retiré le 27/11/2026 : la page n'existe pas (404).
   "/terms",
   "/privacy",

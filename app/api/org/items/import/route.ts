@@ -80,6 +80,17 @@ export async function POST(req: NextRequest) {
 
   // Une référence d'origine est conservée : c'est elle qui est écrite sur
   // l'étiquette de l'objet. Les autres lignes reçoivent un F-#### neuf.
+  // Une référence d'origine au format F-#### fait avancer le compteur : sans
+  // cela, le prochain objet enregistré au bureau pourrait recevoir le même
+  // numéro qu'une étiquette importée.
+  const maxImported = accepted.reduce((mx, a) => {
+    const m = /^F-(\d+)$/i.exec(a.ref);
+    return m ? Math.max(mx, Number(m[1])) : mx;
+  }, 0);
+  if (maxImported > 0) {
+    await sb.from("organizations").update({ ref_seq: maxImported }).eq("id", ctx.org.id).lt("ref_seq", maxImported);
+  }
+
   const needRef = accepted.filter((a) => !a.ref).length;
   let fresh: string[] = [];
   try {
