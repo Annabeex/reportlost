@@ -21,6 +21,7 @@ update organizations set
   verified          = true,       -- sans verified = true, la page publique renvoie une 404
   public_listing    = true,
   auto_match        = false,
+  public_email      = 'support@reportlost.org',  -- jamais un domaine tiers : les réclamations de la démo y sont envoyées
   retention_days    = 60,
   retention_set_at  = now(),
   public_intro      = 'Demonstration page. The items below are made up — nothing here is a real lost and found record. This is what students see; the campus office sees the same list with descriptions, photos, storage locations and holding deadlines.',

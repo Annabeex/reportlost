@@ -36,6 +36,7 @@ const estDemo = (slug?: string | null) => /^demo(-|$)/.test(String(slug || "").t
 
 const TYPE_LABEL: Record<string, string> = {
   police: "Police department",
+  museum: "Museum",
   city: "City services",
   university: "University",
   college: "College",

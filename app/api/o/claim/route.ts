@@ -8,6 +8,7 @@ import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { isDemoSlug, demoQuotaReached, DEMO_LIMIT_MESSAGE } from "@/lib/demoLimit";
 import { sendMailDirect } from "@/lib/mailer";
 import { portalBase, scopeOfType } from "@/lib/orgScope";
+import { notifyMode, orgRecipients } from "@/lib/orgNotify";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
 
     const { data: org } = await sb
       .from("organizations")
-      .select("id, name, slug, type, public_email, verified, public_listing")
+      .select("id, name, slug, type, public_email, verified, public_listing, notify_mode")
       .eq("slug", slug)
       .maybeSingle();
     if (!org || !org.verified || !org.public_listing) {
@@ -70,8 +71,9 @@ export async function POST(req: NextRequest) {
         note: `Claimant: ${name} <${email}>${phone ? " · " + phone : ""}\nProof provided:\n${proof}`,
         actor_email: email,
       });
-      await sendMailDirect({
-        to: org.public_email || "support@reportlost.org",
+      // « Daily summary » ou « Off » : rien maintenant, la réclamation est dans le portail.
+      if (notifyMode(org.notify_mode) === "each") await sendMailDirect({
+        to: await orgRecipients(sb as any, org),
         subject: `Claim received: ${rep.public_label || rep.title} (kept by its finder)`,
         text: `Hello,
 
@@ -133,10 +135,11 @@ ReportLost.org`,
       actor_email: email,
     });
 
-    // Notifie l'établissement (ou support@ en relais si pas d'email public)
-    const to = org.public_email || "support@reportlost.org";
-    await sendMailDirect({
-      to,
+    // Notifie l'établissement : adresse publique, sinon ses administrateurs
+    // (lib/orgNotify.ts). En « Daily summary » ou « Off », rien maintenant :
+    // la réclamation apparaît dans le portail (pastille sur « Claims »).
+    if (notifyMode(org.notify_mode) === "each") await sendMailDirect({
+      to: await orgRecipients(sb as any, org),
       subject: `Claim received: ${item.public_label || item.title} (${item.org_ref || item.id})`,
       text: `Hello,
 

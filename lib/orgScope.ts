@@ -72,6 +72,7 @@ export const ORG_TYPES: Record<OrgScope, { v: string; l: string }[]> = {
     { v: "police", l: "Police department" },
     { v: "city", l: "City hall / municipality" },
     { v: "transit", l: "Transit / airport" },
+    { v: "museum", l: "Museum / cultural venue" },
     { v: "hotel", l: "Hotel / venue / business" },
     { v: "other", l: "Other" },
   ],
@@ -131,12 +132,12 @@ export const WORDS: Record<OrgScope, {
     signinTitle: "Organization sign in",
     signupTitle: "Create your organization account",
     loginSubtitle:
-      "Free found property management for police departments, hotels, transit and venues.",
+      "Free lost and found management for museums, venues, hotels, transit and police departments.",
     setupTitle: "Set up your organization",
     setupSubtitle:
       "Free plan, no card required. Your public page goes live after a quick manual review by our team.",
     orgLabel: "Organization name",
-    orgPlaceholder: "e.g. Tucson Police Department",
+    orgPlaceholder: "e.g. Riverside Art Museum",
     posterHint:
       "Print this poster for your front desk: visitors scan the QR code to file their lost item report",
     reviewIntro: "Someone reported an item that looks like one you hold.",

@@ -99,7 +99,7 @@ export default function PortalLogin() {
         if (error) throw error;
         router.push(`${base}/dashboard`);
       } else if (mode === "signup") {
-        const { error } = await supabaseBrowser.auth.signUp({
+        const { data: su, error } = await supabaseBrowser.auth.signUp({
           email,
           password,
           options: {
@@ -107,6 +107,14 @@ export default function PortalLogin() {
           },
         });
         if (error) throw error;
+        // Adresse déjà inscrite : Supabase répond sans erreur, sans identité, et
+        // n'envoie AUCUN e-mail. Sans ce cas, la personne attend un message qui
+        // ne viendra jamais.
+        if (su?.user && Array.isArray(su.user.identities) && su.user.identities.length === 0) {
+          setMsg("This address already has an account. Sign in below, or use “Forgot your password?”. No new email was sent.");
+          setMode("signin");
+          return;
+        }
         setMsg("Account created. Check your inbox to confirm your email, then sign in.");
         setMode("signin");
       } else {
@@ -148,7 +156,7 @@ export default function PortalLogin() {
         {mode !== "forgot" && (
         <div>
           <label className="block font-medium mb-1">{mode === "newpass" ? "New password" : "Password"}</label>
-          <input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)}
+          <input type="password" required minLength={mode === "signin" ? undefined : 8} value={password} onChange={(e) => setPassword(e.target.value)}
             autoComplete={mode === "signin" ? "current-password" : "new-password"}
             className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400" />
           {mode === "signin" && (
@@ -174,7 +182,7 @@ export default function PortalLogin() {
           personne bloqué devant un formulaire qui refusera son compte. */}
       <p className="mt-6 border-t border-gray-100 pt-4 text-xs text-gray-500">
         {scope === "campus"
-          ? "Police department, hotel, transit or venue? "
+          ? "Museum, venue, hotel, transit or police department? "
           : "University, college or school district? "}
         <Link href={`${otherBase}/login`} className="underline hover:text-gray-800">
           {scope === "campus" ? "Use the organization portal" : "Use the campus portal"}

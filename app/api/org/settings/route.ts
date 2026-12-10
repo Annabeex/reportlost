@@ -27,6 +27,15 @@ export async function PATCH(req: NextRequest) {
   if (typeof b?.auto_match === "boolean") patch.auto_match = b.auto_match;
   if (typeof b?.public_show_date === "boolean") patch.public_show_date = b.public_show_date;
   if (typeof b?.public_show_place === "boolean") patch.public_show_place = b.public_show_place;
+  // E-mails reçus par le bureau : un par réclamation, un résumé par jour, ou aucun.
+  if (b?.notify_mode !== undefined) {
+    if (!["each", "daily", "off"].includes(String(b.notify_mode))) {
+      return NextResponse.json({ error: "Unknown notification setting." }, { status: 400 });
+    }
+    patch.notify_mode = String(b.notify_mode);
+    // Le premier résumé ne remonte pas avant le changement de réglage.
+    if (patch.notify_mode === "daily") patch.notify_digest_at = new Date().toISOString();
+  }
 
   // Identité de l'établissement. Le slug (adresse publique, QR codes imprimés)
   // ne change PAS avec le nom : une affiche déjà posée doit continuer de mener

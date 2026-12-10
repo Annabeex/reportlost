@@ -39,6 +39,10 @@ on conflict (slug) do update set
   public_show_date  = excluded.public_show_date,
   public_show_place = excluded.public_show_place;
 
+-- Contact de la démo : les réclamations faites sur la page publique y sont
+-- envoyées. Jamais un domaine tiers.
+update organizations set public_email = 'support@reportlost.org' where slug = 'demo-police';
+
 -- ── 2. L'inventaire ────────────────────────────────────────────────────────
 -- Table neuve à chaque passage : une démo qui accumule les doublons ne vend rien.
 delete from found_items

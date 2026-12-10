@@ -251,6 +251,14 @@ export default function PortalDashboard({ demo = false }: { demo?: boolean }) {
     else alert("Update failed");
   };
 
+  // E-mails reçus par le bureau. Réservé aux administrateurs.
+  const setNotifyMode = async (mode: string) => {
+    if (!isAdmin) return;
+    const r = await api("/api/org/settings", { method: "PATCH", body: JSON.stringify({ notify_mode: mode }) });
+    if (r.ok) setOrg((o: any) => ({ ...o, notify_mode: mode }));
+    else alert("Update failed");
+  };
+
   const toggleFinderHeld = async () => {
     const next = org.finder_held_enabled === false;
     const r = await api("/api/org/settings", {
@@ -518,6 +526,17 @@ export default function PortalDashboard({ demo = false }: { demo?: boolean }) {
             className={pill(org.finder_held_enabled !== false)}>
             {org.finder_held_enabled !== false ? "Items kept by finders: accepted" : "Items kept by finders: refused"}
           </button>
+          <label className={`${pill(org.notify_mode !== "off")} flex items-center gap-1`}
+            title="Emails sent to your office when someone claims an item. Replies from ReportLost always arrive by email.">
+            <span>Email notifications:</span>
+            <select value={org.notify_mode || "each"} onChange={(e) => setNotifyMode(e.target.value)} disabled={!isAdmin}
+              aria-label="Email notifications"
+              className="cursor-pointer bg-transparent font-medium focus:outline-none disabled:cursor-default">
+              <option value="each">each claim</option>
+              <option value="daily">daily summary</option>
+              <option value="off">off, portal only</option>
+            </select>
+          </label>
         </div>
 
         {tracking && (
@@ -613,6 +632,10 @@ export default function PortalDashboard({ demo = false }: { demo?: boolean }) {
             <button key={v} type="button" onClick={() => setFilter(v)}
               className={`rounded-full px-3 py-1 text-xs border ${filter === v ? "bg-emerald-100 border-emerald-300 text-emerald-800 font-medium" : "border-gray-300 text-gray-600 hover:bg-gray-50"}`}>
               {l}
+              {/* Réclamations à traiter : visibles sans e-mail (réglage « off »). */}
+              {v === "claim_pending" && stats.claims > 0 && (
+                <span className="ml-1.5 rounded-full bg-blue-600 px-1.5 py-0.5 text-[10.5px] font-bold text-white">{stats.claims}</span>
+              )}
             </button>
           ))}
           {lostReports.length > 0 && (

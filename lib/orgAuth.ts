@@ -24,6 +24,7 @@ export type Org = {
   auto_match: boolean | null;
   public_show_date: boolean | null;
   public_show_place: boolean | null;
+  notify_mode: string | null;
 };
 
 export type OrgContext = {
@@ -60,7 +61,7 @@ export async function getOrgContext(req: NextRequest): Promise<OrgContext | null
   // changer. On charge désormais toutes ses organisations.
   const { data: memberships } = await sb
     .from("org_members")
-    .select("role, organizations(id, slug, name, type, state_id, city, public_email, verified, plan, public_listing, retention_days, retention_set_at, deadline_tracking, finder_held_enabled, public_intro, public_hours, public_location, auto_match, public_show_date, public_show_place)")
+    .select("role, organizations(id, slug, name, type, state_id, city, public_email, verified, plan, public_listing, retention_days, retention_set_at, deadline_tracking, finder_held_enabled, public_intro, public_hours, public_location, auto_match, public_show_date, public_show_place, notify_mode)")
     .eq("user_id", userId);
 
   const rows = (memberships || []) as any[];
@@ -68,7 +69,7 @@ export async function getOrgContext(req: NextRequest): Promise<OrgContext | null
 
   // Tri stable : par type puis par nom, pour que l'ordre ne change pas d'une
   // requête à l'autre (c'est ce qui rendait le comportement imprévisible).
-  const TYPE_ORDER = ["university", "college", "school", "police", "city", "transit", "hotel", "other"];
+  const TYPE_ORDER = ["university", "college", "school", "police", "city", "transit", "museum", "hotel", "other"];
   const rank = (t: string) => {
     const i = TYPE_ORDER.indexOf(t);
     return i === -1 ? TYPE_ORDER.length : i; // un type inconnu passe en fin, pas en tête
