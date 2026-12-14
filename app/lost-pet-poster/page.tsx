@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "Is the lost pet poster really free?",
-    a: "Yes — completely. The poster is generated in your browser: your photo and contact details are never uploaded to our servers, and there is no watermark, signup or hidden fee. You can download it as a PNG image or a print-ready A4 PDF.",
+    a: "Yes — completely. The poster is generated in your browser: your photo and contact details are never uploaded to our servers, and there is no watermark, signup or hidden fee. You can download it as a PNG image or a print-ready US Letter PDF.",
   },
   {
     q: "What should a lost pet poster include?",

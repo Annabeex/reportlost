@@ -9,6 +9,10 @@ export const dynamic = "force-dynamic";
 const ALLOWED = new Set([
   "poster_png",
   "poster_pdf",
+  // Style d'affiche choisi au téléchargement (en plus de poster_png / poster_pdf)
+  "poster_style_classic",
+  "poster_style_bold",
+  "poster_style_photo",
   "visit_organic",
   "visit_social",
   "visit_ai",
