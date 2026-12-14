@@ -257,7 +257,7 @@ function PhotoFirstPoster({ d }: { d: PosterData }) {
 }
 
 export default function LostPetPosterMaker() {
-  const [posterStyle, setPosterStyle] = useState<PosterStyle>("bold");
+  const [posterStyle, setPosterStyle] = useState<PosterStyle>("classic");
   const [animal, setAnimal] = useState<(typeof ANIMALS)[number]>("DOG");
   const [petName, setPetName] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
